@@ -12,6 +12,167 @@ set_option maxRecDepth 100000
 namespace Kairos.Gen
 open Eo Kairos Store SmtEval
 
+theorem m__eo_prog_bv_sign_extend_ult_const_1_6_none {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id}
+    (h : m__eo_prog_bv_sign_extend_ult_const_1_6 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 = none) :
+    ∀ (__eo_lv_nm1_2 : Term) (__eo_lv_c1_2 : Term) (__eo_lv_nm1_3 : Term) (__eo_lv_nm1_4 : Term) (__eo_lv_x1_2 : Term) (__eo_lv_nm1_5 : Term) (__eo_lv_c1_3 : Term) (__eo_lv_nm1_6 : Term) (__eo_lv_nm1_7 : Term) (__eo_lv_x1_3 : Term) (__eo_lv_nm2_2 : Term) (__eo_lv_x1_4 : Term), σ.decode arg6 = (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.Apply (Term.UOp UserOp.or) (Term.Apply (Term.Apply (Term.UOp UserOp.bvule) (Term.Apply (Term.UOp1 UserOp1.int_to_bv __eo_lv_nm1_2) __eo_lv_c1_2)) (Term.Apply (Term.Apply (Term.UOp UserOp.bvshl) (Term.Apply (Term.UOp1 UserOp1.int_to_bv __eo_lv_nm1_3) (Term.Numeral 1))) (Term.Apply (Term.UOp1 UserOp1.int_to_bv __eo_lv_nm1_4) (Term.Apply (Term.Apply (Term.UOp UserOp.neg) (Term.Apply (Term.UOp UserOp._at_bvsize) __eo_lv_x1_2)) (Term.Numeral 1)))))) (Term.Apply (Term.Apply (Term.UOp UserOp.or) (Term.Apply (Term.Apply (Term.UOp UserOp.bvuge) (Term.Apply (Term.UOp1 UserOp1.int_to_bv __eo_lv_nm1_5) __eo_lv_c1_3)) (Term.Apply (Term.Apply (Term.UOp UserOp.bvshl) (Term.Apply (Term.UOp UserOp.bvnot) (Term.Apply (Term.UOp1 UserOp1.int_to_bv __eo_lv_nm1_6) (Term.Numeral 0)))) (Term.Apply (Term.UOp1 UserOp1.int_to_bv __eo_lv_nm1_7) (Term.Apply (Term.Apply (Term.UOp UserOp.neg) (Term.Apply (Term.UOp UserOp._at_bvsize) __eo_lv_x1_3)) (Term.Numeral 1)))))) (Term.Boolean false)))) (Term.Boolean true)) → σ.decode arg7 = (Term.Apply (Term.Apply (Term.UOp UserOp.eq) __eo_lv_nm2_2) (Term.Apply (Term.Apply (Term.UOp UserOp.neg) (Term.Apply (Term.UOp UserOp._at_bvsize) __eo_lv_x1_4)) (Term.Numeral 1))) → False := by
+  intro __eo_lv_nm1_2 __eo_lv_c1_2 __eo_lv_nm1_3 __eo_lv_nm1_4 __eo_lv_x1_2 __eo_lv_nm1_5 __eo_lv_c1_3 __eo_lv_nm1_6 __eo_lv_nm1_7 __eo_lv_x1_3 __eo_lv_nm2_2 __eo_lv_x1_4 eq6 eq7
+  obtain ⟨kp0, kp1, v0, e2, e3⟩ := decode_Apply_inv hI eq6
+  obtain ⟨kp5, kp6, v1, e7, e8⟩ := decode_Apply_inv hI e2
+  have v2 := decode_leaf_inv (n := (.UOp UserOp.eq)) (d := σ.decode) hI rfl e7
+  obtain ⟨kp11, kp12, v3, e13, e14⟩ := decode_Apply_inv hI e8
+  obtain ⟨kp16, kp17, v4, e18, e19⟩ := decode_Apply_inv hI e13
+  have v5 := decode_leaf_inv (n := (.UOp UserOp.or)) (d := σ.decode) hI rfl e18
+  obtain ⟨kp22, kp23, v6, e24, e25⟩ := decode_Apply_inv hI e19
+  obtain ⟨kp27, kp28, v7, e29, e30⟩ := decode_Apply_inv hI e24
+  have v8 := decode_leaf_inv (n := (.UOp UserOp.bvule)) (d := σ.decode) hI rfl e29
+  obtain ⟨kp33, __eo_lv_c1_2, v9, e34, e35⟩ := decode_Apply_inv hI e30
+  obtain ⟨__eo_lv_nm1_2, v10, e39⟩ := decode_UOp1_inv hI e34
+  obtain ⟨kp43, kp44, v11, e45, e46⟩ := decode_Apply_inv hI e25
+  obtain ⟨kp48, kp49, v12, e50, e51⟩ := decode_Apply_inv hI e45
+  have v13 := decode_leaf_inv (n := (.UOp UserOp.bvshl)) (d := σ.decode) hI rfl e50
+  obtain ⟨kp54, kp55, v14, e56, e57⟩ := decode_Apply_inv hI e51
+  obtain ⟨__eo_lv_nm1_3, v15, e61⟩ := decode_UOp1_inv hI e56
+  have v16 := decode_leaf_inv (n := (.Numeral 1)) (d := σ.decode) hI rfl e57
+  obtain ⟨kp65, kp66, v17, e67, e68⟩ := decode_Apply_inv hI e46
+  obtain ⟨__eo_lv_nm1_4, v18, e72⟩ := decode_UOp1_inv hI e67
+  obtain ⟨kp75, kp76, v19, e77, e78⟩ := decode_Apply_inv hI e68
+  obtain ⟨kp80, kp81, v20, e82, e83⟩ := decode_Apply_inv hI e77
+  have v21 := decode_leaf_inv (n := (.UOp UserOp.neg)) (d := σ.decode) hI rfl e82
+  obtain ⟨kp86, __eo_lv_x1_2, v22, e87, e88⟩ := decode_Apply_inv hI e83
+  have v23 := decode_leaf_inv (n := (.UOp UserOp._at_bvsize)) (d := σ.decode) hI rfl e87
+  have v24 := decode_leaf_inv (n := (.Numeral 1)) (d := σ.decode) hI rfl e78
+  obtain ⟨kp93, kp94, v25, e95, e96⟩ := decode_Apply_inv hI e14
+  obtain ⟨kp98, kp99, v26, e100, e101⟩ := decode_Apply_inv hI e95
+  have v27 := decode_leaf_inv (n := (.UOp UserOp.or)) (d := σ.decode) hI rfl e100
+  obtain ⟨kp104, kp105, v28, e106, e107⟩ := decode_Apply_inv hI e101
+  obtain ⟨kp109, kp110, v29, e111, e112⟩ := decode_Apply_inv hI e106
+  have v30 := decode_leaf_inv (n := (.UOp UserOp.bvuge)) (d := σ.decode) hI rfl e111
+  obtain ⟨kp115, __eo_lv_c1_3, v31, e116, e117⟩ := decode_Apply_inv hI e112
+  obtain ⟨__eo_lv_nm1_5, v32, e121⟩ := decode_UOp1_inv hI e116
+  obtain ⟨kp125, kp126, v33, e127, e128⟩ := decode_Apply_inv hI e107
+  obtain ⟨kp130, kp131, v34, e132, e133⟩ := decode_Apply_inv hI e127
+  have v35 := decode_leaf_inv (n := (.UOp UserOp.bvshl)) (d := σ.decode) hI rfl e132
+  obtain ⟨kp136, kp137, v36, e138, e139⟩ := decode_Apply_inv hI e133
+  have v37 := decode_leaf_inv (n := (.UOp UserOp.bvnot)) (d := σ.decode) hI rfl e138
+  obtain ⟨kp142, kp143, v38, e144, e145⟩ := decode_Apply_inv hI e139
+  obtain ⟨__eo_lv_nm1_6, v39, e149⟩ := decode_UOp1_inv hI e144
+  have v40 := decode_leaf_inv (n := (.Numeral 0)) (d := σ.decode) hI rfl e145
+  obtain ⟨kp153, kp154, v41, e155, e156⟩ := decode_Apply_inv hI e128
+  obtain ⟨__eo_lv_nm1_7, v42, e160⟩ := decode_UOp1_inv hI e155
+  obtain ⟨kp163, kp164, v43, e165, e166⟩ := decode_Apply_inv hI e156
+  obtain ⟨kp168, kp169, v44, e170, e171⟩ := decode_Apply_inv hI e165
+  have v45 := decode_leaf_inv (n := (.UOp UserOp.neg)) (d := σ.decode) hI rfl e170
+  obtain ⟨kp174, __eo_lv_x1_3, v46, e175, e176⟩ := decode_Apply_inv hI e171
+  have v47 := decode_leaf_inv (n := (.UOp UserOp._at_bvsize)) (d := σ.decode) hI rfl e175
+  have v48 := decode_leaf_inv (n := (.Numeral 1)) (d := σ.decode) hI rfl e166
+  have v49 := decode_leaf_inv (n := (.Boolean false)) (d := σ.decode) hI rfl e96
+  have v50 := decode_leaf_inv (n := (.Boolean true)) (d := σ.decode) hI rfl e3
+  obtain ⟨kp182, kp183, v51, e184, e185⟩ := decode_Apply_inv hI eq7
+  obtain ⟨kp187, __eo_lv_nm2_2, v52, e188, e189⟩ := decode_Apply_inv hI e184
+  have v53 := decode_leaf_inv (n := (.UOp UserOp.eq)) (d := σ.decode) hI rfl e188
+  obtain ⟨kp193, kp194, v54, e195, e196⟩ := decode_Apply_inv hI e185
+  obtain ⟨kp198, kp199, v55, e200, e201⟩ := decode_Apply_inv hI e195
+  have v56 := decode_leaf_inv (n := (.UOp UserOp.neg)) (d := σ.decode) hI rfl e200
+  obtain ⟨kp204, __eo_lv_x1_4, v57, e205, e206⟩ := decode_Apply_inv hI e201
+  have v58 := decode_leaf_inv (n := (.UOp UserOp._at_bvsize)) (d := σ.decode) hI rfl e205
+  have v59 := decode_leaf_inv (n := (.Numeral 1)) (d := σ.decode) hI rfl e196
+  simp [m__eo_prog_bv_sign_extend_ult_const_1_6, kguard, m_Apply_of_view v0, m_Apply_of_view v1, leaf_of_view v2, m_Apply_of_view v3, m_Apply_of_view v4, leaf_of_view v5, m_Apply_of_view v6, m_Apply_of_view v7, leaf_of_view v8, m_Apply_of_view v9, m_UOp1_of_view v10, m_Apply_of_view v11, m_Apply_of_view v12, leaf_of_view v13, m_Apply_of_view v14, m_UOp1_of_view v15, leaf_of_view v16, m_Apply_of_view v17, m_UOp1_of_view v18, m_Apply_of_view v19, m_Apply_of_view v20, leaf_of_view v21, m_Apply_of_view v22, leaf_of_view v23, leaf_of_view v24, m_Apply_of_view v25, m_Apply_of_view v26, leaf_of_view v27, m_Apply_of_view v28, m_Apply_of_view v29, leaf_of_view v30, m_Apply_of_view v31, m_UOp1_of_view v32, m_Apply_of_view v33, m_Apply_of_view v34, leaf_of_view v35, m_Apply_of_view v36, leaf_of_view v37, m_Apply_of_view v38, m_UOp1_of_view v39, leaf_of_view v40, m_Apply_of_view v41, m_UOp1_of_view v42, m_Apply_of_view v43, m_Apply_of_view v44, leaf_of_view v45, m_Apply_of_view v46, leaf_of_view v47, leaf_of_view v48, leaf_of_view v49, leaf_of_view v50, m_Apply_of_view v51, m_Apply_of_view v52, leaf_of_view v53, m_Apply_of_view v54, m_Apply_of_view v55, leaf_of_view v56, m_Apply_of_view v57, leaf_of_view v58, leaf_of_view v59] at h
+
+theorem m__eo_prog_bv_sign_extend_ult_const_2_1_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id} {arg8 : Id}
+    (h1 : arg1 < σ.size)
+    (h2 : arg2 < σ.size)
+    (h3 : arg3 < σ.size)
+    (h4 : arg4 < σ.size)
+    (h5 : arg5 < σ.size)
+    (h6 : arg6 < σ.size)
+    (h7 : arg7 < σ.size)
+    (h8 : arg8 < σ.size)
+    (h : m__eo_prog_bv_sign_extend_ult_const_2_1 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 arg8 = some ()) :
+    σ.decode arg1 = Term.Stuck := by
+  obtain ⟨e, -⟩ := stuck_some h; subst e; exact decode_zero hI
+
+theorem m__eo_prog_bv_sign_extend_ult_const_2_1_none {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id} {arg8 : Id} (h1 : arg1 < σ.size)
+    (h : m__eo_prog_bv_sign_extend_ult_const_2_1 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 arg8 = none) :
+    σ.decode arg1 = Term.Stuck → False := by
+  intro e; have := decode_stuck_inv hI h1 e; subst this
+  simp [m__eo_prog_bv_sign_extend_ult_const_2_1, stuck_of_zero] at h
+
+theorem m__eo_prog_bv_sign_extend_ult_const_2_2_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id} {arg8 : Id}
+    (h1 : arg1 < σ.size)
+    (h2 : arg2 < σ.size)
+    (h3 : arg3 < σ.size)
+    (h4 : arg4 < σ.size)
+    (h5 : arg5 < σ.size)
+    (h6 : arg6 < σ.size)
+    (h7 : arg7 < σ.size)
+    (h8 : arg8 < σ.size)
+    (h : m__eo_prog_bv_sign_extend_ult_const_2_2 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 arg8 = some ()) :
+    σ.decode arg2 = Term.Stuck := by
+  obtain ⟨e, -⟩ := stuck_some h; subst e; exact decode_zero hI
+
+theorem m__eo_prog_bv_sign_extend_ult_const_2_2_none {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id} {arg8 : Id} (h2 : arg2 < σ.size)
+    (h : m__eo_prog_bv_sign_extend_ult_const_2_2 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 arg8 = none) :
+    σ.decode arg2 = Term.Stuck → False := by
+  intro e; have := decode_stuck_inv hI h2 e; subst this
+  simp [m__eo_prog_bv_sign_extend_ult_const_2_2, stuck_of_zero] at h
+
+theorem m__eo_prog_bv_sign_extend_ult_const_2_3_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id} {arg8 : Id}
+    (h1 : arg1 < σ.size)
+    (h2 : arg2 < σ.size)
+    (h3 : arg3 < σ.size)
+    (h4 : arg4 < σ.size)
+    (h5 : arg5 < σ.size)
+    (h6 : arg6 < σ.size)
+    (h7 : arg7 < σ.size)
+    (h8 : arg8 < σ.size)
+    (h : m__eo_prog_bv_sign_extend_ult_const_2_3 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 arg8 = some ()) :
+    σ.decode arg3 = Term.Stuck := by
+  obtain ⟨e, -⟩ := stuck_some h; subst e; exact decode_zero hI
+
+theorem m__eo_prog_bv_sign_extend_ult_const_2_3_none {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id} {arg8 : Id} (h3 : arg3 < σ.size)
+    (h : m__eo_prog_bv_sign_extend_ult_const_2_3 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 arg8 = none) :
+    σ.decode arg3 = Term.Stuck → False := by
+  intro e; have := decode_stuck_inv hI h3 e; subst this
+  simp [m__eo_prog_bv_sign_extend_ult_const_2_3, stuck_of_zero] at h
+
+theorem m__eo_prog_bv_sign_extend_ult_const_2_4_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id} {arg8 : Id}
+    (h1 : arg1 < σ.size)
+    (h2 : arg2 < σ.size)
+    (h3 : arg3 < σ.size)
+    (h4 : arg4 < σ.size)
+    (h5 : arg5 < σ.size)
+    (h6 : arg6 < σ.size)
+    (h7 : arg7 < σ.size)
+    (h8 : arg8 < σ.size)
+    (h : m__eo_prog_bv_sign_extend_ult_const_2_4 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 arg8 = some ()) :
+    σ.decode arg4 = Term.Stuck := by
+  obtain ⟨e, -⟩ := stuck_some h; subst e; exact decode_zero hI
+
+theorem m__eo_prog_bv_sign_extend_ult_const_2_4_none {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id} {arg8 : Id} (h4 : arg4 < σ.size)
+    (h : m__eo_prog_bv_sign_extend_ult_const_2_4 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 arg8 = none) :
+    σ.decode arg4 = Term.Stuck → False := by
+  intro e; have := decode_stuck_inv hI h4 e; subst this
+  simp [m__eo_prog_bv_sign_extend_ult_const_2_4, stuck_of_zero] at h
+
+theorem m__eo_prog_bv_sign_extend_ult_const_2_5_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id} {arg8 : Id}
+    (h1 : arg1 < σ.size)
+    (h2 : arg2 < σ.size)
+    (h3 : arg3 < σ.size)
+    (h4 : arg4 < σ.size)
+    (h5 : arg5 < σ.size)
+    (h6 : arg6 < σ.size)
+    (h7 : arg7 < σ.size)
+    (h8 : arg8 < σ.size)
+    (h : m__eo_prog_bv_sign_extend_ult_const_2_5 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 arg8 = some ()) :
+    σ.decode arg5 = Term.Stuck := by
+  obtain ⟨e, -⟩ := stuck_some h; subst e; exact decode_zero hI
+
+theorem m__eo_prog_bv_sign_extend_ult_const_2_5_none {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id} {arg8 : Id} (h5 : arg5 < σ.size)
+    (h : m__eo_prog_bv_sign_extend_ult_const_2_5 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 arg8 = none) :
+    σ.decode arg5 = Term.Stuck → False := by
+  intro e; have := decode_stuck_inv hI h5 e; subst this
+  simp [m__eo_prog_bv_sign_extend_ult_const_2_5, stuck_of_zero] at h
+
 theorem m__eo_prog_bv_sign_extend_ult_const_2_6_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id} {arg8 : Id} {r___eo_lv_nm1_2 : Id} {r___eo_lv_nm1_3 : Id} {r___eo_lv_x1_2 : Id} {r___eo_lv_nm1_4 : Id} {r___eo_lv_c1_2 : Id} {r___eo_lv_nm1_5 : Id} {r___eo_lv_c1_3 : Id} {r___eo_lv_nm1_6 : Id} {r___eo_lv_nm1_7 : Id} {r___eo_lv_x1_3 : Id} {r___eo_lv_nm2_2 : Id} {r___eo_lv_x1_4 : Id}
     (h1 : arg1 < σ.size)
     (h2 : arg2 < σ.size)
@@ -5174,6 +5335,316 @@ theorem m__eo_prog_str_concat_unify_base_rev_4_none {σ : Store} (hI : Inv sem �
   have v1 := decode_leaf_inv (n := (.UOp UserOp.Seq)) (d := σ.decode) hI rfl e1
   simp [m__eo_prog_str_concat_unify_base_rev_4, kguard, m_Apply_of_view v0, leaf_of_view v1] at h
 
+theorem m__eo_prog_str_prefixof_concat_clash_1_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id}
+    (h1 : arg1 < σ.size)
+    (h2 : arg2 < σ.size)
+    (h3 : arg3 < σ.size)
+    (h4 : arg4 < σ.size)
+    (h5 : arg5 < σ.size)
+    (h6 : arg6 < σ.size)
+    (h7 : arg7 < σ.size)
+    (h : m__eo_prog_str_prefixof_concat_clash_1 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 = some ()) :
+    σ.decode arg1 = Term.Stuck := by
+  obtain ⟨e, -⟩ := stuck_some h; subst e; exact decode_zero hI
+
+theorem m__eo_prog_str_prefixof_concat_clash_1_none {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id} (h1 : arg1 < σ.size)
+    (h : m__eo_prog_str_prefixof_concat_clash_1 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 = none) :
+    σ.decode arg1 = Term.Stuck → False := by
+  intro e; have := decode_stuck_inv hI h1 e; subst this
+  simp [m__eo_prog_str_prefixof_concat_clash_1, stuck_of_zero] at h
+
+theorem m__eo_prog_str_prefixof_concat_clash_2_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id}
+    (h1 : arg1 < σ.size)
+    (h2 : arg2 < σ.size)
+    (h3 : arg3 < σ.size)
+    (h4 : arg4 < σ.size)
+    (h5 : arg5 < σ.size)
+    (h6 : arg6 < σ.size)
+    (h7 : arg7 < σ.size)
+    (h : m__eo_prog_str_prefixof_concat_clash_2 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 = some ()) :
+    σ.decode arg2 = Term.Stuck := by
+  obtain ⟨e, -⟩ := stuck_some h; subst e; exact decode_zero hI
+
+theorem m__eo_prog_str_prefixof_concat_clash_2_none {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id} (h2 : arg2 < σ.size)
+    (h : m__eo_prog_str_prefixof_concat_clash_2 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 = none) :
+    σ.decode arg2 = Term.Stuck → False := by
+  intro e; have := decode_stuck_inv hI h2 e; subst this
+  simp [m__eo_prog_str_prefixof_concat_clash_2, stuck_of_zero] at h
+
+theorem m__eo_prog_str_prefixof_concat_clash_3_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id}
+    (h1 : arg1 < σ.size)
+    (h2 : arg2 < σ.size)
+    (h3 : arg3 < σ.size)
+    (h4 : arg4 < σ.size)
+    (h5 : arg5 < σ.size)
+    (h6 : arg6 < σ.size)
+    (h7 : arg7 < σ.size)
+    (h : m__eo_prog_str_prefixof_concat_clash_3 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 = some ()) :
+    σ.decode arg3 = Term.Stuck := by
+  obtain ⟨e, -⟩ := stuck_some h; subst e; exact decode_zero hI
+
+theorem m__eo_prog_str_prefixof_concat_clash_3_none {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id} (h3 : arg3 < σ.size)
+    (h : m__eo_prog_str_prefixof_concat_clash_3 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 = none) :
+    σ.decode arg3 = Term.Stuck → False := by
+  intro e; have := decode_stuck_inv hI h3 e; subst this
+  simp [m__eo_prog_str_prefixof_concat_clash_3, stuck_of_zero] at h
+
+theorem m__eo_prog_str_prefixof_concat_clash_4_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id}
+    (h1 : arg1 < σ.size)
+    (h2 : arg2 < σ.size)
+    (h3 : arg3 < σ.size)
+    (h4 : arg4 < σ.size)
+    (h5 : arg5 < σ.size)
+    (h6 : arg6 < σ.size)
+    (h7 : arg7 < σ.size)
+    (h : m__eo_prog_str_prefixof_concat_clash_4 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 = some ()) :
+    σ.decode arg4 = Term.Stuck := by
+  obtain ⟨e, -⟩ := stuck_some h; subst e; exact decode_zero hI
+
+theorem m__eo_prog_str_prefixof_concat_clash_4_none {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id} (h4 : arg4 < σ.size)
+    (h : m__eo_prog_str_prefixof_concat_clash_4 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 = none) :
+    σ.decode arg4 = Term.Stuck → False := by
+  intro e; have := decode_stuck_inv hI h4 e; subst this
+  simp [m__eo_prog_str_prefixof_concat_clash_4, stuck_of_zero] at h
+
+theorem m__eo_prog_str_prefixof_concat_clash_5_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id}
+    (h1 : arg1 < σ.size)
+    (h2 : arg2 < σ.size)
+    (h3 : arg3 < σ.size)
+    (h4 : arg4 < σ.size)
+    (h5 : arg5 < σ.size)
+    (h6 : arg6 < σ.size)
+    (h7 : arg7 < σ.size)
+    (h : m__eo_prog_str_prefixof_concat_clash_5 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 = some ()) :
+    σ.decode arg5 = Term.Stuck := by
+  obtain ⟨e, -⟩ := stuck_some h; subst e; exact decode_zero hI
+
+theorem m__eo_prog_str_prefixof_concat_clash_5_none {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id} (h5 : arg5 < σ.size)
+    (h : m__eo_prog_str_prefixof_concat_clash_5 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 = none) :
+    σ.decode arg5 = Term.Stuck → False := by
+  intro e; have := decode_stuck_inv hI h5 e; subst this
+  simp [m__eo_prog_str_prefixof_concat_clash_5, stuck_of_zero] at h
+
+theorem m__eo_prog_str_prefixof_concat_clash_6_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id} {r___eo_lv_c1_2 : Id} {r___eo_lv_d1_2 : Id} {r___eo_lv_c1_3 : Id} {r___eo_lv_d1_3 : Id}
+    (h1 : arg1 < σ.size)
+    (h2 : arg2 < σ.size)
+    (h3 : arg3 < σ.size)
+    (h4 : arg4 < σ.size)
+    (h5 : arg5 < σ.size)
+    (h6 : arg6 < σ.size)
+    (h7 : arg7 < σ.size)
+    (h : m__eo_prog_str_prefixof_concat_clash_6 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 = some (r___eo_lv_c1_2, r___eo_lv_d1_2, r___eo_lv_c1_3, r___eo_lv_d1_3)) :
+    r___eo_lv_c1_2 < σ.size ∧ r___eo_lv_d1_2 < σ.size ∧ r___eo_lv_c1_3 < σ.size ∧ r___eo_lv_d1_3 < σ.size ∧ σ.decode arg6 = (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.UOp UserOp.str_len) (σ.decode r___eo_lv_c1_2))) (Term.Apply (Term.UOp UserOp.str_len) (σ.decode r___eo_lv_d1_2))) ∧ σ.decode arg7 = (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (σ.decode r___eo_lv_c1_3)) (σ.decode r___eo_lv_d1_3))) (Term.Boolean false)) := by
+  unfold m__eo_prog_str_prefixof_concat_clash_6 at h
+  obtain ⟨kp0, kp1, v0, h⟩ := m_Apply_some h
+  have w4 := valid_of_view (j := kp0) hI h6 v0 (by simp [Node.children])
+  obtain ⟨kp5, kp6, v1, h⟩ := m_Apply_some h
+  have w9 := valid_of_view (j := kp5) hI w4 v1 (by simp [Node.children])
+  obtain ⟨v2, h⟩ := leaf_some h
+  have w10 := valid_of_view (j := kp6) hI w4 v1 (by simp [Node.children])
+  obtain ⟨kp11, __eo_lv_c1_2, v3, h⟩ := m_Apply_some h
+  have w14 := valid_of_view (j := kp11) hI w10 v3 (by simp [Node.children])
+  obtain ⟨v4, h⟩ := leaf_some h
+  have w15 := valid_of_view (j := __eo_lv_c1_2) hI w10 v3 (by simp [Node.children])
+  have w16 := valid_of_view (j := kp1) hI h6 v0 (by simp [Node.children])
+  obtain ⟨kp17, __eo_lv_d1_2, v5, h⟩ := m_Apply_some h
+  have w20 := valid_of_view (j := kp17) hI w16 v5 (by simp [Node.children])
+  obtain ⟨v6, h⟩ := leaf_some h
+  have w21 := valid_of_view (j := __eo_lv_d1_2) hI w16 v5 (by simp [Node.children])
+  obtain ⟨kp22, kp23, v7, h⟩ := m_Apply_some h
+  have w26 := valid_of_view (j := kp22) hI h7 v7 (by simp [Node.children])
+  obtain ⟨kp27, kp28, v8, h⟩ := m_Apply_some h
+  have w31 := valid_of_view (j := kp27) hI w26 v8 (by simp [Node.children])
+  obtain ⟨v9, h⟩ := leaf_some h
+  have w32 := valid_of_view (j := kp28) hI w26 v8 (by simp [Node.children])
+  obtain ⟨kp33, __eo_lv_d1_3, v10, h⟩ := m_Apply_some h
+  have w36 := valid_of_view (j := kp33) hI w32 v10 (by simp [Node.children])
+  obtain ⟨kp37, __eo_lv_c1_3, v11, h⟩ := m_Apply_some h
+  have w40 := valid_of_view (j := kp37) hI w36 v11 (by simp [Node.children])
+  obtain ⟨v12, h⟩ := leaf_some h
+  have w41 := valid_of_view (j := __eo_lv_c1_3) hI w36 v11 (by simp [Node.children])
+  have w42 := valid_of_view (j := __eo_lv_d1_3) hI w32 v10 (by simp [Node.children])
+  have w43 := valid_of_view (j := kp23) hI h7 v7 (by simp [Node.children])
+  obtain ⟨v13, h⟩ := leaf_some h
+  simp only [Option.some.injEq, Prod.mk.injEq] at h
+  obtain ⟨rfl, rfl, rfl, rfl⟩ := h
+  refine ⟨w15, w21, w41, w42, ?_, ?_⟩ <;> simp only [decode_of_view hI v0, decode_of_view hI v1, decode_of_view hI v2, decode_of_view hI v3, decode_of_view hI v4, decode_of_view hI v5, decode_of_view hI v6, decode_of_view hI v7, decode_of_view hI v8, decode_of_view hI v9, decode_of_view hI v10, decode_of_view hI v11, decode_of_view hI v12, decode_of_view hI v13, Node.toTerm]
+
+theorem m__eo_prog_str_prefixof_concat_clash_6_none {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id}
+    (h : m__eo_prog_str_prefixof_concat_clash_6 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 = none) :
+    ∀ (__eo_lv_c1_2 : Term) (__eo_lv_d1_2 : Term) (__eo_lv_c1_3 : Term) (__eo_lv_d1_3 : Term), σ.decode arg6 = (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.UOp UserOp.str_len) __eo_lv_c1_2)) (Term.Apply (Term.UOp UserOp.str_len) __eo_lv_d1_2)) → σ.decode arg7 = (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.Apply (Term.UOp UserOp.eq) __eo_lv_c1_3) __eo_lv_d1_3)) (Term.Boolean false)) → False := by
+  intro __eo_lv_c1_2 __eo_lv_d1_2 __eo_lv_c1_3 __eo_lv_d1_3 eq6 eq7
+  obtain ⟨kp0, kp1, v0, e2, e3⟩ := decode_Apply_inv hI eq6
+  obtain ⟨kp5, kp6, v1, e7, e8⟩ := decode_Apply_inv hI e2
+  have v2 := decode_leaf_inv (n := (.UOp UserOp.eq)) (d := σ.decode) hI rfl e7
+  obtain ⟨kp11, __eo_lv_c1_2, v3, e12, e13⟩ := decode_Apply_inv hI e8
+  have v4 := decode_leaf_inv (n := (.UOp UserOp.str_len)) (d := σ.decode) hI rfl e12
+  obtain ⟨kp17, __eo_lv_d1_2, v5, e18, e19⟩ := decode_Apply_inv hI e3
+  have v6 := decode_leaf_inv (n := (.UOp UserOp.str_len)) (d := σ.decode) hI rfl e18
+  obtain ⟨kp22, kp23, v7, e24, e25⟩ := decode_Apply_inv hI eq7
+  obtain ⟨kp27, kp28, v8, e29, e30⟩ := decode_Apply_inv hI e24
+  have v9 := decode_leaf_inv (n := (.UOp UserOp.eq)) (d := σ.decode) hI rfl e29
+  obtain ⟨kp33, __eo_lv_d1_3, v10, e34, e35⟩ := decode_Apply_inv hI e30
+  obtain ⟨kp37, __eo_lv_c1_3, v11, e38, e39⟩ := decode_Apply_inv hI e34
+  have v12 := decode_leaf_inv (n := (.UOp UserOp.eq)) (d := σ.decode) hI rfl e38
+  have v13 := decode_leaf_inv (n := (.Boolean false)) (d := σ.decode) hI rfl e25
+  simp [m__eo_prog_str_prefixof_concat_clash_6, kguard, m_Apply_of_view v0, m_Apply_of_view v1, leaf_of_view v2, m_Apply_of_view v3, leaf_of_view v4, m_Apply_of_view v5, leaf_of_view v6, m_Apply_of_view v7, m_Apply_of_view v8, leaf_of_view v9, m_Apply_of_view v10, m_Apply_of_view v11, leaf_of_view v12, leaf_of_view v13] at h
+
+theorem m__eo_prog_str_suffixof_concat_clash_1_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id}
+    (h1 : arg1 < σ.size)
+    (h2 : arg2 < σ.size)
+    (h3 : arg3 < σ.size)
+    (h4 : arg4 < σ.size)
+    (h5 : arg5 < σ.size)
+    (h6 : arg6 < σ.size)
+    (h7 : arg7 < σ.size)
+    (h : m__eo_prog_str_suffixof_concat_clash_1 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 = some ()) :
+    σ.decode arg1 = Term.Stuck := by
+  obtain ⟨e, -⟩ := stuck_some h; subst e; exact decode_zero hI
+
+theorem m__eo_prog_str_suffixof_concat_clash_1_none {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id} (h1 : arg1 < σ.size)
+    (h : m__eo_prog_str_suffixof_concat_clash_1 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 = none) :
+    σ.decode arg1 = Term.Stuck → False := by
+  intro e; have := decode_stuck_inv hI h1 e; subst this
+  simp [m__eo_prog_str_suffixof_concat_clash_1, stuck_of_zero] at h
+
+theorem m__eo_prog_str_suffixof_concat_clash_2_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id}
+    (h1 : arg1 < σ.size)
+    (h2 : arg2 < σ.size)
+    (h3 : arg3 < σ.size)
+    (h4 : arg4 < σ.size)
+    (h5 : arg5 < σ.size)
+    (h6 : arg6 < σ.size)
+    (h7 : arg7 < σ.size)
+    (h : m__eo_prog_str_suffixof_concat_clash_2 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 = some ()) :
+    σ.decode arg2 = Term.Stuck := by
+  obtain ⟨e, -⟩ := stuck_some h; subst e; exact decode_zero hI
+
+theorem m__eo_prog_str_suffixof_concat_clash_2_none {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id} (h2 : arg2 < σ.size)
+    (h : m__eo_prog_str_suffixof_concat_clash_2 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 = none) :
+    σ.decode arg2 = Term.Stuck → False := by
+  intro e; have := decode_stuck_inv hI h2 e; subst this
+  simp [m__eo_prog_str_suffixof_concat_clash_2, stuck_of_zero] at h
+
+theorem m__eo_prog_str_suffixof_concat_clash_3_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id}
+    (h1 : arg1 < σ.size)
+    (h2 : arg2 < σ.size)
+    (h3 : arg3 < σ.size)
+    (h4 : arg4 < σ.size)
+    (h5 : arg5 < σ.size)
+    (h6 : arg6 < σ.size)
+    (h7 : arg7 < σ.size)
+    (h : m__eo_prog_str_suffixof_concat_clash_3 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 = some ()) :
+    σ.decode arg3 = Term.Stuck := by
+  obtain ⟨e, -⟩ := stuck_some h; subst e; exact decode_zero hI
+
+theorem m__eo_prog_str_suffixof_concat_clash_3_none {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id} (h3 : arg3 < σ.size)
+    (h : m__eo_prog_str_suffixof_concat_clash_3 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 = none) :
+    σ.decode arg3 = Term.Stuck → False := by
+  intro e; have := decode_stuck_inv hI h3 e; subst this
+  simp [m__eo_prog_str_suffixof_concat_clash_3, stuck_of_zero] at h
+
+theorem m__eo_prog_str_suffixof_concat_clash_4_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id}
+    (h1 : arg1 < σ.size)
+    (h2 : arg2 < σ.size)
+    (h3 : arg3 < σ.size)
+    (h4 : arg4 < σ.size)
+    (h5 : arg5 < σ.size)
+    (h6 : arg6 < σ.size)
+    (h7 : arg7 < σ.size)
+    (h : m__eo_prog_str_suffixof_concat_clash_4 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 = some ()) :
+    σ.decode arg4 = Term.Stuck := by
+  obtain ⟨e, -⟩ := stuck_some h; subst e; exact decode_zero hI
+
+theorem m__eo_prog_str_suffixof_concat_clash_4_none {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id} (h4 : arg4 < σ.size)
+    (h : m__eo_prog_str_suffixof_concat_clash_4 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 = none) :
+    σ.decode arg4 = Term.Stuck → False := by
+  intro e; have := decode_stuck_inv hI h4 e; subst this
+  simp [m__eo_prog_str_suffixof_concat_clash_4, stuck_of_zero] at h
+
+theorem m__eo_prog_str_suffixof_concat_clash_5_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id}
+    (h1 : arg1 < σ.size)
+    (h2 : arg2 < σ.size)
+    (h3 : arg3 < σ.size)
+    (h4 : arg4 < σ.size)
+    (h5 : arg5 < σ.size)
+    (h6 : arg6 < σ.size)
+    (h7 : arg7 < σ.size)
+    (h : m__eo_prog_str_suffixof_concat_clash_5 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 = some ()) :
+    σ.decode arg5 = Term.Stuck := by
+  obtain ⟨e, -⟩ := stuck_some h; subst e; exact decode_zero hI
+
+theorem m__eo_prog_str_suffixof_concat_clash_5_none {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id} (h5 : arg5 < σ.size)
+    (h : m__eo_prog_str_suffixof_concat_clash_5 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 = none) :
+    σ.decode arg5 = Term.Stuck → False := by
+  intro e; have := decode_stuck_inv hI h5 e; subst this
+  simp [m__eo_prog_str_suffixof_concat_clash_5, stuck_of_zero] at h
+
+theorem m__eo_prog_str_suffixof_concat_clash_6_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id} {r___eo_lv_c1_2 : Id} {r___eo_lv_d1_2 : Id} {r___eo_lv_c1_3 : Id} {r___eo_lv_d1_3 : Id}
+    (h1 : arg1 < σ.size)
+    (h2 : arg2 < σ.size)
+    (h3 : arg3 < σ.size)
+    (h4 : arg4 < σ.size)
+    (h5 : arg5 < σ.size)
+    (h6 : arg6 < σ.size)
+    (h7 : arg7 < σ.size)
+    (h : m__eo_prog_str_suffixof_concat_clash_6 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 = some (r___eo_lv_c1_2, r___eo_lv_d1_2, r___eo_lv_c1_3, r___eo_lv_d1_3)) :
+    r___eo_lv_c1_2 < σ.size ∧ r___eo_lv_d1_2 < σ.size ∧ r___eo_lv_c1_3 < σ.size ∧ r___eo_lv_d1_3 < σ.size ∧ σ.decode arg6 = (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.UOp UserOp.str_len) (σ.decode r___eo_lv_c1_2))) (Term.Apply (Term.UOp UserOp.str_len) (σ.decode r___eo_lv_d1_2))) ∧ σ.decode arg7 = (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (σ.decode r___eo_lv_c1_3)) (σ.decode r___eo_lv_d1_3))) (Term.Boolean false)) := by
+  unfold m__eo_prog_str_suffixof_concat_clash_6 at h
+  obtain ⟨kp0, kp1, v0, h⟩ := m_Apply_some h
+  have w4 := valid_of_view (j := kp0) hI h6 v0 (by simp [Node.children])
+  obtain ⟨kp5, kp6, v1, h⟩ := m_Apply_some h
+  have w9 := valid_of_view (j := kp5) hI w4 v1 (by simp [Node.children])
+  obtain ⟨v2, h⟩ := leaf_some h
+  have w10 := valid_of_view (j := kp6) hI w4 v1 (by simp [Node.children])
+  obtain ⟨kp11, __eo_lv_c1_2, v3, h⟩ := m_Apply_some h
+  have w14 := valid_of_view (j := kp11) hI w10 v3 (by simp [Node.children])
+  obtain ⟨v4, h⟩ := leaf_some h
+  have w15 := valid_of_view (j := __eo_lv_c1_2) hI w10 v3 (by simp [Node.children])
+  have w16 := valid_of_view (j := kp1) hI h6 v0 (by simp [Node.children])
+  obtain ⟨kp17, __eo_lv_d1_2, v5, h⟩ := m_Apply_some h
+  have w20 := valid_of_view (j := kp17) hI w16 v5 (by simp [Node.children])
+  obtain ⟨v6, h⟩ := leaf_some h
+  have w21 := valid_of_view (j := __eo_lv_d1_2) hI w16 v5 (by simp [Node.children])
+  obtain ⟨kp22, kp23, v7, h⟩ := m_Apply_some h
+  have w26 := valid_of_view (j := kp22) hI h7 v7 (by simp [Node.children])
+  obtain ⟨kp27, kp28, v8, h⟩ := m_Apply_some h
+  have w31 := valid_of_view (j := kp27) hI w26 v8 (by simp [Node.children])
+  obtain ⟨v9, h⟩ := leaf_some h
+  have w32 := valid_of_view (j := kp28) hI w26 v8 (by simp [Node.children])
+  obtain ⟨kp33, __eo_lv_d1_3, v10, h⟩ := m_Apply_some h
+  have w36 := valid_of_view (j := kp33) hI w32 v10 (by simp [Node.children])
+  obtain ⟨kp37, __eo_lv_c1_3, v11, h⟩ := m_Apply_some h
+  have w40 := valid_of_view (j := kp37) hI w36 v11 (by simp [Node.children])
+  obtain ⟨v12, h⟩ := leaf_some h
+  have w41 := valid_of_view (j := __eo_lv_c1_3) hI w36 v11 (by simp [Node.children])
+  have w42 := valid_of_view (j := __eo_lv_d1_3) hI w32 v10 (by simp [Node.children])
+  have w43 := valid_of_view (j := kp23) hI h7 v7 (by simp [Node.children])
+  obtain ⟨v13, h⟩ := leaf_some h
+  simp only [Option.some.injEq, Prod.mk.injEq] at h
+  obtain ⟨rfl, rfl, rfl, rfl⟩ := h
+  refine ⟨w15, w21, w41, w42, ?_, ?_⟩ <;> simp only [decode_of_view hI v0, decode_of_view hI v1, decode_of_view hI v2, decode_of_view hI v3, decode_of_view hI v4, decode_of_view hI v5, decode_of_view hI v6, decode_of_view hI v7, decode_of_view hI v8, decode_of_view hI v9, decode_of_view hI v10, decode_of_view hI v11, decode_of_view hI v12, decode_of_view hI v13, Node.toTerm]
+
+theorem m__eo_prog_str_suffixof_concat_clash_6_none {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id}
+    (h : m__eo_prog_str_suffixof_concat_clash_6 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 = none) :
+    ∀ (__eo_lv_c1_2 : Term) (__eo_lv_d1_2 : Term) (__eo_lv_c1_3 : Term) (__eo_lv_d1_3 : Term), σ.decode arg6 = (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.UOp UserOp.str_len) __eo_lv_c1_2)) (Term.Apply (Term.UOp UserOp.str_len) __eo_lv_d1_2)) → σ.decode arg7 = (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.Apply (Term.UOp UserOp.eq) __eo_lv_c1_3) __eo_lv_d1_3)) (Term.Boolean false)) → False := by
+  intro __eo_lv_c1_2 __eo_lv_d1_2 __eo_lv_c1_3 __eo_lv_d1_3 eq6 eq7
+  obtain ⟨kp0, kp1, v0, e2, e3⟩ := decode_Apply_inv hI eq6
+  obtain ⟨kp5, kp6, v1, e7, e8⟩ := decode_Apply_inv hI e2
+  have v2 := decode_leaf_inv (n := (.UOp UserOp.eq)) (d := σ.decode) hI rfl e7
+  obtain ⟨kp11, __eo_lv_c1_2, v3, e12, e13⟩ := decode_Apply_inv hI e8
+  have v4 := decode_leaf_inv (n := (.UOp UserOp.str_len)) (d := σ.decode) hI rfl e12
+  obtain ⟨kp17, __eo_lv_d1_2, v5, e18, e19⟩ := decode_Apply_inv hI e3
+  have v6 := decode_leaf_inv (n := (.UOp UserOp.str_len)) (d := σ.decode) hI rfl e18
+  obtain ⟨kp22, kp23, v7, e24, e25⟩ := decode_Apply_inv hI eq7
+  obtain ⟨kp27, kp28, v8, e29, e30⟩ := decode_Apply_inv hI e24
+  have v9 := decode_leaf_inv (n := (.UOp UserOp.eq)) (d := σ.decode) hI rfl e29
+  obtain ⟨kp33, __eo_lv_d1_3, v10, e34, e35⟩ := decode_Apply_inv hI e30
+  obtain ⟨kp37, __eo_lv_c1_3, v11, e38, e39⟩ := decode_Apply_inv hI e34
+  have v12 := decode_leaf_inv (n := (.UOp UserOp.eq)) (d := σ.decode) hI rfl e38
+  have v13 := decode_leaf_inv (n := (.Boolean false)) (d := σ.decode) hI rfl e25
+  simp [m__eo_prog_str_suffixof_concat_clash_6, kguard, m_Apply_of_view v0, m_Apply_of_view v1, leaf_of_view v2, m_Apply_of_view v3, leaf_of_view v4, m_Apply_of_view v5, leaf_of_view v6, m_Apply_of_view v7, m_Apply_of_view v8, leaf_of_view v9, m_Apply_of_view v10, m_Apply_of_view v11, leaf_of_view v12, leaf_of_view v13] at h
+
 theorem m__eo_prog_str_prefixof_elim_1_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id}
     (h1 : arg1 < σ.size)
     (h2 : arg2 < σ.size)
@@ -8195,545 +8666,6 @@ theorem m__eo_prog_str_contains_strip_char_post_4_some {σ : Store} (hI : Inv se
   simp only [Option.some.injEq, Prod.mk.injEq] at h
   obtain ⟨rfl, rfl, rfl, rfl⟩ := h
   refine ⟨w15, w37, w48, w59, ?_, ?_⟩ <;> simp only [decode_of_view hI v0, decode_of_view hI v1, decode_of_view hI v2, decode_of_view hI v3, decode_of_view hI v4, decode_of_view hI v5, decode_of_view hI v6, decode_of_view hI v7, decode_of_view hI v8, decode_of_view hI v9, decode_of_view hI v10, decode_of_view hI v11, decode_of_view hI v12, decode_of_view hI v13, decode_of_view hI v14, decode_of_view hI v15, decode_of_view hI v16, decode_of_view hI v17, decode_of_view hI v18, decode_of_view hI v19, Node.toTerm]
-
-theorem m__eo_prog_str_contains_strip_char_post_4_none {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id}
-    (h : m__eo_prog_str_contains_strip_char_post_4 σ arg1 arg2 arg3 arg4 arg5 = none) :
-    ∀ (__eo_lv_c1_2 : Term) (__eo_lv_s1_2 : Term) (__eo_lv_t1_2 : Term) (__eo_lv_c1_3 : Term), σ.decode arg4 = (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.UOp UserOp.str_len) __eo_lv_c1_2)) (Term.Numeral 1)) → σ.decode arg5 = (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.Apply (Term.UOp UserOp.str_suffixof) __eo_lv_s1_2) (Term.Apply (Term.Apply (Term.UOp UserOp.str_concat) __eo_lv_t1_2) (Term.Apply (Term.Apply (Term.UOp UserOp.str_concat) __eo_lv_c1_3) (Term.String []))))) (Term.Boolean false)) → False := by
-  intro __eo_lv_c1_2 __eo_lv_s1_2 __eo_lv_t1_2 __eo_lv_c1_3 eq4 eq5
-  obtain ⟨kp0, kp1, v0, e2, e3⟩ := decode_Apply_inv hI eq4
-  obtain ⟨kp5, kp6, v1, e7, e8⟩ := decode_Apply_inv hI e2
-  have v2 := decode_leaf_inv (n := (.UOp UserOp.eq)) (d := σ.decode) hI rfl e7
-  obtain ⟨kp11, __eo_lv_c1_2, v3, e12, e13⟩ := decode_Apply_inv hI e8
-  have v4 := decode_leaf_inv (n := (.UOp UserOp.str_len)) (d := σ.decode) hI rfl e12
-  have v5 := decode_leaf_inv (n := (.Numeral 1)) (d := σ.decode) hI rfl e3
-  obtain ⟨kp17, kp18, v6, e19, e20⟩ := decode_Apply_inv hI eq5
-  obtain ⟨kp22, kp23, v7, e24, e25⟩ := decode_Apply_inv hI e19
-  have v8 := decode_leaf_inv (n := (.UOp UserOp.eq)) (d := σ.decode) hI rfl e24
-  obtain ⟨kp28, kp29, v9, e30, e31⟩ := decode_Apply_inv hI e25
-  obtain ⟨kp33, __eo_lv_s1_2, v10, e34, e35⟩ := decode_Apply_inv hI e30
-  have v11 := decode_leaf_inv (n := (.UOp UserOp.str_suffixof)) (d := σ.decode) hI rfl e34
-  obtain ⟨kp39, kp40, v12, e41, e42⟩ := decode_Apply_inv hI e31
-  obtain ⟨kp44, __eo_lv_t1_2, v13, e45, e46⟩ := decode_Apply_inv hI e41
-  have v14 := decode_leaf_inv (n := (.UOp UserOp.str_concat)) (d := σ.decode) hI rfl e45
-  obtain ⟨kp50, kp51, v15, e52, e53⟩ := decode_Apply_inv hI e42
-  obtain ⟨kp55, __eo_lv_c1_3, v16, e56, e57⟩ := decode_Apply_inv hI e52
-  have v17 := decode_leaf_inv (n := (.UOp UserOp.str_concat)) (d := σ.decode) hI rfl e56
-  have v18 := decode_leaf_inv (n := (.String [])) (d := σ.decode) hI rfl e53
-  have v19 := decode_leaf_inv (n := (.Boolean false)) (d := σ.decode) hI rfl e20
-  simp [m__eo_prog_str_contains_strip_char_post_4, kguard, m_Apply_of_view v0, m_Apply_of_view v1, leaf_of_view v2, m_Apply_of_view v3, leaf_of_view v4, leaf_of_view v5, m_Apply_of_view v6, m_Apply_of_view v7, leaf_of_view v8, m_Apply_of_view v9, m_Apply_of_view v10, leaf_of_view v11, m_Apply_of_view v12, m_Apply_of_view v13, leaf_of_view v14, m_Apply_of_view v15, m_Apply_of_view v16, leaf_of_view v17, leaf_of_view v18, leaf_of_view v19] at h
-
-theorem m__eo_prog_str_contains_char_1_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id}
-    (h1 : arg1 < σ.size)
-    (h2 : arg2 < σ.size)
-    (h3 : arg3 < σ.size)
-    (h4 : arg4 < σ.size)
-    (h : m__eo_prog_str_contains_char_1 σ arg1 arg2 arg3 arg4 = some ()) :
-    σ.decode arg1 = Term.Stuck := by
-  obtain ⟨e, -⟩ := stuck_some h; subst e; exact decode_zero hI
-
-theorem m__eo_prog_str_contains_char_1_none {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} (h1 : arg1 < σ.size)
-    (h : m__eo_prog_str_contains_char_1 σ arg1 arg2 arg3 arg4 = none) :
-    σ.decode arg1 = Term.Stuck → False := by
-  intro e; have := decode_stuck_inv hI h1 e; subst this
-  simp [m__eo_prog_str_contains_char_1, stuck_of_zero] at h
-
-theorem m__eo_prog_str_contains_char_2_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id}
-    (h1 : arg1 < σ.size)
-    (h2 : arg2 < σ.size)
-    (h3 : arg3 < σ.size)
-    (h4 : arg4 < σ.size)
-    (h : m__eo_prog_str_contains_char_2 σ arg1 arg2 arg3 arg4 = some ()) :
-    σ.decode arg2 = Term.Stuck := by
-  obtain ⟨e, -⟩ := stuck_some h; subst e; exact decode_zero hI
-
-theorem m__eo_prog_str_contains_char_2_none {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} (h2 : arg2 < σ.size)
-    (h : m__eo_prog_str_contains_char_2 σ arg1 arg2 arg3 arg4 = none) :
-    σ.decode arg2 = Term.Stuck → False := by
-  intro e; have := decode_stuck_inv hI h2 e; subst this
-  simp [m__eo_prog_str_contains_char_2, stuck_of_zero] at h
-
-theorem m__eo_prog_str_contains_char_3_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {r__at_T0 : Id} {r___eo_lv_x1_2 : Id}
-    (h1 : arg1 < σ.size)
-    (h2 : arg2 < σ.size)
-    (h3 : arg3 < σ.size)
-    (h4 : arg4 < σ.size)
-    (h : m__eo_prog_str_contains_char_3 σ arg1 arg2 arg3 arg4 = some (r__at_T0, r___eo_lv_x1_2)) :
-    r__at_T0 < σ.size ∧ r___eo_lv_x1_2 < σ.size ∧ σ.decode arg3 = (Term.Apply (Term.UOp UserOp.Seq) (σ.decode r__at_T0)) ∧ σ.decode arg4 = (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.UOp UserOp.str_len) (σ.decode r___eo_lv_x1_2))) (Term.Numeral 1)) := by
-  unfold m__eo_prog_str_contains_char_3 at h
-  obtain ⟨kp0, _at_T0, v0, h⟩ := m_Apply_some h
-  have w3 := valid_of_view (j := kp0) hI h3 v0 (by simp [Node.children])
-  obtain ⟨v1, h⟩ := leaf_some h
-  have w4 := valid_of_view (j := _at_T0) hI h3 v0 (by simp [Node.children])
-  obtain ⟨kp5, kp6, v2, h⟩ := m_Apply_some h
-  have w9 := valid_of_view (j := kp5) hI h4 v2 (by simp [Node.children])
-  obtain ⟨kp10, kp11, v3, h⟩ := m_Apply_some h
-  have w14 := valid_of_view (j := kp10) hI w9 v3 (by simp [Node.children])
-  obtain ⟨v4, h⟩ := leaf_some h
-  have w15 := valid_of_view (j := kp11) hI w9 v3 (by simp [Node.children])
-  obtain ⟨kp16, __eo_lv_x1_2, v5, h⟩ := m_Apply_some h
-  have w19 := valid_of_view (j := kp16) hI w15 v5 (by simp [Node.children])
-  obtain ⟨v6, h⟩ := leaf_some h
-  have w20 := valid_of_view (j := __eo_lv_x1_2) hI w15 v5 (by simp [Node.children])
-  have w21 := valid_of_view (j := kp6) hI h4 v2 (by simp [Node.children])
-  obtain ⟨v7, h⟩ := leaf_some h
-  simp only [Option.some.injEq, Prod.mk.injEq] at h
-  obtain ⟨rfl, rfl⟩ := h
-  refine ⟨w4, w20, ?_, ?_⟩ <;> simp only [decode_of_view hI v0, decode_of_view hI v1, decode_of_view hI v2, decode_of_view hI v3, decode_of_view hI v4, decode_of_view hI v5, decode_of_view hI v6, decode_of_view hI v7, Node.toTerm]
-
-theorem m__eo_prog_str_contains_char_3_none {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id}
-    (h : m__eo_prog_str_contains_char_3 σ arg1 arg2 arg3 arg4 = none) :
-    ∀ (_at_T0 : Term) (__eo_lv_x1_2 : Term), σ.decode arg3 = (Term.Apply (Term.UOp UserOp.Seq) _at_T0) → σ.decode arg4 = (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.UOp UserOp.str_len) __eo_lv_x1_2)) (Term.Numeral 1)) → False := by
-  intro _at_T0 __eo_lv_x1_2 eq3 eq4
-  obtain ⟨kp0, _at_T0, v0, e1, e2⟩ := decode_Apply_inv hI eq3
-  have v1 := decode_leaf_inv (n := (.UOp UserOp.Seq)) (d := σ.decode) hI rfl e1
-  obtain ⟨kp5, kp6, v2, e7, e8⟩ := decode_Apply_inv hI eq4
-  obtain ⟨kp10, kp11, v3, e12, e13⟩ := decode_Apply_inv hI e7
-  have v4 := decode_leaf_inv (n := (.UOp UserOp.eq)) (d := σ.decode) hI rfl e12
-  obtain ⟨kp16, __eo_lv_x1_2, v5, e17, e18⟩ := decode_Apply_inv hI e13
-  have v6 := decode_leaf_inv (n := (.UOp UserOp.str_len)) (d := σ.decode) hI rfl e17
-  have v7 := decode_leaf_inv (n := (.Numeral 1)) (d := σ.decode) hI rfl e8
-  simp [m__eo_prog_str_contains_char_3, kguard, m_Apply_of_view v0, leaf_of_view v1, m_Apply_of_view v2, m_Apply_of_view v3, leaf_of_view v4, m_Apply_of_view v5, leaf_of_view v6, leaf_of_view v7] at h
-
-theorem m__eo_prog_str_at_elim_1_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id}
-    (h1 : arg1 < σ.size)
-    (h2 : arg2 < σ.size)
-    (h : m__eo_prog_str_at_elim_1 σ arg1 arg2 = some ()) :
-    σ.decode arg1 = Term.Stuck := by
-  obtain ⟨e, -⟩ := stuck_some h; subst e; exact decode_zero hI
-
-theorem m__eo_prog_str_at_elim_1_none {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} (h1 : arg1 < σ.size)
-    (h : m__eo_prog_str_at_elim_1 σ arg1 arg2 = none) :
-    σ.decode arg1 = Term.Stuck → False := by
-  intro e; have := decode_stuck_inv hI h1 e; subst this
-  simp [m__eo_prog_str_at_elim_1, stuck_of_zero] at h
-
-theorem m__eo_prog_str_at_elim_2_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id}
-    (h1 : arg1 < σ.size)
-    (h2 : arg2 < σ.size)
-    (h : m__eo_prog_str_at_elim_2 σ arg1 arg2 = some ()) :
-    σ.decode arg2 = Term.Stuck := by
-  obtain ⟨e, -⟩ := stuck_some h; subst e; exact decode_zero hI
-
-theorem m__eo_prog_str_at_elim_2_none {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} (h2 : arg2 < σ.size)
-    (h : m__eo_prog_str_at_elim_2 σ arg1 arg2 = none) :
-    σ.decode arg2 = Term.Stuck → False := by
-  intro e; have := decode_stuck_inv hI h2 e; subst this
-  simp [m__eo_prog_str_at_elim_2, stuck_of_zero] at h
-
-theorem m__eo_prog_str_replace_self_1_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id}
-    (h1 : arg1 < σ.size)
-    (h2 : arg2 < σ.size)
-    (h : m__eo_prog_str_replace_self_1 σ arg1 arg2 = some ()) :
-    σ.decode arg1 = Term.Stuck := by
-  obtain ⟨e, -⟩ := stuck_some h; subst e; exact decode_zero hI
-
-theorem m__eo_prog_str_replace_self_1_none {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} (h1 : arg1 < σ.size)
-    (h : m__eo_prog_str_replace_self_1 σ arg1 arg2 = none) :
-    σ.decode arg1 = Term.Stuck → False := by
-  intro e; have := decode_stuck_inv hI h1 e; subst this
-  simp [m__eo_prog_str_replace_self_1, stuck_of_zero] at h
-
-theorem m__eo_prog_str_replace_self_2_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id}
-    (h1 : arg1 < σ.size)
-    (h2 : arg2 < σ.size)
-    (h : m__eo_prog_str_replace_self_2 σ arg1 arg2 = some ()) :
-    σ.decode arg2 = Term.Stuck := by
-  obtain ⟨e, -⟩ := stuck_some h; subst e; exact decode_zero hI
-
-theorem m__eo_prog_str_replace_self_2_none {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} (h2 : arg2 < σ.size)
-    (h : m__eo_prog_str_replace_self_2 σ arg1 arg2 = none) :
-    σ.decode arg2 = Term.Stuck → False := by
-  intro e; have := decode_stuck_inv hI h2 e; subst this
-  simp [m__eo_prog_str_replace_self_2, stuck_of_zero] at h
-
-theorem m__eo_prog_str_replace_id_1_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id}
-    (h1 : arg1 < σ.size)
-    (h2 : arg2 < σ.size)
-    (h : m__eo_prog_str_replace_id_1 σ arg1 arg2 = some ()) :
-    σ.decode arg1 = Term.Stuck := by
-  obtain ⟨e, -⟩ := stuck_some h; subst e; exact decode_zero hI
-
-theorem m__eo_prog_str_replace_id_1_none {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} (h1 : arg1 < σ.size)
-    (h : m__eo_prog_str_replace_id_1 σ arg1 arg2 = none) :
-    σ.decode arg1 = Term.Stuck → False := by
-  intro e; have := decode_stuck_inv hI h1 e; subst this
-  simp [m__eo_prog_str_replace_id_1, stuck_of_zero] at h
-
-theorem m__eo_prog_str_replace_id_2_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id}
-    (h1 : arg1 < σ.size)
-    (h2 : arg2 < σ.size)
-    (h : m__eo_prog_str_replace_id_2 σ arg1 arg2 = some ()) :
-    σ.decode arg2 = Term.Stuck := by
-  obtain ⟨e, -⟩ := stuck_some h; subst e; exact decode_zero hI
-
-theorem m__eo_prog_str_replace_id_2_none {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} (h2 : arg2 < σ.size)
-    (h : m__eo_prog_str_replace_id_2 σ arg1 arg2 = none) :
-    σ.decode arg2 = Term.Stuck → False := by
-  intro e; have := decode_stuck_inv hI h2 e; subst this
-  simp [m__eo_prog_str_replace_id_2, stuck_of_zero] at h
-
-theorem m__eo_prog_str_replace_prefix_1_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id}
-    (h1 : arg1 < σ.size)
-    (h2 : arg2 < σ.size)
-    (h3 : arg3 < σ.size)
-    (h4 : arg4 < σ.size)
-    (h : m__eo_prog_str_replace_prefix_1 σ arg1 arg2 arg3 arg4 = some ()) :
-    σ.decode arg1 = Term.Stuck := by
-  obtain ⟨e, -⟩ := stuck_some h; subst e; exact decode_zero hI
-
-theorem m__eo_prog_str_replace_prefix_1_none {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} (h1 : arg1 < σ.size)
-    (h : m__eo_prog_str_replace_prefix_1 σ arg1 arg2 arg3 arg4 = none) :
-    σ.decode arg1 = Term.Stuck → False := by
-  intro e; have := decode_stuck_inv hI h1 e; subst this
-  simp [m__eo_prog_str_replace_prefix_1, stuck_of_zero] at h
-
-theorem m__eo_prog_str_replace_prefix_2_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id}
-    (h1 : arg1 < σ.size)
-    (h2 : arg2 < σ.size)
-    (h3 : arg3 < σ.size)
-    (h4 : arg4 < σ.size)
-    (h : m__eo_prog_str_replace_prefix_2 σ arg1 arg2 arg3 arg4 = some ()) :
-    σ.decode arg2 = Term.Stuck := by
-  obtain ⟨e, -⟩ := stuck_some h; subst e; exact decode_zero hI
-
-theorem m__eo_prog_str_replace_prefix_2_none {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} (h2 : arg2 < σ.size)
-    (h : m__eo_prog_str_replace_prefix_2 σ arg1 arg2 arg3 arg4 = none) :
-    σ.decode arg2 = Term.Stuck → False := by
-  intro e; have := decode_stuck_inv hI h2 e; subst this
-  simp [m__eo_prog_str_replace_prefix_2, stuck_of_zero] at h
-
-theorem m__eo_prog_str_replace_prefix_3_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id}
-    (h1 : arg1 < σ.size)
-    (h2 : arg2 < σ.size)
-    (h3 : arg3 < σ.size)
-    (h4 : arg4 < σ.size)
-    (h : m__eo_prog_str_replace_prefix_3 σ arg1 arg2 arg3 arg4 = some ()) :
-    σ.decode arg3 = Term.Stuck := by
-  obtain ⟨e, -⟩ := stuck_some h; subst e; exact decode_zero hI
-
-theorem m__eo_prog_str_replace_prefix_3_none {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} (h3 : arg3 < σ.size)
-    (h : m__eo_prog_str_replace_prefix_3 σ arg1 arg2 arg3 arg4 = none) :
-    σ.decode arg3 = Term.Stuck → False := by
-  intro e; have := decode_stuck_inv hI h3 e; subst this
-  simp [m__eo_prog_str_replace_prefix_3, stuck_of_zero] at h
-
-theorem m__eo_prog_str_replace_prefix_4_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id}
-    (h1 : arg1 < σ.size)
-    (h2 : arg2 < σ.size)
-    (h3 : arg3 < σ.size)
-    (h4 : arg4 < σ.size)
-    (h : m__eo_prog_str_replace_prefix_4 σ arg1 arg2 arg3 arg4 = some ()) :
-    σ.decode arg4 = Term.Stuck := by
-  obtain ⟨e, -⟩ := stuck_some h; subst e; exact decode_zero hI
-
-theorem m__eo_prog_str_replace_prefix_4_none {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} (h4 : arg4 < σ.size)
-    (h : m__eo_prog_str_replace_prefix_4 σ arg1 arg2 arg3 arg4 = none) :
-    σ.decode arg4 = Term.Stuck → False := by
-  intro e; have := decode_stuck_inv hI h4 e; subst this
-  simp [m__eo_prog_str_replace_prefix_4, stuck_of_zero] at h
-
-theorem m__eo_prog_str_replace_prefix_concat_1_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id}
-    (h1 : arg1 < σ.size)
-    (h2 : arg2 < σ.size)
-    (h3 : arg3 < σ.size)
-    (h4 : arg4 < σ.size)
-    (h : m__eo_prog_str_replace_prefix_concat_1 σ arg1 arg2 arg3 arg4 = some ()) :
-    σ.decode arg1 = Term.Stuck := by
-  obtain ⟨e, -⟩ := stuck_some h; subst e; exact decode_zero hI
-
-theorem m__eo_prog_str_replace_prefix_concat_1_none {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} (h1 : arg1 < σ.size)
-    (h : m__eo_prog_str_replace_prefix_concat_1 σ arg1 arg2 arg3 arg4 = none) :
-    σ.decode arg1 = Term.Stuck → False := by
-  intro e; have := decode_stuck_inv hI h1 e; subst this
-  simp [m__eo_prog_str_replace_prefix_concat_1, stuck_of_zero] at h
-
-theorem m__eo_prog_str_replace_prefix_concat_2_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id}
-    (h1 : arg1 < σ.size)
-    (h2 : arg2 < σ.size)
-    (h3 : arg3 < σ.size)
-    (h4 : arg4 < σ.size)
-    (h : m__eo_prog_str_replace_prefix_concat_2 σ arg1 arg2 arg3 arg4 = some ()) :
-    σ.decode arg2 = Term.Stuck := by
-  obtain ⟨e, -⟩ := stuck_some h; subst e; exact decode_zero hI
-
-theorem m__eo_prog_str_replace_prefix_concat_2_none {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} (h2 : arg2 < σ.size)
-    (h : m__eo_prog_str_replace_prefix_concat_2 σ arg1 arg2 arg3 arg4 = none) :
-    σ.decode arg2 = Term.Stuck → False := by
-  intro e; have := decode_stuck_inv hI h2 e; subst this
-  simp [m__eo_prog_str_replace_prefix_concat_2, stuck_of_zero] at h
-
-theorem m__eo_prog_str_replace_prefix_concat_3_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id}
-    (h1 : arg1 < σ.size)
-    (h2 : arg2 < σ.size)
-    (h3 : arg3 < σ.size)
-    (h4 : arg4 < σ.size)
-    (h : m__eo_prog_str_replace_prefix_concat_3 σ arg1 arg2 arg3 arg4 = some ()) :
-    σ.decode arg3 = Term.Stuck := by
-  obtain ⟨e, -⟩ := stuck_some h; subst e; exact decode_zero hI
-
-theorem m__eo_prog_str_replace_prefix_concat_3_none {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} (h3 : arg3 < σ.size)
-    (h : m__eo_prog_str_replace_prefix_concat_3 σ arg1 arg2 arg3 arg4 = none) :
-    σ.decode arg3 = Term.Stuck → False := by
-  intro e; have := decode_stuck_inv hI h3 e; subst this
-  simp [m__eo_prog_str_replace_prefix_concat_3, stuck_of_zero] at h
-
-theorem m__eo_prog_str_replace_prefix_concat_4_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id}
-    (h1 : arg1 < σ.size)
-    (h2 : arg2 < σ.size)
-    (h3 : arg3 < σ.size)
-    (h4 : arg4 < σ.size)
-    (h : m__eo_prog_str_replace_prefix_concat_4 σ arg1 arg2 arg3 arg4 = some ()) :
-    σ.decode arg4 = Term.Stuck := by
-  obtain ⟨e, -⟩ := stuck_some h; subst e; exact decode_zero hI
-
-theorem m__eo_prog_str_replace_prefix_concat_4_none {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} (h4 : arg4 < σ.size)
-    (h : m__eo_prog_str_replace_prefix_concat_4 σ arg1 arg2 arg3 arg4 = none) :
-    σ.decode arg4 = Term.Stuck → False := by
-  intro e; have := decode_stuck_inv hI h4 e; subst this
-  simp [m__eo_prog_str_replace_prefix_concat_4, stuck_of_zero] at h
-
-theorem m__eo_prog_str_replace_strip_char_pre_1_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id}
-    (h1 : arg1 < σ.size)
-    (h2 : arg2 < σ.size)
-    (h3 : arg3 < σ.size)
-    (h4 : arg4 < σ.size)
-    (h5 : arg5 < σ.size)
-    (h6 : arg6 < σ.size)
-    (h7 : arg7 < σ.size)
-    (h : m__eo_prog_str_replace_strip_char_pre_1 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 = some ()) :
-    σ.decode arg1 = Term.Stuck := by
-  obtain ⟨e, -⟩ := stuck_some h; subst e; exact decode_zero hI
-
-theorem m__eo_prog_str_replace_strip_char_pre_1_none {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id} (h1 : arg1 < σ.size)
-    (h : m__eo_prog_str_replace_strip_char_pre_1 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 = none) :
-    σ.decode arg1 = Term.Stuck → False := by
-  intro e; have := decode_stuck_inv hI h1 e; subst this
-  simp [m__eo_prog_str_replace_strip_char_pre_1, stuck_of_zero] at h
-
-theorem m__eo_prog_str_replace_strip_char_pre_2_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id}
-    (h1 : arg1 < σ.size)
-    (h2 : arg2 < σ.size)
-    (h3 : arg3 < σ.size)
-    (h4 : arg4 < σ.size)
-    (h5 : arg5 < σ.size)
-    (h6 : arg6 < σ.size)
-    (h7 : arg7 < σ.size)
-    (h : m__eo_prog_str_replace_strip_char_pre_2 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 = some ()) :
-    σ.decode arg2 = Term.Stuck := by
-  obtain ⟨e, -⟩ := stuck_some h; subst e; exact decode_zero hI
-
-theorem m__eo_prog_str_replace_strip_char_pre_2_none {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id} (h2 : arg2 < σ.size)
-    (h : m__eo_prog_str_replace_strip_char_pre_2 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 = none) :
-    σ.decode arg2 = Term.Stuck → False := by
-  intro e; have := decode_stuck_inv hI h2 e; subst this
-  simp [m__eo_prog_str_replace_strip_char_pre_2, stuck_of_zero] at h
-
-theorem m__eo_prog_str_replace_strip_char_pre_3_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id}
-    (h1 : arg1 < σ.size)
-    (h2 : arg2 < σ.size)
-    (h3 : arg3 < σ.size)
-    (h4 : arg4 < σ.size)
-    (h5 : arg5 < σ.size)
-    (h6 : arg6 < σ.size)
-    (h7 : arg7 < σ.size)
-    (h : m__eo_prog_str_replace_strip_char_pre_3 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 = some ()) :
-    σ.decode arg3 = Term.Stuck := by
-  obtain ⟨e, -⟩ := stuck_some h; subst e; exact decode_zero hI
-
-theorem m__eo_prog_str_replace_strip_char_pre_3_none {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id} (h3 : arg3 < σ.size)
-    (h : m__eo_prog_str_replace_strip_char_pre_3 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 = none) :
-    σ.decode arg3 = Term.Stuck → False := by
-  intro e; have := decode_stuck_inv hI h3 e; subst this
-  simp [m__eo_prog_str_replace_strip_char_pre_3, stuck_of_zero] at h
-
-theorem m__eo_prog_str_replace_strip_char_pre_4_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id}
-    (h1 : arg1 < σ.size)
-    (h2 : arg2 < σ.size)
-    (h3 : arg3 < σ.size)
-    (h4 : arg4 < σ.size)
-    (h5 : arg5 < σ.size)
-    (h6 : arg6 < σ.size)
-    (h7 : arg7 < σ.size)
-    (h : m__eo_prog_str_replace_strip_char_pre_4 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 = some ()) :
-    σ.decode arg4 = Term.Stuck := by
-  obtain ⟨e, -⟩ := stuck_some h; subst e; exact decode_zero hI
-
-theorem m__eo_prog_str_replace_strip_char_pre_4_none {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id} (h4 : arg4 < σ.size)
-    (h : m__eo_prog_str_replace_strip_char_pre_4 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 = none) :
-    σ.decode arg4 = Term.Stuck → False := by
-  intro e; have := decode_stuck_inv hI h4 e; subst this
-  simp [m__eo_prog_str_replace_strip_char_pre_4, stuck_of_zero] at h
-
-theorem m__eo_prog_str_replace_strip_char_pre_5_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id}
-    (h1 : arg1 < σ.size)
-    (h2 : arg2 < σ.size)
-    (h3 : arg3 < σ.size)
-    (h4 : arg4 < σ.size)
-    (h5 : arg5 < σ.size)
-    (h6 : arg6 < σ.size)
-    (h7 : arg7 < σ.size)
-    (h : m__eo_prog_str_replace_strip_char_pre_5 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 = some ()) :
-    σ.decode arg5 = Term.Stuck := by
-  obtain ⟨e, -⟩ := stuck_some h; subst e; exact decode_zero hI
-
-theorem m__eo_prog_str_replace_strip_char_pre_5_none {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id} (h5 : arg5 < σ.size)
-    (h : m__eo_prog_str_replace_strip_char_pre_5 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 = none) :
-    σ.decode arg5 = Term.Stuck → False := by
-  intro e; have := decode_stuck_inv hI h5 e; subst this
-  simp [m__eo_prog_str_replace_strip_char_pre_5, stuck_of_zero] at h
-
-theorem m__eo_prog_str_replace_strip_char_pre_6_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id} {r___eo_lv_c1_2 : Id} {r___eo_lv_s1_2 : Id} {r___eo_lv_c1_3 : Id} {r___eo_lv_t1_2 : Id} {r___eo_lv_ts1_2 : Id}
-    (h1 : arg1 < σ.size)
-    (h2 : arg2 < σ.size)
-    (h3 : arg3 < σ.size)
-    (h4 : arg4 < σ.size)
-    (h5 : arg5 < σ.size)
-    (h6 : arg6 < σ.size)
-    (h7 : arg7 < σ.size)
-    (h : m__eo_prog_str_replace_strip_char_pre_6 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 = some (r___eo_lv_c1_2, r___eo_lv_s1_2, r___eo_lv_c1_3, r___eo_lv_t1_2, r___eo_lv_ts1_2)) :
-    r___eo_lv_c1_2 < σ.size ∧ r___eo_lv_s1_2 < σ.size ∧ r___eo_lv_c1_3 < σ.size ∧ r___eo_lv_t1_2 < σ.size ∧ r___eo_lv_ts1_2 < σ.size ∧ σ.decode arg6 = (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.UOp UserOp.str_len) (σ.decode r___eo_lv_c1_2))) (Term.Numeral 1)) ∧ σ.decode arg7 = (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.Apply (Term.UOp UserOp.str_prefixof) (σ.decode r___eo_lv_s1_2)) (Term.Apply (Term.Apply (Term.UOp UserOp.str_concat) (σ.decode r___eo_lv_c1_3)) (Term.Apply (Term.Apply (Term.UOp UserOp.str_concat) (σ.decode r___eo_lv_t1_2)) (σ.decode r___eo_lv_ts1_2))))) (Term.Boolean false)) := by
-  unfold m__eo_prog_str_replace_strip_char_pre_6 at h
-  obtain ⟨kp0, kp1, v0, h⟩ := m_Apply_some h
-  have w4 := valid_of_view (j := kp0) hI h6 v0 (by simp [Node.children])
-  obtain ⟨kp5, kp6, v1, h⟩ := m_Apply_some h
-  have w9 := valid_of_view (j := kp5) hI w4 v1 (by simp [Node.children])
-  obtain ⟨v2, h⟩ := leaf_some h
-  have w10 := valid_of_view (j := kp6) hI w4 v1 (by simp [Node.children])
-  obtain ⟨kp11, __eo_lv_c1_2, v3, h⟩ := m_Apply_some h
-  have w14 := valid_of_view (j := kp11) hI w10 v3 (by simp [Node.children])
-  obtain ⟨v4, h⟩ := leaf_some h
-  have w15 := valid_of_view (j := __eo_lv_c1_2) hI w10 v3 (by simp [Node.children])
-  have w16 := valid_of_view (j := kp1) hI h6 v0 (by simp [Node.children])
-  obtain ⟨v5, h⟩ := leaf_some h
-  obtain ⟨kp17, kp18, v6, h⟩ := m_Apply_some h
-  have w21 := valid_of_view (j := kp17) hI h7 v6 (by simp [Node.children])
-  obtain ⟨kp22, kp23, v7, h⟩ := m_Apply_some h
-  have w26 := valid_of_view (j := kp22) hI w21 v7 (by simp [Node.children])
-  obtain ⟨v8, h⟩ := leaf_some h
-  have w27 := valid_of_view (j := kp23) hI w21 v7 (by simp [Node.children])
-  obtain ⟨kp28, kp29, v9, h⟩ := m_Apply_some h
-  have w32 := valid_of_view (j := kp28) hI w27 v9 (by simp [Node.children])
-  obtain ⟨kp33, __eo_lv_s1_2, v10, h⟩ := m_Apply_some h
-  have w36 := valid_of_view (j := kp33) hI w32 v10 (by simp [Node.children])
-  obtain ⟨v11, h⟩ := leaf_some h
-  have w37 := valid_of_view (j := __eo_lv_s1_2) hI w32 v10 (by simp [Node.children])
-  have w38 := valid_of_view (j := kp29) hI w27 v9 (by simp [Node.children])
-  obtain ⟨kp39, kp40, v12, h⟩ := m_Apply_some h
-  have w43 := valid_of_view (j := kp39) hI w38 v12 (by simp [Node.children])
-  obtain ⟨kp44, __eo_lv_c1_3, v13, h⟩ := m_Apply_some h
-  have w47 := valid_of_view (j := kp44) hI w43 v13 (by simp [Node.children])
-  obtain ⟨v14, h⟩ := leaf_some h
-  have w48 := valid_of_view (j := __eo_lv_c1_3) hI w43 v13 (by simp [Node.children])
-  have w49 := valid_of_view (j := kp40) hI w38 v12 (by simp [Node.children])
-  obtain ⟨kp50, __eo_lv_ts1_2, v15, h⟩ := m_Apply_some h
-  have w53 := valid_of_view (j := kp50) hI w49 v15 (by simp [Node.children])
-  obtain ⟨kp54, __eo_lv_t1_2, v16, h⟩ := m_Apply_some h
-  have w57 := valid_of_view (j := kp54) hI w53 v16 (by simp [Node.children])
-  obtain ⟨v17, h⟩ := leaf_some h
-  have w58 := valid_of_view (j := __eo_lv_t1_2) hI w53 v16 (by simp [Node.children])
-  have w59 := valid_of_view (j := __eo_lv_ts1_2) hI w49 v15 (by simp [Node.children])
-  have w60 := valid_of_view (j := kp18) hI h7 v6 (by simp [Node.children])
-  obtain ⟨v18, h⟩ := leaf_some h
-  simp only [Option.some.injEq, Prod.mk.injEq] at h
-  obtain ⟨rfl, rfl, rfl, rfl, rfl⟩ := h
-  refine ⟨w15, w37, w48, w58, w59, ?_, ?_⟩ <;> simp only [decode_of_view hI v0, decode_of_view hI v1, decode_of_view hI v2, decode_of_view hI v3, decode_of_view hI v4, decode_of_view hI v5, decode_of_view hI v6, decode_of_view hI v7, decode_of_view hI v8, decode_of_view hI v9, decode_of_view hI v10, decode_of_view hI v11, decode_of_view hI v12, decode_of_view hI v13, decode_of_view hI v14, decode_of_view hI v15, decode_of_view hI v16, decode_of_view hI v17, decode_of_view hI v18, Node.toTerm]
-
-theorem m__eo_prog_str_replace_strip_char_pre_6_none {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {arg5 : Id} {arg6 : Id} {arg7 : Id}
-    (h : m__eo_prog_str_replace_strip_char_pre_6 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 = none) :
-    ∀ (__eo_lv_c1_2 : Term) (__eo_lv_s1_2 : Term) (__eo_lv_c1_3 : Term) (__eo_lv_t1_2 : Term) (__eo_lv_ts1_2 : Term), σ.decode arg6 = (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.UOp UserOp.str_len) __eo_lv_c1_2)) (Term.Numeral 1)) → σ.decode arg7 = (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.Apply (Term.UOp UserOp.str_prefixof) __eo_lv_s1_2) (Term.Apply (Term.Apply (Term.UOp UserOp.str_concat) __eo_lv_c1_3) (Term.Apply (Term.Apply (Term.UOp UserOp.str_concat) __eo_lv_t1_2) __eo_lv_ts1_2)))) (Term.Boolean false)) → False := by
-  intro __eo_lv_c1_2 __eo_lv_s1_2 __eo_lv_c1_3 __eo_lv_t1_2 __eo_lv_ts1_2 eq6 eq7
-  obtain ⟨kp0, kp1, v0, e2, e3⟩ := decode_Apply_inv hI eq6
-  obtain ⟨kp5, kp6, v1, e7, e8⟩ := decode_Apply_inv hI e2
-  have v2 := decode_leaf_inv (n := (.UOp UserOp.eq)) (d := σ.decode) hI rfl e7
-  obtain ⟨kp11, __eo_lv_c1_2, v3, e12, e13⟩ := decode_Apply_inv hI e8
-  have v4 := decode_leaf_inv (n := (.UOp UserOp.str_len)) (d := σ.decode) hI rfl e12
-  have v5 := decode_leaf_inv (n := (.Numeral 1)) (d := σ.decode) hI rfl e3
-  obtain ⟨kp17, kp18, v6, e19, e20⟩ := decode_Apply_inv hI eq7
-  obtain ⟨kp22, kp23, v7, e24, e25⟩ := decode_Apply_inv hI e19
-  have v8 := decode_leaf_inv (n := (.UOp UserOp.eq)) (d := σ.decode) hI rfl e24
-  obtain ⟨kp28, kp29, v9, e30, e31⟩ := decode_Apply_inv hI e25
-  obtain ⟨kp33, __eo_lv_s1_2, v10, e34, e35⟩ := decode_Apply_inv hI e30
-  have v11 := decode_leaf_inv (n := (.UOp UserOp.str_prefixof)) (d := σ.decode) hI rfl e34
-  obtain ⟨kp39, kp40, v12, e41, e42⟩ := decode_Apply_inv hI e31
-  obtain ⟨kp44, __eo_lv_c1_3, v13, e45, e46⟩ := decode_Apply_inv hI e41
-  have v14 := decode_leaf_inv (n := (.UOp UserOp.str_concat)) (d := σ.decode) hI rfl e45
-  obtain ⟨kp50, __eo_lv_ts1_2, v15, e51, e52⟩ := decode_Apply_inv hI e42
-  obtain ⟨kp54, __eo_lv_t1_2, v16, e55, e56⟩ := decode_Apply_inv hI e51
-  have v17 := decode_leaf_inv (n := (.UOp UserOp.str_concat)) (d := σ.decode) hI rfl e55
-  have v18 := decode_leaf_inv (n := (.Boolean false)) (d := σ.decode) hI rfl e20
-  simp [m__eo_prog_str_replace_strip_char_pre_6, kguard, m_Apply_of_view v0, m_Apply_of_view v1, leaf_of_view v2, m_Apply_of_view v3, leaf_of_view v4, leaf_of_view v5, m_Apply_of_view v6, m_Apply_of_view v7, leaf_of_view v8, m_Apply_of_view v9, m_Apply_of_view v10, leaf_of_view v11, m_Apply_of_view v12, m_Apply_of_view v13, leaf_of_view v14, m_Apply_of_view v15, m_Apply_of_view v16, leaf_of_view v17, leaf_of_view v18] at h
-
-theorem m__eo_prog_str_replace_no_contains_1_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id}
-    (h1 : arg1 < σ.size)
-    (h2 : arg2 < σ.size)
-    (h3 : arg3 < σ.size)
-    (h4 : arg4 < σ.size)
-    (h : m__eo_prog_str_replace_no_contains_1 σ arg1 arg2 arg3 arg4 = some ()) :
-    σ.decode arg1 = Term.Stuck := by
-  obtain ⟨e, -⟩ := stuck_some h; subst e; exact decode_zero hI
-
-theorem m__eo_prog_str_replace_no_contains_1_none {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} (h1 : arg1 < σ.size)
-    (h : m__eo_prog_str_replace_no_contains_1 σ arg1 arg2 arg3 arg4 = none) :
-    σ.decode arg1 = Term.Stuck → False := by
-  intro e; have := decode_stuck_inv hI h1 e; subst this
-  simp [m__eo_prog_str_replace_no_contains_1, stuck_of_zero] at h
-
-theorem m__eo_prog_str_replace_no_contains_2_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id}
-    (h1 : arg1 < σ.size)
-    (h2 : arg2 < σ.size)
-    (h3 : arg3 < σ.size)
-    (h4 : arg4 < σ.size)
-    (h : m__eo_prog_str_replace_no_contains_2 σ arg1 arg2 arg3 arg4 = some ()) :
-    σ.decode arg2 = Term.Stuck := by
-  obtain ⟨e, -⟩ := stuck_some h; subst e; exact decode_zero hI
-
-theorem m__eo_prog_str_replace_no_contains_2_none {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} (h2 : arg2 < σ.size)
-    (h : m__eo_prog_str_replace_no_contains_2 σ arg1 arg2 arg3 arg4 = none) :
-    σ.decode arg2 = Term.Stuck → False := by
-  intro e; have := decode_stuck_inv hI h2 e; subst this
-  simp [m__eo_prog_str_replace_no_contains_2, stuck_of_zero] at h
-
-theorem m__eo_prog_str_replace_no_contains_3_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id}
-    (h1 : arg1 < σ.size)
-    (h2 : arg2 < σ.size)
-    (h3 : arg3 < σ.size)
-    (h4 : arg4 < σ.size)
-    (h : m__eo_prog_str_replace_no_contains_3 σ arg1 arg2 arg3 arg4 = some ()) :
-    σ.decode arg3 = Term.Stuck := by
-  obtain ⟨e, -⟩ := stuck_some h; subst e; exact decode_zero hI
-
-theorem m__eo_prog_str_replace_no_contains_3_none {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} (h3 : arg3 < σ.size)
-    (h : m__eo_prog_str_replace_no_contains_3 σ arg1 arg2 arg3 arg4 = none) :
-    σ.decode arg3 = Term.Stuck → False := by
-  intro e; have := decode_stuck_inv hI h3 e; subst this
-  simp [m__eo_prog_str_replace_no_contains_3, stuck_of_zero] at h
-
-theorem m__eo_prog_str_replace_no_contains_4_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {arg4 : Id} {r___eo_lv_t1_2 : Id} {r___eo_lv_s1_2 : Id}
-    (h1 : arg1 < σ.size)
-    (h2 : arg2 < σ.size)
-    (h3 : arg3 < σ.size)
-    (h4 : arg4 < σ.size)
-    (h : m__eo_prog_str_replace_no_contains_4 σ arg1 arg2 arg3 arg4 = some (r___eo_lv_t1_2, r___eo_lv_s1_2)) :
-    r___eo_lv_t1_2 < σ.size ∧ r___eo_lv_s1_2 < σ.size ∧ σ.decode arg4 = (Term.Apply (Term.Apply (Term.UOp UserOp.eq) (Term.Apply (Term.Apply (Term.UOp UserOp.str_contains) (σ.decode r___eo_lv_t1_2)) (σ.decode r___eo_lv_s1_2))) (Term.Boolean false)) := by
-  unfold m__eo_prog_str_replace_no_contains_4 at h
-  obtain ⟨kp0, kp1, v0, h⟩ := m_Apply_some h
-  have w4 := valid_of_view (j := kp0) hI h4 v0 (by simp [Node.children])
-  obtain ⟨kp5, kp6, v1, h⟩ := m_Apply_some h
-  have w9 := valid_of_view (j := kp5) hI w4 v1 (by simp [Node.children])
-  obtain ⟨v2, h⟩ := leaf_some h
-  have w10 := valid_of_view (j := kp6) hI w4 v1 (by simp [Node.children])
-  obtain ⟨kp11, __eo_lv_s1_2, v3, h⟩ := m_Apply_some h
-  have w14 := valid_of_view (j := kp11) hI w10 v3 (by simp [Node.children])
-  obtain ⟨kp15, __eo_lv_t1_2, v4, h⟩ := m_Apply_some h
-  have w18 := valid_of_view (j := kp15) hI w14 v4 (by simp [Node.children])
-  obtain ⟨v5, h⟩ := leaf_some h
-  have w19 := valid_of_view (j := __eo_lv_t1_2) hI w14 v4 (by simp [Node.children])
-  have w20 := valid_of_view (j := __eo_lv_s1_2) hI w10 v3 (by simp [Node.children])
-  have w21 := valid_of_view (j := kp1) hI h4 v0 (by simp [Node.children])
-  obtain ⟨v6, h⟩ := leaf_some h
-  simp only [Option.some.injEq, Prod.mk.injEq] at h
-  obtain ⟨rfl, rfl⟩ := h
-  refine ⟨w19, w20, ?_⟩ <;> simp only [decode_of_view hI v0, decode_of_view hI v1, decode_of_view hI v2, decode_of_view hI v3, decode_of_view hI v4, decode_of_view hI v5, decode_of_view hI v6, Node.toTerm]
 
 
 end Kairos.Gen

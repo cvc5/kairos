@@ -16,7 +16,7 @@ set_option maxRecDepth 100000
 namespace Kairos.Gen
 open Eo Kairos Store SmtEval
 
-/-! Generated 1131 of 1171 programs (0 lifted, 23 native); 3 over native values are Logos's own. Left out:
+/-! Generated 1147 of 1187 programs (0 lifted, 23 native); 3 over native values are Logos's own. Left out:
   __eo_Numeral: defined by a non-program definition
   __eo_empty_binary: defined by a non-program definition
   __eo_dtc_resolve: an argument of a type not supported yet
@@ -4217,6 +4217,9 @@ def m__str_is_compatible_2 (σ : Store) (arg1 : Id) (arg2 : Id) : Option Unit :=
 def m__str_is_compatible_3 (σ : Store) (arg1 : Id) (arg2 : Id) : Option (Id × Id × Id × Id) :=
   σ.m_Apply arg1 fun kp0 xs1 => σ.m_Apply kp0 fun kp4 c1 => σ.leaf kp4 (.UOp UserOp.str_concat) (σ.m_Apply arg2 fun kp10 xs2 => σ.m_Apply kp10 fun kp14 __eo_lv_c1_2 => σ.leaf kp14 (.UOp UserOp.str_concat) (some (c1, xs1, __eo_lv_c1_2, xs2)))
 
+def m__str_tail_1 (σ : Store) (arg1 : Id) : Option (Id × Id) :=
+  σ.m_Apply arg1 fun kp0 s => σ.m_Apply kp0 fun kp4 c => σ.leaf kp4 (.UOp UserOp.str_concat) (some (c, s))
+
 def m__str_overlap_rec_1 (σ : Store) (arg1 : Id) (arg2 : Id) : Option Unit :=
   Store.stuck arg1 (some ())
 
@@ -5300,6 +5303,9 @@ def m__eo_prog_arith_int_div_total_one_1 (σ : Store) (arg1 : Id) : Option Unit 
 def m__eo_prog_arith_int_div_total_zero_1 (σ : Store) (arg1 : Id) : Option Unit :=
   Store.stuck arg1 (some ())
 
+def m__eo_prog_arith_int_div_total_zero_num_1 (σ : Store) (arg1 : Id) : Option Unit :=
+  Store.stuck arg1 (some ())
+
 def m__eo_prog_arith_int_div_total_neg_1 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) : Option Unit :=
   Store.stuck arg1 (some ())
 
@@ -5322,6 +5328,9 @@ def m__eo_prog_arith_int_mod_total_one_1 (σ : Store) (arg1 : Id) : Option Unit 
   Store.stuck arg1 (some ())
 
 def m__eo_prog_arith_int_mod_total_zero_1 (σ : Store) (arg1 : Id) : Option Unit :=
+  Store.stuck arg1 (some ())
+
+def m__eo_prog_arith_int_mod_total_zero_num_1 (σ : Store) (arg1 : Id) : Option Unit :=
   Store.stuck arg1 (some ())
 
 def m__eo_prog_arith_int_mod_total_neg_1 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) : Option Unit :=
@@ -5461,6 +5470,30 @@ def m__eo_prog_arith_mod_over_mod_mult_4 (σ : Store) (arg1 : Id) (arg2 : Id) (a
 
 def m__eo_prog_arith_mod_over_mod_mult_5 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) : Option Id :=
   σ.m_Apply arg5 fun kp0 kp1 => σ.m_Apply kp0 fun kp5 kp6 => σ.leaf kp5 (.UOp UserOp.eq) (σ.m_Apply kp6 fun kp11 kp12 => σ.m_Apply kp11 fun kp16 __eo_lv_c1_2 => σ.leaf kp16 (.UOp UserOp.eq) (σ.leaf kp12 (.Numeral 0) (σ.leaf kp1 (.Boolean false) (some __eo_lv_c1_2))))
+
+def m__eo_prog_arith_mod_two_square_1_1 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) : Option Unit :=
+  Store.stuck arg1 (some ())
+
+def m__eo_prog_arith_mod_two_square_1_2 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) : Option Unit :=
+  Store.stuck arg2 (some ())
+
+def m__eo_prog_arith_mod_two_square_1_3 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) : Option Unit :=
+  Store.stuck arg3 (some ())
+
+def m__eo_prog_arith_mod_two_square_1 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) : Option Unit :=
+  Store.stuck arg1 (some ())
+
+def m__eo_prog_arith_mod_two_square_2 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) : Option Unit :=
+  Store.stuck arg2 (some ())
+
+def m__eo_prog_arith_mod_two_square_3 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) : Option Unit :=
+  Store.stuck arg3 (some ())
+
+def m__eo_prog_arith_mod_two_square_4 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) : Option Unit :=
+  Store.stuck arg4 (some ())
+
+def m__eo_prog_arith_mod_two_square_5 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) : Option Unit :=
+  Store.stuck arg5 (some ())
 
 def m__eo_prog_arith_int_eq_conflict_1 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) : Option Unit :=
   Store.stuck arg1 (some ())
@@ -8264,6 +8297,42 @@ def m__eo_prog_str_concat_unify_base_rev_3 (σ : Store) (arg1 : Id) (arg2 : Id) 
 def m__eo_prog_str_concat_unify_base_rev_4 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) : Option Id :=
   σ.m_Apply arg4 fun kp0 _at_T0 => σ.leaf kp0 (.UOp UserOp.Seq) (some _at_T0)
 
+def m__eo_prog_str_prefixof_concat_clash_1 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) (arg6 : Id) (arg7 : Id) : Option Unit :=
+  Store.stuck arg1 (some ())
+
+def m__eo_prog_str_prefixof_concat_clash_2 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) (arg6 : Id) (arg7 : Id) : Option Unit :=
+  Store.stuck arg2 (some ())
+
+def m__eo_prog_str_prefixof_concat_clash_3 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) (arg6 : Id) (arg7 : Id) : Option Unit :=
+  Store.stuck arg3 (some ())
+
+def m__eo_prog_str_prefixof_concat_clash_4 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) (arg6 : Id) (arg7 : Id) : Option Unit :=
+  Store.stuck arg4 (some ())
+
+def m__eo_prog_str_prefixof_concat_clash_5 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) (arg6 : Id) (arg7 : Id) : Option Unit :=
+  Store.stuck arg5 (some ())
+
+def m__eo_prog_str_prefixof_concat_clash_6 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) (arg6 : Id) (arg7 : Id) : Option (Id × Id × Id × Id) :=
+  σ.m_Apply arg6 fun kp0 kp1 => σ.m_Apply kp0 fun kp5 kp6 => σ.leaf kp5 (.UOp UserOp.eq) (σ.m_Apply kp6 fun kp11 __eo_lv_c1_2 => σ.leaf kp11 (.UOp UserOp.str_len) (σ.m_Apply kp1 fun kp17 __eo_lv_d1_2 => σ.leaf kp17 (.UOp UserOp.str_len) (σ.m_Apply arg7 fun kp22 kp23 => σ.m_Apply kp22 fun kp27 kp28 => σ.leaf kp27 (.UOp UserOp.eq) (σ.m_Apply kp28 fun kp33 __eo_lv_d1_3 => σ.m_Apply kp33 fun kp37 __eo_lv_c1_3 => σ.leaf kp37 (.UOp UserOp.eq) (σ.leaf kp23 (.Boolean false) (some (__eo_lv_c1_2, __eo_lv_d1_2, __eo_lv_c1_3, __eo_lv_d1_3)))))))
+
+def m__eo_prog_str_suffixof_concat_clash_1 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) (arg6 : Id) (arg7 : Id) : Option Unit :=
+  Store.stuck arg1 (some ())
+
+def m__eo_prog_str_suffixof_concat_clash_2 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) (arg6 : Id) (arg7 : Id) : Option Unit :=
+  Store.stuck arg2 (some ())
+
+def m__eo_prog_str_suffixof_concat_clash_3 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) (arg6 : Id) (arg7 : Id) : Option Unit :=
+  Store.stuck arg3 (some ())
+
+def m__eo_prog_str_suffixof_concat_clash_4 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) (arg6 : Id) (arg7 : Id) : Option Unit :=
+  Store.stuck arg4 (some ())
+
+def m__eo_prog_str_suffixof_concat_clash_5 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) (arg6 : Id) (arg7 : Id) : Option Unit :=
+  Store.stuck arg5 (some ())
+
+def m__eo_prog_str_suffixof_concat_clash_6 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) (arg6 : Id) (arg7 : Id) : Option (Id × Id × Id × Id) :=
+  σ.m_Apply arg6 fun kp0 kp1 => σ.m_Apply kp0 fun kp5 kp6 => σ.leaf kp5 (.UOp UserOp.eq) (σ.m_Apply kp6 fun kp11 __eo_lv_c1_2 => σ.leaf kp11 (.UOp UserOp.str_len) (σ.m_Apply kp1 fun kp17 __eo_lv_d1_2 => σ.leaf kp17 (.UOp UserOp.str_len) (σ.m_Apply arg7 fun kp22 kp23 => σ.m_Apply kp22 fun kp27 kp28 => σ.leaf kp27 (.UOp UserOp.eq) (σ.m_Apply kp28 fun kp33 __eo_lv_d1_3 => σ.m_Apply kp33 fun kp37 __eo_lv_c1_3 => σ.leaf kp37 (.UOp UserOp.eq) (σ.leaf kp23 (.Boolean false) (some (__eo_lv_c1_2, __eo_lv_d1_2, __eo_lv_c1_3, __eo_lv_d1_3)))))))
+
 def m__eo_prog_str_prefixof_elim_1 (σ : Store) (arg1 : Id) (arg2 : Id) : Option Unit :=
   Store.stuck arg1 (some ())
 
@@ -8675,6 +8744,36 @@ def m__eo_prog_str_replace_strip_char_pre_5 (σ : Store) (arg1 : Id) (arg2 : Id)
 def m__eo_prog_str_replace_strip_char_pre_6 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) (arg6 : Id) (arg7 : Id) : Option (Id × Id × Id × Id × Id) :=
   σ.m_Apply arg6 fun kp0 kp1 => σ.m_Apply kp0 fun kp5 kp6 => σ.leaf kp5 (.UOp UserOp.eq) (σ.m_Apply kp6 fun kp11 __eo_lv_c1_2 => σ.leaf kp11 (.UOp UserOp.str_len) (σ.leaf kp1 (.Numeral 1) (σ.m_Apply arg7 fun kp17 kp18 => σ.m_Apply kp17 fun kp22 kp23 => σ.leaf kp22 (.UOp UserOp.eq) (σ.m_Apply kp23 fun kp28 kp29 => σ.m_Apply kp28 fun kp33 __eo_lv_s1_2 => σ.leaf kp33 (.UOp UserOp.str_prefixof) (σ.m_Apply kp29 fun kp39 kp40 => σ.m_Apply kp39 fun kp44 __eo_lv_c1_3 => σ.leaf kp44 (.UOp UserOp.str_concat) (σ.m_Apply kp40 fun kp50 __eo_lv_ts1_2 => σ.m_Apply kp50 fun kp54 __eo_lv_t1_2 => σ.leaf kp54 (.UOp UserOp.str_concat) (σ.leaf kp18 (.Boolean false) (some (__eo_lv_c1_2, __eo_lv_s1_2, __eo_lv_c1_3, __eo_lv_t1_2, __eo_lv_ts1_2)))))))))
 
+def m__eo_prog_str_replace_strip_char_post_1 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) (arg6 : Id) : Option Unit :=
+  Store.stuck arg1 (some ())
+
+def m__eo_prog_str_replace_strip_char_post_2 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) (arg6 : Id) : Option Unit :=
+  Store.stuck arg2 (some ())
+
+def m__eo_prog_str_replace_strip_char_post_3 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) (arg6 : Id) : Option Unit :=
+  Store.stuck arg3 (some ())
+
+def m__eo_prog_str_replace_strip_char_post_4 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) (arg6 : Id) : Option Unit :=
+  Store.stuck arg4 (some ())
+
+def m__eo_prog_str_replace_strip_char_post_5 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) (arg6 : Id) : Option (Id × Id × Id × Id) :=
+  σ.m_Apply arg5 fun kp0 kp1 => σ.m_Apply kp0 fun kp5 kp6 => σ.leaf kp5 (.UOp UserOp.eq) (σ.m_Apply kp6 fun kp11 __eo_lv_c1_2 => σ.leaf kp11 (.UOp UserOp.str_len) (σ.leaf kp1 (.Numeral 1) (σ.m_Apply arg6 fun kp17 kp18 => σ.m_Apply kp17 fun kp22 kp23 => σ.leaf kp22 (.UOp UserOp.eq) (σ.m_Apply kp23 fun kp28 kp29 => σ.m_Apply kp28 fun kp33 __eo_lv_s1_2 => σ.leaf kp33 (.UOp UserOp.str_suffixof) (σ.m_Apply kp29 fun kp39 kp40 => σ.m_Apply kp39 fun kp44 __eo_lv_t1_2 => σ.leaf kp44 (.UOp UserOp.str_concat) (σ.m_Apply kp40 fun kp50 kp51 => σ.m_Apply kp50 fun kp55 __eo_lv_c1_3 => σ.leaf kp55 (.UOp UserOp.str_concat) (σ.leaf kp51 (.String []) (σ.leaf kp18 (.Boolean false) (some (__eo_lv_c1_2, __eo_lv_s1_2, __eo_lv_t1_2, __eo_lv_c1_3))))))))))
+
+def m__eo_prog_str_replace_strip_prefix_1 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) : Option Unit :=
+  Store.stuck arg1 (some ())
+
+def m__eo_prog_str_replace_strip_prefix_2 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) : Option Unit :=
+  Store.stuck arg2 (some ())
+
+def m__eo_prog_str_replace_strip_prefix_3 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) : Option Unit :=
+  Store.stuck arg3 (some ())
+
+def m__eo_prog_str_replace_strip_prefix_4 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) : Option Unit :=
+  Store.stuck arg4 (some ())
+
+def m__eo_prog_str_replace_strip_prefix_5 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) : Option (Id × Id) :=
+  σ.m_Apply arg5 fun kp0 kp1 => σ.m_Apply kp0 fun kp5 kp6 => σ.leaf kp5 (.UOp UserOp.eq) (σ.m_Apply kp6 fun kp11 kp12 => σ.m_Apply kp11 fun kp16 __eo_lv_p1_2 => σ.leaf kp16 (.UOp UserOp.str_contains) (σ.m_Apply kp12 fun kp22 kp23 => σ.m_Apply kp22 fun kp27 kp28 => σ.m_Apply kp27 fun kp32 __eo_lv_s1_2 => σ.leaf kp32 (.UOp UserOp.str_substr) (σ.leaf kp28 (.Numeral 0) (σ.leaf kp23 (.Numeral 1) (σ.leaf kp1 (.Boolean false) (some (__eo_lv_p1_2, __eo_lv_s1_2)))))))
+
 def m__eo_prog_str_replace_no_contains_1 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) : Option Unit :=
   Store.stuck arg1 (some ())
 
@@ -8780,23 +8879,26 @@ def m__eo_prog_str_replace_substr_idx_single_5 (σ : Store) (arg1 : Id) (arg2 : 
 def m__eo_prog_str_replace_substr_idx_single_6 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) (arg6 : Id) : Option (Id × Id) :=
   σ.m_Apply arg6 fun kp0 kp1 => σ.m_Apply kp0 fun kp5 kp6 => σ.leaf kp5 (.UOp UserOp.eq) (σ.m_Apply kp6 fun kp11 kp12 => σ.m_Apply kp11 fun kp16 __eo_lv_j1_2 => σ.leaf kp16 (.UOp UserOp.gt) (σ.m_Apply kp12 fun kp22 kp23 => σ.m_Apply kp22 fun kp27 kp28 => σ.leaf kp27 (.UOp UserOp.plus) (σ.m_Apply kp28 fun kp33 __eo_lv_x1_2 => σ.leaf kp33 (.UOp UserOp.str_len) (σ.m_Apply kp23 fun kp39 kp40 => σ.m_Apply kp39 fun kp44 kp45 => σ.leaf kp44 (.UOp UserOp.plus) (σ.leaf kp45 (.Numeral 1) (σ.leaf kp40 (.Numeral 0) (σ.leaf kp1 (.Boolean true) (some (__eo_lv_j1_2, __eo_lv_x1_2)))))))))
 
-def m__eo_prog_str_replace_one_pre_1 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) (arg6 : Id) : Option Unit :=
+def m__eo_prog_str_replace_one_pre_1 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) (arg6 : Id) (arg7 : Id) (arg8 : Id) : Option Unit :=
   Store.stuck arg1 (some ())
 
-def m__eo_prog_str_replace_one_pre_2 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) (arg6 : Id) : Option Unit :=
+def m__eo_prog_str_replace_one_pre_2 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) (arg6 : Id) (arg7 : Id) (arg8 : Id) : Option Unit :=
   Store.stuck arg2 (some ())
 
-def m__eo_prog_str_replace_one_pre_3 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) (arg6 : Id) : Option Unit :=
+def m__eo_prog_str_replace_one_pre_3 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) (arg6 : Id) (arg7 : Id) (arg8 : Id) : Option Unit :=
   Store.stuck arg3 (some ())
 
-def m__eo_prog_str_replace_one_pre_4 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) (arg6 : Id) : Option Unit :=
+def m__eo_prog_str_replace_one_pre_4 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) (arg6 : Id) (arg7 : Id) (arg8 : Id) : Option Unit :=
   Store.stuck arg4 (some ())
 
-def m__eo_prog_str_replace_one_pre_5 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) (arg6 : Id) : Option Unit :=
+def m__eo_prog_str_replace_one_pre_5 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) (arg6 : Id) (arg7 : Id) (arg8 : Id) : Option Unit :=
   Store.stuck arg5 (some ())
 
-def m__eo_prog_str_replace_one_pre_6 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) (arg6 : Id) : Option Id :=
-  σ.m_Apply arg6 fun kp0 kp1 => σ.m_Apply kp0 fun kp5 kp6 => σ.leaf kp5 (.UOp UserOp.eq) (σ.m_Apply kp6 fun kp11 __eo_lv_s1_2 => σ.leaf kp11 (.UOp UserOp.str_len) (σ.leaf kp1 (.Numeral 1) (some __eo_lv_s1_2)))
+def m__eo_prog_str_replace_one_pre_6 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) (arg6 : Id) (arg7 : Id) (arg8 : Id) : Option Unit :=
+  Store.stuck arg6 (some ())
+
+def m__eo_prog_str_replace_one_pre_7 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) (arg6 : Id) (arg7 : Id) (arg8 : Id) : Option (Id × Id × Id) :=
+  σ.m_Apply arg7 fun kp0 kp1 => σ.m_Apply kp0 fun kp5 kp6 => σ.leaf kp5 (.UOp UserOp.eq) (σ.m_Apply kp6 fun kp11 kp12 => σ.m_Apply kp11 fun kp16 kp17 => σ.leaf kp16 (.UOp UserOp.leq) (σ.m_Apply kp17 fun kp22 __eo_lv_s1_2 => σ.leaf kp22 (.UOp UserOp.str_len) (σ.leaf kp12 (.Numeral 1) (σ.leaf kp1 (.Boolean true) (σ.m_Apply arg8 fun kp29 kp30 => σ.m_Apply kp29 fun kp34 kp35 => σ.leaf kp34 (.UOp UserOp.eq) (σ.m_Apply kp35 fun kp40 __eo_lv_u1_2 => σ.m_Apply kp40 fun kp44 __eo_lv_t1_2 => σ.leaf kp44 (.UOp UserOp.str_contains) (σ.leaf kp30 (.Boolean true) (some (__eo_lv_s1_2, __eo_lv_t1_2, __eo_lv_u1_2)))))))))
 
 def m__eo_prog_str_replace_find_pre_1 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) : Option Unit :=
   Store.stuck arg1 (some ())
@@ -8881,6 +8983,18 @@ def m__eo_prog_str_replace_all_self_2 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3
 
 def m__eo_prog_str_replace_all_self_3 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) : Option Id :=
   σ.m_Apply arg3 fun kp0 kp1 => σ.m_Apply kp0 fun kp5 kp6 => σ.leaf kp5 (.UOp UserOp.eq) (σ.m_Apply kp6 fun kp11 kp12 => σ.m_Apply kp11 fun kp16 kp17 => σ.leaf kp16 (.UOp UserOp.eq) (σ.m_Apply kp17 fun kp22 __eo_lv_t1_2 => σ.leaf kp22 (.UOp UserOp.str_len) (σ.leaf kp12 (.Numeral 0) (σ.leaf kp1 (.Boolean false) (some __eo_lv_t1_2)))))
+
+def m__eo_prog_str_replace_re_empty_match_1 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) : Option Unit :=
+  Store.stuck arg1 (some ())
+
+def m__eo_prog_str_replace_re_empty_match_2 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) : Option Unit :=
+  Store.stuck arg2 (some ())
+
+def m__eo_prog_str_replace_re_empty_match_3 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) : Option Unit :=
+  Store.stuck arg3 (some ())
+
+def m__eo_prog_str_replace_re_empty_match_4 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) : Option Id :=
+  σ.m_Apply arg4 fun kp0 kp1 => σ.m_Apply kp0 fun kp5 kp6 => σ.leaf kp5 (.UOp UserOp.eq) (σ.m_Apply kp6 fun kp11 __eo_lv_r1_2 => σ.m_Apply kp11 fun kp15 kp16 => σ.leaf kp15 (.UOp UserOp.str_in_re) (σ.leaf kp16 (.String []) (σ.leaf kp1 (.Boolean true) (some __eo_lv_r1_2))))
 
 def m__eo_prog_str_replace_re_none_1 (σ : Store) (arg1 : Id) (arg2 : Id) : Option Unit :=
   Store.stuck arg1 (some ())
@@ -9293,6 +9407,45 @@ def m__eo_prog_str_leq_concat_base_2_3 (σ : Store) (arg1 : Id) (arg2 : Id) (arg
 def m__eo_prog_str_leq_concat_base_2_4 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) : Option (Id × Id × Id × Id) :=
   σ.m_Apply arg4 fun kp0 kp1 => σ.m_Apply kp0 fun kp5 kp6 => σ.leaf kp5 (.UOp UserOp.eq) (σ.m_Apply kp6 fun kp11 __eo_lv_t1_2 => σ.leaf kp11 (.UOp UserOp.str_len) (σ.m_Apply kp1 fun kp17 __eo_lv_s1_2 => σ.leaf kp17 (.UOp UserOp.str_len) (σ.m_Apply arg5 fun kp22 kp23 => σ.m_Apply kp22 fun kp27 kp28 => σ.leaf kp27 (.UOp UserOp.eq) (σ.m_Apply kp28 fun kp33 __eo_lv_s1_3 => σ.m_Apply kp33 fun kp37 __eo_lv_t1_3 => σ.leaf kp37 (.UOp UserOp.eq) (σ.leaf kp23 (.Boolean false) (some (__eo_lv_t1_2, __eo_lv_s1_2, __eo_lv_t1_3, __eo_lv_s1_3)))))))
 
+def m__eo_prog_str_leq_concat_unify_1 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) : Option Unit :=
+  Store.stuck arg1 (some ())
+
+def m__eo_prog_str_leq_concat_unify_2 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) : Option Unit :=
+  Store.stuck arg2 (some ())
+
+def m__eo_prog_str_leq_concat_unify_3 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) : Option Unit :=
+  Store.stuck arg3 (some ())
+
+def m__eo_prog_str_leq_concat_unify_4 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) : Option Unit :=
+  Store.stuck arg4 (some ())
+
+def m__eo_prog_str_leq_concat_unify_5 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) : Option Unit :=
+  Store.stuck arg5 (some ())
+
+def m__eo_prog_str_leq_concat_unify_base_1_1 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) : Option Unit :=
+  Store.stuck arg1 (some ())
+
+def m__eo_prog_str_leq_concat_unify_base_1_2 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) : Option Unit :=
+  Store.stuck arg2 (some ())
+
+def m__eo_prog_str_leq_concat_unify_base_1_3 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) : Option Unit :=
+  Store.stuck arg3 (some ())
+
+def m__eo_prog_str_leq_concat_unify_base_2_1 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) : Option Unit :=
+  Store.stuck arg1 (some ())
+
+def m__eo_prog_str_leq_concat_unify_base_2_2 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) : Option Unit :=
+  Store.stuck arg2 (some ())
+
+def m__eo_prog_str_leq_concat_unify_base_2_3 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) : Option Unit :=
+  Store.stuck arg3 (some ())
+
+def m__eo_prog_str_leq_total_1 (σ : Store) (arg1 : Id) (arg2 : Id) : Option Unit :=
+  Store.stuck arg1 (some ())
+
+def m__eo_prog_str_leq_total_2 (σ : Store) (arg1 : Id) (arg2 : Id) : Option Unit :=
+  Store.stuck arg2 (some ())
+
 def m__eo_prog_str_lt_elim_1 (σ : Store) (arg1 : Id) (arg2 : Id) : Option Unit :=
   Store.stuck arg1 (some ())
 
@@ -9442,6 +9595,30 @@ def m__eo_prog_str_contains_repl_tgt_2 (σ : Store) (arg1 : Id) (arg2 : Id) (arg
 
 def m__eo_prog_str_contains_repl_tgt_3 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) : Option Unit :=
   Store.stuck arg3 (some ())
+
+def m__eo_prog_str_contains_repl_all_char_1 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) : Option Unit :=
+  Store.stuck arg1 (some ())
+
+def m__eo_prog_str_contains_repl_all_char_2 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) : Option Unit :=
+  Store.stuck arg2 (some ())
+
+def m__eo_prog_str_contains_repl_all_char_3 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) : Option Unit :=
+  Store.stuck arg3 (some ())
+
+def m__eo_prog_str_contains_repl_all_char_4 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) : Option Id :=
+  σ.m_Apply arg4 fun kp0 kp1 => σ.m_Apply kp0 fun kp5 kp6 => σ.leaf kp5 (.UOp UserOp.eq) (σ.m_Apply kp6 fun kp11 __eo_lv_y1_2 => σ.leaf kp11 (.UOp UserOp.str_len) (σ.leaf kp1 (.Numeral 1) (some __eo_lv_y1_2)))
+
+def m__eo_prog_str_contains_repl_all_char_false_1 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) : Option Unit :=
+  Store.stuck arg1 (some ())
+
+def m__eo_prog_str_contains_repl_all_char_false_2 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) : Option Unit :=
+  Store.stuck arg2 (some ())
+
+def m__eo_prog_str_contains_repl_all_char_false_3 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) : Option Unit :=
+  Store.stuck arg3 (some ())
+
+def m__eo_prog_str_contains_repl_all_char_false_4 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) (arg4 : Id) (arg5 : Id) : Option (Id × Id × Id) :=
+  σ.m_Apply arg4 fun kp0 kp1 => σ.m_Apply kp0 fun kp5 kp6 => σ.leaf kp5 (.UOp UserOp.eq) (σ.m_Apply kp6 fun kp11 __eo_lv_y1_2 => σ.leaf kp11 (.UOp UserOp.str_len) (σ.leaf kp1 (.Numeral 1) (σ.m_Apply arg5 fun kp17 kp18 => σ.m_Apply kp17 fun kp22 kp23 => σ.leaf kp22 (.UOp UserOp.eq) (σ.m_Apply kp23 fun kp28 __eo_lv_y1_3 => σ.m_Apply kp28 fun kp32 __eo_lv_z1_2 => σ.leaf kp32 (.UOp UserOp.str_contains) (σ.leaf kp18 (.Boolean false) (some (__eo_lv_y1_2, __eo_lv_z1_2, __eo_lv_y1_3)))))))
 
 def m__eo_prog_str_repl_repl_len_id_1 (σ : Store) (arg1 : Id) (arg2 : Id) (arg3 : Id) : Option Unit :=
   Store.stuck arg1 (some ())
@@ -24540,6 +24717,18 @@ def k__str_is_compatible : Nat → Id → Id → K Id
 
 end
 
+/-! ### 1 program: __str_tail -/
+
+def k__str_tail : Nat → Id → K Id
+  | 0, _ => throw .fuel
+  | kfuel + 1, arg1 => withStore fun σ =>
+    kcase (m__str_tail_1 σ arg1) (fun (c, s) => do
+        pure s)
+    <|
+    -- default
+     do
+      pure 0
+
 /-! ### Recursive component 1 program: __str_overlap_rec -/
 
 mutual
@@ -24913,7 +25102,7 @@ def k__eo_prog_concat_csplit : Nat → Id → Id → Id → K Id
         let kt49 ← (k__eo_list_nth kfuel kt33 kt41 kt45)
         let kt57 ← (k_ite arg1 (do let kt53 ← (k__eo_list_singleton_intro kfuel kt33 s); k__eo_list_rev kfuel kt33 kt53) (do k__eo_list_singleton_intro kfuel kt33 s))
         let kt61 ← (k__eo_list_nth kfuel kt33 kt57 kt45)
-        let kt65 ← (k__eo_len kfuel kt61)
+        let kt65 ← (k__str_value_len kfuel kt61)
         let kt69 ← (intern (.Numeral 1))
         let kt73 ← (k__eo_is_eq kfuel kt65 kt69)
         let kt77 ← (intern (.Boolean true))
@@ -25043,14 +25232,27 @@ def k__eo_prog_concat_cprop : Nat → Id → Id → Id → K Id
     <|
     kcase (m__eo_prog_concat_cprop_2 σ arg1 arg2 arg3) (fun (t, s, tc) => do
         let kt33 ← (intern (.UOp UserOp.str_concat))
-        let kt41 ← (k_ite arg1 (do let kt37 ← (k__eo_list_singleton_intro kfuel kt33 t); k__eo_list_rev kfuel kt33 kt37) (do k__eo_list_singleton_intro kfuel kt33 t))
+        let kt41 ← (k_ite arg1 (do let kt37 ← (k__eo_list_singleton_intro kfuel kt33 s); k__eo_list_rev kfuel kt33 kt37) (do k__eo_list_singleton_intro kfuel kt33 s))
         let kt45 ← (intern (.Numeral 0))
         let kt49 ← (k__eo_list_nth kfuel kt33 kt41 kt45)
-        let kt53 ← (intern (.UOp UserOp.eq))
-        let kt57 ← (intern (.Apply kt53 tc))
-        let kt441 ← (k_ite arg1 (do let kt61 ← (intern (.UOp UserOp._at_purify)); let kt65 ← (intern (.UOp UserOp.str_substr)); let kt69 ← (intern (.Apply kt65 tc)); let kt73 ← (intern (.Apply kt69 kt45)); let kt77 ← (intern (.UOp UserOp.neg)); let kt81 ← (intern (.UOp UserOp.str_len)); let kt85 ← (intern (.Apply kt81 tc)); let kt89 ← (intern (.Apply kt77 kt85)); let kt97 ← (k_ite arg1 (do let kt93 ← (k__eo_list_singleton_intro kfuel kt33 s); k__eo_list_rev kfuel kt33 kt93) (do k__eo_list_singleton_intro kfuel kt33 s)); let kt101 ← (k__eo_list_nth kfuel kt33 kt97 kt45); let kt105 ← (k__eo_mk_apply kfuel kt65 kt101); let kt109 ← (k__eo_mk_apply kfuel kt81 kt101); let kt113 ← (k__eo_mk_apply kfuel kt77 kt109); let kt117 ← (intern (.Numeral 1)); let kt173 ← (k_ite arg1 (do let kt137 ← (k_ite arg1 (do let kt121 ← (k__eo_len kfuel kt101); let kt125 ← (intern (.Numeral (-2 : native_Int))); let kt129 ← (k__eo_add kfuel kt121 kt125); k__eo_extract kfuel kt101 kt45 kt129) (do let kt133 ← (k__eo_len kfuel kt101); k__eo_extract kfuel kt101 kt117 kt133)); let kt141 ← (k__eo_list_singleton_intro kfuel kt33 kt137); let kt145 ← (k__str_flatten kfuel kt141); k__eo_list_rev kfuel kt33 kt145) (do let kt165 ← (k_ite arg1 (do let kt149 ← (k__eo_len kfuel kt101); let kt153 ← (intern (.Numeral (-2 : native_Int))); let kt157 ← (k__eo_add kfuel kt149 kt153); k__eo_extract kfuel kt101 kt45 kt157) (do let kt161 ← (k__eo_len kfuel kt101); k__eo_extract kfuel kt101 kt117 kt161)); let kt169 ← (k__eo_list_singleton_intro kfuel kt33 kt165); k__str_flatten kfuel kt169)); let kt197 ← (k_ite arg1 (do let kt177 ← (k__eo_list_nth kfuel kt33 kt41 kt117); let kt181 ← (k__eo_list_singleton_intro kfuel kt33 kt177); let kt185 ← (k__str_flatten kfuel kt181); k__eo_list_rev kfuel kt33 kt185) (do let kt189 ← (k__eo_list_nth kfuel kt33 kt41 kt117); let kt193 ← (k__eo_list_singleton_intro kfuel kt33 kt189); k__str_flatten kfuel kt193)); let kt201 ← (k__str_overlap_rec kfuel kt173 kt197); let kt205 ← (k__eo_add kfuel kt117 kt201); let kt209 ← (k__eo_mk_apply kfuel kt113 kt205); let kt213 ← (k__eo_mk_apply kfuel kt105 kt209); let kt217 ← (k__eo_mk_apply kfuel kt213 kt205); let kt221 ← (k__eo_mk_apply kfuel kt81 kt217); let kt225 ← (k__eo_mk_apply kfuel kt89 kt221); let kt229 ← (k__eo_mk_apply kfuel kt73 kt225); let kt233 ← (k__eo_mk_apply kfuel kt61 kt229); let kt237 ← (k__eo_mk_apply kfuel kt33 kt233); let kt241 ← (k__eo_mk_apply kfuel kt33 kt217); let kt245 ← (k__eo_typeof kfuel kt233); let kt249 ← (k__eo_nil kfuel kt33 kt245); let kt253 ← (k__eo_mk_apply kfuel kt241 kt249); k__eo_mk_apply kfuel kt237 kt253) (do let kt257 ← (intern (.UOp UserOp.str_substr)); let kt265 ← (k_ite arg1 (do let kt261 ← (k__eo_list_singleton_intro kfuel kt33 s); k__eo_list_rev kfuel kt33 kt261) (do k__eo_list_singleton_intro kfuel kt33 s)); let kt269 ← (k__eo_list_nth kfuel kt33 kt265 kt45); let kt273 ← (k__eo_mk_apply kfuel kt257 kt269); let kt277 ← (k__eo_mk_apply kfuel kt273 kt45); let kt281 ← (intern (.Numeral 1)); let kt337 ← (k_ite arg1 (do let kt301 ← (k_ite arg1 (do let kt285 ← (k__eo_len kfuel kt269); let kt289 ← (intern (.Numeral (-2 : native_Int))); let kt293 ← (k__eo_add kfuel kt285 kt289); k__eo_extract kfuel kt269 kt45 kt293) (do let kt297 ← (k__eo_len kfuel kt269); k__eo_extract kfuel kt269 kt281 kt297)); let kt305 ← (k__eo_list_singleton_intro kfuel kt33 kt301); let kt309 ← (k__str_flatten kfuel kt305); k__eo_list_rev kfuel kt33 kt309) (do let kt329 ← (k_ite arg1 (do let kt313 ← (k__eo_len kfuel kt269); let kt317 ← (intern (.Numeral (-2 : native_Int))); let kt321 ← (k__eo_add kfuel kt313 kt317); k__eo_extract kfuel kt269 kt45 kt321) (do let kt325 ← (k__eo_len kfuel kt269); k__eo_extract kfuel kt269 kt281 kt325)); let kt333 ← (k__eo_list_singleton_intro kfuel kt33 kt329); k__str_flatten kfuel kt333)); let kt361 ← (k_ite arg1 (do let kt341 ← (k__eo_list_nth kfuel kt33 kt41 kt281); let kt345 ← (k__eo_list_singleton_intro kfuel kt33 kt341); let kt349 ← (k__str_flatten kfuel kt345); k__eo_list_rev kfuel kt33 kt349) (do let kt353 ← (k__eo_list_nth kfuel kt33 kt41 kt281); let kt357 ← (k__eo_list_singleton_intro kfuel kt33 kt353); k__str_flatten kfuel kt357)); let kt365 ← (k__str_overlap_rec kfuel kt337 kt361); let kt369 ← (k__eo_add kfuel kt281 kt365); let kt373 ← (k__eo_mk_apply kfuel kt277 kt369); let kt377 ← (k__eo_mk_apply kfuel kt33 kt373); let kt381 ← (intern (.UOp UserOp._at_purify)); let kt385 ← (intern (.Apply kt257 tc)); let kt389 ← (intern (.UOp UserOp.str_len)); let kt393 ← (k__eo_mk_apply kfuel kt389 kt373); let kt397 ← (k__eo_mk_apply kfuel kt385 kt393); let kt401 ← (intern (.UOp UserOp.neg)); let kt405 ← (intern (.Apply kt389 tc)); let kt409 ← (intern (.Apply kt401 kt405)); let kt413 ← (k__eo_mk_apply kfuel kt409 kt393); let kt417 ← (k__eo_mk_apply kfuel kt397 kt413); let kt421 ← (k__eo_mk_apply kfuel kt381 kt417); let kt425 ← (k__eo_mk_apply kfuel kt33 kt421); let kt429 ← (k__eo_typeof kfuel kt373); let kt433 ← (k__eo_nil kfuel kt33 kt429); let kt437 ← (k__eo_mk_apply kfuel kt425 kt433); k__eo_mk_apply kfuel kt377 kt437))
-        let kt445 ← (k__eo_mk_apply kfuel kt57 kt441)
-        k__eo_requires kfuel kt49 tc kt445)
+        let kt53 ← (k__str_value_len kfuel kt49)
+        let kt57 ← (k__eo_gt kfuel kt53 kt45)
+        let kt61 ← (intern (.Boolean true))
+        let kt65 ← (intern (.Numeral 1))
+        let kt69 ← (k__eo_is_eq kfuel kt53 kt65)
+        let kt77 ← (k_ite arg1 (do let kt73 ← (k__eo_list_singleton_intro kfuel kt33 t); k__eo_list_rev kfuel kt33 kt73) (do k__eo_list_singleton_intro kfuel kt33 t))
+        let kt81 ← (k__eo_list_nth kfuel kt33 kt77 kt65)
+        let kt85 ← (k__str_value_len kfuel kt81)
+        let kt89 ← (k__eo_is_z kfuel kt85)
+        let kt93 ← (k__eo_or kfuel kt69 kt89)
+        let kt97 ← (k__eo_list_nth kfuel kt33 kt77 kt45)
+        let kt101 ← (intern (.UOp UserOp.eq))
+        let kt105 ← (intern (.Apply kt101 tc))
+        let kt369 ← (k_ite arg1 (do let kt109 ← (intern (.UOp UserOp._at_purify)); let kt113 ← (intern (.UOp UserOp.str_substr)); let kt117 ← (intern (.Apply kt113 tc)); let kt121 ← (intern (.Apply kt117 kt45)); let kt125 ← (intern (.UOp UserOp.neg)); let kt129 ← (intern (.UOp UserOp.str_len)); let kt133 ← (intern (.Apply kt129 tc)); let kt137 ← (intern (.Apply kt125 kt133)); let kt141 ← (k__eo_mk_apply kfuel kt113 kt49); let kt145 ← (k__eo_mk_apply kfuel kt129 kt49); let kt149 ← (k__eo_mk_apply kfuel kt125 kt145); let kt165 ← (k_ite arg1 (do let kt153 ← (k__eo_list_singleton_intro kfuel kt33 kt49); let kt157 ← (k__str_flatten kfuel kt153); k__eo_list_rev kfuel kt33 kt157) (do let kt161 ← (k__eo_list_singleton_intro kfuel kt33 kt49); k__str_flatten kfuel kt161)); let kt169 ← (k__str_tail kfuel kt165); let kt185 ← (k_ite arg1 (do let kt173 ← (k__eo_list_singleton_intro kfuel kt33 kt81); let kt177 ← (k__str_flatten kfuel kt173); k__eo_list_rev kfuel kt33 kt177) (do let kt181 ← (k__eo_list_singleton_intro kfuel kt33 kt81); k__str_flatten kfuel kt181)); let kt189 ← (k__str_overlap_rec kfuel kt169 kt185); let kt193 ← (k__eo_add kfuel kt65 kt189); let kt197 ← (k__eo_mk_apply kfuel kt149 kt193); let kt201 ← (k__eo_mk_apply kfuel kt141 kt197); let kt205 ← (k__eo_mk_apply kfuel kt201 kt193); let kt209 ← (k__eo_mk_apply kfuel kt129 kt205); let kt213 ← (k__eo_mk_apply kfuel kt137 kt209); let kt217 ← (k__eo_mk_apply kfuel kt121 kt213); let kt221 ← (k__eo_mk_apply kfuel kt109 kt217); let kt225 ← (k__eo_mk_apply kfuel kt33 kt221); let kt229 ← (k__eo_mk_apply kfuel kt33 kt205); let kt233 ← (k__eo_typeof kfuel kt221); let kt237 ← (k__eo_nil kfuel kt33 kt233); let kt241 ← (k__eo_mk_apply kfuel kt229 kt237); k__eo_mk_apply kfuel kt225 kt241) (do let kt245 ← (intern (.UOp UserOp.str_substr)); let kt249 ← (k__eo_mk_apply kfuel kt245 kt49); let kt253 ← (k__eo_mk_apply kfuel kt249 kt45); let kt269 ← (k_ite arg1 (do let kt257 ← (k__eo_list_singleton_intro kfuel kt33 kt49); let kt261 ← (k__str_flatten kfuel kt257); k__eo_list_rev kfuel kt33 kt261) (do let kt265 ← (k__eo_list_singleton_intro kfuel kt33 kt49); k__str_flatten kfuel kt265)); let kt273 ← (k__str_tail kfuel kt269); let kt289 ← (k_ite arg1 (do let kt277 ← (k__eo_list_singleton_intro kfuel kt33 kt81); let kt281 ← (k__str_flatten kfuel kt277); k__eo_list_rev kfuel kt33 kt281) (do let kt285 ← (k__eo_list_singleton_intro kfuel kt33 kt81); k__str_flatten kfuel kt285)); let kt293 ← (k__str_overlap_rec kfuel kt273 kt289); let kt297 ← (k__eo_add kfuel kt65 kt293); let kt301 ← (k__eo_mk_apply kfuel kt253 kt297); let kt305 ← (k__eo_mk_apply kfuel kt33 kt301); let kt309 ← (intern (.UOp UserOp._at_purify)); let kt313 ← (intern (.Apply kt245 tc)); let kt317 ← (intern (.UOp UserOp.str_len)); let kt321 ← (k__eo_mk_apply kfuel kt317 kt301); let kt325 ← (k__eo_mk_apply kfuel kt313 kt321); let kt329 ← (intern (.UOp UserOp.neg)); let kt333 ← (intern (.Apply kt317 tc)); let kt337 ← (intern (.Apply kt329 kt333)); let kt341 ← (k__eo_mk_apply kfuel kt337 kt321); let kt345 ← (k__eo_mk_apply kfuel kt325 kt341); let kt349 ← (k__eo_mk_apply kfuel kt309 kt345); let kt353 ← (k__eo_mk_apply kfuel kt33 kt349); let kt357 ← (k__eo_typeof kfuel kt301); let kt361 ← (k__eo_nil kfuel kt33 kt357); let kt365 ← (k__eo_mk_apply kfuel kt353 kt361); k__eo_mk_apply kfuel kt305 kt365))
+        let kt373 ← (k__eo_mk_apply kfuel kt105 kt369)
+        let kt377 ← (k__eo_requires kfuel kt97 tc kt373)
+        let kt381 ← (k__eo_requires kfuel kt93 kt61 kt377)
+        k__eo_requires kfuel kt57 kt61 kt381)
     <|
     -- default
      do
@@ -28830,6 +29032,24 @@ def k__eo_prog_arith_int_div_total_zero : Nat → Id → K Id
       let kt20 ← (intern (.Apply kt0 kt16))
       intern (.Apply kt20 kt12)
 
+/-! ### 1 program: __eo_prog_arith_int_div_total_zero_num -/
+
+def k__eo_prog_arith_int_div_total_zero_num : Nat → Id → K Id
+  | 0, _ => throw .fuel
+  | kfuel + 1, arg1 => withStore fun σ =>
+    kcase (m__eo_prog_arith_int_div_total_zero_num_1 σ arg1) (fun _ => do
+        pure 0)
+    <|
+    -- case
+     do
+      let kt0 ← (intern (.UOp UserOp.eq))
+      let kt4 ← (intern (.UOp UserOp.div_total))
+      let kt8 ← (intern (.Numeral 0))
+      let kt12 ← (intern (.Apply kt4 kt8))
+      let kt16 ← (intern (.Apply kt12 arg1))
+      let kt20 ← (intern (.Apply kt0 kt16))
+      intern (.Apply kt20 kt8)
+
 /-! ### 1 program: __eo_prog_arith_int_div_total_neg -/
 
 def k__eo_prog_arith_int_div_total_neg : Nat → Id → Id → Id → K Id
@@ -28925,6 +29145,24 @@ def k__eo_prog_arith_int_mod_total_zero : Nat → Id → K Id
       let kt16 ← (intern (.Apply kt8 kt12))
       let kt20 ← (intern (.Apply kt0 kt16))
       intern (.Apply kt20 arg1)
+
+/-! ### 1 program: __eo_prog_arith_int_mod_total_zero_num -/
+
+def k__eo_prog_arith_int_mod_total_zero_num : Nat → Id → K Id
+  | 0, _ => throw .fuel
+  | kfuel + 1, arg1 => withStore fun σ =>
+    kcase (m__eo_prog_arith_int_mod_total_zero_num_1 σ arg1) (fun _ => do
+        pure 0)
+    <|
+    -- case
+     do
+      let kt0 ← (intern (.UOp UserOp.eq))
+      let kt4 ← (intern (.UOp UserOp.mod_total))
+      let kt8 ← (intern (.Numeral 0))
+      let kt12 ← (intern (.Apply kt4 kt8))
+      let kt16 ← (intern (.Apply kt12 arg1))
+      let kt20 ← (intern (.Apply kt0 kt16))
+      intern (.Apply kt20 kt8)
 
 /-! ### 1 program: __eo_prog_arith_int_mod_total_neg -/
 
@@ -29491,6 +29729,86 @@ def k__eo_prog_arith_mod_over_mod_mult : Nat → Id → Id → Id → Id → Id 
     -- default
      do
       pure 0
+
+/-! ### 1 program: __eo_prog_arith_mod_two_square_1 -/
+
+def k__eo_prog_arith_mod_two_square_1 : Nat → Id → Id → Id → K Id
+  | 0, _, _, _ => throw .fuel
+  | kfuel + 1, arg1, arg2, arg3 => withStore fun σ =>
+    kcase (m__eo_prog_arith_mod_two_square_1_1 σ arg1 arg2 arg3) (fun _ => do
+        pure 0)
+    <|
+    kcase (m__eo_prog_arith_mod_two_square_1_2 σ arg1 arg2 arg3) (fun _ => do
+        pure 0)
+    <|
+    kcase (m__eo_prog_arith_mod_two_square_1_3 σ arg1 arg2 arg3) (fun _ => do
+        pure 0)
+    <|
+    -- case
+     do
+      let kt0 ← (intern (.UOp UserOp.eq))
+      let kt4 ← (intern (.UOp UserOp.mod_total))
+      let kt8 ← (intern (.UOp UserOp.mult))
+      let kt12 ← (intern (.Apply kt8 arg2))
+      let kt16 ← (intern (.Apply kt12 arg3))
+      let kt20 ← (intern (.Apply kt12 kt16))
+      let kt24 ← (k__eo_list_concat kfuel kt8 arg1 kt20)
+      let kt28 ← (k__eo_mk_apply kfuel kt4 kt24)
+      let kt32 ← (intern (.Numeral 2))
+      let kt36 ← (k__eo_mk_apply kfuel kt28 kt32)
+      let kt40 ← (k__eo_mk_apply kfuel kt0 kt36)
+      let kt44 ← (k__eo_list_concat kfuel kt8 arg1 kt16)
+      let kt48 ← (k__eo_list_singleton_elim kfuel kt8 kt44)
+      let kt52 ← (k__eo_mk_apply kfuel kt4 kt48)
+      let kt56 ← (k__eo_mk_apply kfuel kt52 kt32)
+      k__eo_mk_apply kfuel kt40 kt56
+
+/-! ### 1 program: __eo_prog_arith_mod_two_square -/
+
+def k__eo_prog_arith_mod_two_square : Nat → Id → Id → Id → Id → Id → K Id
+  | 0, _, _, _, _, _ => throw .fuel
+  | kfuel + 1, arg1, arg2, arg3, arg4, arg5 => withStore fun σ =>
+    kcase (m__eo_prog_arith_mod_two_square_1 σ arg1 arg2 arg3 arg4 arg5) (fun _ => do
+        pure 0)
+    <|
+    kcase (m__eo_prog_arith_mod_two_square_2 σ arg1 arg2 arg3 arg4 arg5) (fun _ => do
+        pure 0)
+    <|
+    kcase (m__eo_prog_arith_mod_two_square_3 σ arg1 arg2 arg3 arg4 arg5) (fun _ => do
+        pure 0)
+    <|
+    kcase (m__eo_prog_arith_mod_two_square_4 σ arg1 arg2 arg3 arg4 arg5) (fun _ => do
+        pure 0)
+    <|
+    kcase (m__eo_prog_arith_mod_two_square_5 σ arg1 arg2 arg3 arg4 arg5) (fun _ => do
+        pure 0)
+    <|
+    -- case
+     do
+      let kt0 ← (intern (.UOp UserOp.eq))
+      let kt4 ← (intern (.UOp UserOp.mod_total))
+      let kt8 ← (intern (.UOp UserOp.plus))
+      let kt12 ← (intern (.UOp UserOp.mult))
+      let kt16 ← (intern (.Apply kt12 arg3))
+      let kt20 ← (intern (.Apply kt16 arg4))
+      let kt24 ← (intern (.Apply kt16 kt20))
+      let kt28 ← (k__eo_list_concat kfuel kt12 arg2 kt24)
+      let kt32 ← (k__eo_mk_apply kfuel kt8 kt28)
+      let kt36 ← (k__eo_mk_apply kfuel kt32 arg5)
+      let kt40 ← (k__eo_list_concat kfuel kt8 arg1 kt36)
+      let kt44 ← (k__eo_mk_apply kfuel kt4 kt40)
+      let kt48 ← (intern (.Numeral 2))
+      let kt52 ← (k__eo_mk_apply kfuel kt44 kt48)
+      let kt56 ← (k__eo_mk_apply kfuel kt0 kt52)
+      let kt60 ← (k__eo_list_concat kfuel kt12 arg2 kt20)
+      let kt64 ← (k__eo_list_singleton_elim kfuel kt12 kt60)
+      let kt68 ← (k__eo_mk_apply kfuel kt8 kt64)
+      let kt72 ← (k__eo_mk_apply kfuel kt68 arg5)
+      let kt76 ← (k__eo_list_concat kfuel kt8 arg1 kt72)
+      let kt80 ← (k__eo_list_singleton_elim kfuel kt8 kt76)
+      let kt84 ← (k__eo_mk_apply kfuel kt4 kt80)
+      let kt88 ← (k__eo_mk_apply kfuel kt84 kt48)
+      k__eo_mk_apply kfuel kt56 kt88
 
 /-! ### 1 program: __eo_prog_arith_int_eq_conflict -/
 
@@ -39367,6 +39685,104 @@ def k__eo_prog_str_concat_unify_base_rev : Nat → Id → Id → Id → Id → K
      do
       pure 0
 
+/-! ### 1 program: __eo_prog_str_prefixof_concat_clash -/
+
+def k__eo_prog_str_prefixof_concat_clash : Nat → Id → Id → Id → Id → Id → Id → Id → K Id
+  | 0, _, _, _, _, _, _, _ => throw .fuel
+  | kfuel + 1, arg1, arg2, arg3, arg4, arg5, arg6, arg7 => withStore fun σ =>
+    kcase (m__eo_prog_str_prefixof_concat_clash_1 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7) (fun _ => do
+        pure 0)
+    <|
+    kcase (m__eo_prog_str_prefixof_concat_clash_2 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7) (fun _ => do
+        pure 0)
+    <|
+    kcase (m__eo_prog_str_prefixof_concat_clash_3 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7) (fun _ => do
+        pure 0)
+    <|
+    kcase (m__eo_prog_str_prefixof_concat_clash_4 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7) (fun _ => do
+        pure 0)
+    <|
+    kcase (m__eo_prog_str_prefixof_concat_clash_5 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7) (fun _ => do
+        pure 0)
+    <|
+    kcase (m__eo_prog_str_prefixof_concat_clash_6 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7) (fun (__eo_lv_c1_2, __eo_lv_d1_2, __eo_lv_c1_3, __eo_lv_d1_3) => do
+        let kt44 ← (k__eo_eq kfuel arg2 __eo_lv_c1_2)
+        let kt48 ← (k__eo_eq kfuel arg4 __eo_lv_d1_2)
+        let kt52 ← (k__eo_and kfuel kt44 kt48)
+        let kt56 ← (k__eo_eq kfuel arg2 __eo_lv_c1_3)
+        let kt60 ← (k__eo_and kfuel kt52 kt56)
+        let kt64 ← (k__eo_eq kfuel arg4 __eo_lv_d1_3)
+        let kt68 ← (k__eo_and kfuel kt60 kt64)
+        let kt72 ← (intern (.Boolean true))
+        let kt76 ← (intern (.UOp UserOp.eq))
+        let kt80 ← (intern (.UOp UserOp.str_prefixof))
+        let kt84 ← (intern (.UOp UserOp.str_concat))
+        let kt88 ← (intern (.Apply kt84 arg2))
+        let kt92 ← (intern (.Apply kt88 arg3))
+        let kt96 ← (k__eo_list_concat kfuel kt84 arg1 kt92)
+        let kt100 ← (k__eo_mk_apply kfuel kt80 kt96)
+        let kt104 ← (intern (.Apply kt84 arg4))
+        let kt108 ← (intern (.Apply kt104 arg5))
+        let kt112 ← (k__eo_list_concat kfuel kt84 arg1 kt108)
+        let kt116 ← (k__eo_mk_apply kfuel kt100 kt112)
+        let kt120 ← (k__eo_mk_apply kfuel kt76 kt116)
+        let kt124 ← (intern (.Boolean false))
+        let kt128 ← (k__eo_mk_apply kfuel kt120 kt124)
+        k__eo_requires kfuel kt68 kt72 kt128)
+    <|
+    -- default
+     do
+      pure 0
+
+/-! ### 1 program: __eo_prog_str_suffixof_concat_clash -/
+
+def k__eo_prog_str_suffixof_concat_clash : Nat → Id → Id → Id → Id → Id → Id → Id → K Id
+  | 0, _, _, _, _, _, _, _ => throw .fuel
+  | kfuel + 1, arg1, arg2, arg3, arg4, arg5, arg6, arg7 => withStore fun σ =>
+    kcase (m__eo_prog_str_suffixof_concat_clash_1 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7) (fun _ => do
+        pure 0)
+    <|
+    kcase (m__eo_prog_str_suffixof_concat_clash_2 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7) (fun _ => do
+        pure 0)
+    <|
+    kcase (m__eo_prog_str_suffixof_concat_clash_3 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7) (fun _ => do
+        pure 0)
+    <|
+    kcase (m__eo_prog_str_suffixof_concat_clash_4 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7) (fun _ => do
+        pure 0)
+    <|
+    kcase (m__eo_prog_str_suffixof_concat_clash_5 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7) (fun _ => do
+        pure 0)
+    <|
+    kcase (m__eo_prog_str_suffixof_concat_clash_6 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7) (fun (__eo_lv_c1_2, __eo_lv_d1_2, __eo_lv_c1_3, __eo_lv_d1_3) => do
+        let kt44 ← (k__eo_eq kfuel arg2 __eo_lv_c1_2)
+        let kt48 ← (k__eo_eq kfuel arg4 __eo_lv_d1_2)
+        let kt52 ← (k__eo_and kfuel kt44 kt48)
+        let kt56 ← (k__eo_eq kfuel arg2 __eo_lv_c1_3)
+        let kt60 ← (k__eo_and kfuel kt52 kt56)
+        let kt64 ← (k__eo_eq kfuel arg4 __eo_lv_d1_3)
+        let kt68 ← (k__eo_and kfuel kt60 kt64)
+        let kt72 ← (intern (.Boolean true))
+        let kt76 ← (intern (.UOp UserOp.eq))
+        let kt80 ← (intern (.UOp UserOp.str_suffixof))
+        let kt84 ← (intern (.UOp UserOp.str_concat))
+        let kt88 ← (intern (.Apply kt84 arg2))
+        let kt92 ← (intern (.Apply kt88 arg1))
+        let kt96 ← (k__eo_list_concat kfuel kt84 arg3 kt92)
+        let kt100 ← (k__eo_mk_apply kfuel kt80 kt96)
+        let kt104 ← (intern (.Apply kt84 arg4))
+        let kt108 ← (intern (.Apply kt104 arg1))
+        let kt112 ← (k__eo_list_concat kfuel kt84 arg5 kt108)
+        let kt116 ← (k__eo_mk_apply kfuel kt100 kt112)
+        let kt120 ← (k__eo_mk_apply kfuel kt76 kt116)
+        let kt124 ← (intern (.Boolean false))
+        let kt128 ← (k__eo_mk_apply kfuel kt120 kt124)
+        k__eo_requires kfuel kt68 kt72 kt128)
+    <|
+    -- default
+     do
+      pure 0
+
 /-! ### 1 program: __eo_prog_str_prefixof_elim -/
 
 def k__eo_prog_str_prefixof_elim : Nat → Id → Id → K Id
@@ -40703,6 +41119,104 @@ def k__eo_prog_str_replace_strip_char_pre : Nat → Id → Id → Id → Id → 
      do
       pure 0
 
+/-! ### 1 program: __eo_prog_str_replace_strip_char_post -/
+
+def k__eo_prog_str_replace_strip_char_post : Nat → Id → Id → Id → Id → Id → Id → K Id
+  | 0, _, _, _, _, _, _ => throw .fuel
+  | kfuel + 1, arg1, arg2, arg3, arg4, arg5, arg6 => withStore fun σ =>
+    kcase (m__eo_prog_str_replace_strip_char_post_1 σ arg1 arg2 arg3 arg4 arg5 arg6) (fun _ => do
+        pure 0)
+    <|
+    kcase (m__eo_prog_str_replace_strip_char_post_2 σ arg1 arg2 arg3 arg4 arg5 arg6) (fun _ => do
+        pure 0)
+    <|
+    kcase (m__eo_prog_str_replace_strip_char_post_3 σ arg1 arg2 arg3 arg4 arg5 arg6) (fun _ => do
+        pure 0)
+    <|
+    kcase (m__eo_prog_str_replace_strip_char_post_4 σ arg1 arg2 arg3 arg4 arg5 arg6) (fun _ => do
+        pure 0)
+    <|
+    kcase (m__eo_prog_str_replace_strip_char_post_5 σ arg1 arg2 arg3 arg4 arg5 arg6) (fun (__eo_lv_c1_2, __eo_lv_s1_2, __eo_lv_t1_2, __eo_lv_c1_3) => do
+        let kt62 ← (k__eo_eq kfuel arg2 __eo_lv_c1_2)
+        let kt66 ← (k__eo_eq kfuel arg3 __eo_lv_s1_2)
+        let kt70 ← (k__eo_and kfuel kt62 kt66)
+        let kt74 ← (k__eo_eq kfuel arg1 __eo_lv_t1_2)
+        let kt78 ← (k__eo_and kfuel kt70 kt74)
+        let kt82 ← (k__eo_eq kfuel arg2 __eo_lv_c1_3)
+        let kt86 ← (k__eo_and kfuel kt78 kt82)
+        let kt90 ← (intern (.Boolean true))
+        let kt94 ← (intern (.UOp UserOp.eq))
+        let kt98 ← (intern (.UOp UserOp.str_replace))
+        let kt102 ← (intern (.UOp UserOp.str_concat))
+        let kt106 ← (intern (.Apply kt102 arg1))
+        let kt110 ← (intern (.Apply kt102 arg2))
+        let kt114 ← (intern (.String []))
+        let kt118 ← (intern (.Apply kt110 kt114))
+        let kt122 ← (intern (.Apply kt106 kt118))
+        let kt126 ← (intern (.Apply kt98 kt122))
+        let kt130 ← (intern (.Apply kt126 arg3))
+        let kt134 ← (intern (.Apply kt130 arg4))
+        let kt138 ← (intern (.Apply kt94 kt134))
+        let kt142 ← (intern (.Apply kt98 arg1))
+        let kt146 ← (intern (.Apply kt142 arg3))
+        let kt150 ← (intern (.Apply kt146 arg4))
+        let kt154 ← (intern (.Apply kt102 kt150))
+        let kt158 ← (intern (.Apply kt154 kt118))
+        let kt162 ← (intern (.Apply kt138 kt158))
+        k__eo_requires kfuel kt86 kt90 kt162)
+    <|
+    -- default
+     do
+      pure 0
+
+/-! ### 1 program: __eo_prog_str_replace_strip_prefix -/
+
+def k__eo_prog_str_replace_strip_prefix : Nat → Id → Id → Id → Id → Id → K Id
+  | 0, _, _, _, _, _ => throw .fuel
+  | kfuel + 1, arg1, arg2, arg3, arg4, arg5 => withStore fun σ =>
+    kcase (m__eo_prog_str_replace_strip_prefix_1 σ arg1 arg2 arg3 arg4 arg5) (fun _ => do
+        pure 0)
+    <|
+    kcase (m__eo_prog_str_replace_strip_prefix_2 σ arg1 arg2 arg3 arg4 arg5) (fun _ => do
+        pure 0)
+    <|
+    kcase (m__eo_prog_str_replace_strip_prefix_3 σ arg1 arg2 arg3 arg4 arg5) (fun _ => do
+        pure 0)
+    <|
+    kcase (m__eo_prog_str_replace_strip_prefix_4 σ arg1 arg2 arg3 arg4 arg5) (fun _ => do
+        pure 0)
+    <|
+    kcase (m__eo_prog_str_replace_strip_prefix_5 σ arg1 arg2 arg3 arg4 arg5) (fun (__eo_lv_p1_2, __eo_lv_s1_2) => do
+        let kt40 ← (k__eo_eq kfuel arg1 __eo_lv_p1_2)
+        let kt44 ← (k__eo_eq kfuel arg3 __eo_lv_s1_2)
+        let kt48 ← (k__eo_and kfuel kt40 kt44)
+        let kt52 ← (intern (.Boolean true))
+        let kt56 ← (intern (.UOp UserOp.eq))
+        let kt60 ← (intern (.UOp UserOp.str_replace))
+        let kt64 ← (intern (.UOp UserOp.str_concat))
+        let kt68 ← (intern (.Apply kt64 arg1))
+        let kt72 ← (intern (.Apply kt64 arg2))
+        let kt76 ← (k__eo_typeof kfuel arg1)
+        let kt80 ← (k__eo_nil kfuel kt64 kt76)
+        let kt84 ← (k__eo_mk_apply kfuel kt72 kt80)
+        let kt88 ← (k__eo_mk_apply kfuel kt68 kt84)
+        let kt92 ← (k__eo_mk_apply kfuel kt60 kt88)
+        let kt96 ← (k__eo_mk_apply kfuel kt92 arg3)
+        let kt100 ← (k__eo_mk_apply kfuel kt96 arg4)
+        let kt104 ← (k__eo_mk_apply kfuel kt56 kt100)
+        let kt108 ← (intern (.Apply kt60 arg2))
+        let kt112 ← (intern (.Apply kt108 arg3))
+        let kt116 ← (intern (.Apply kt112 arg4))
+        let kt120 ← (intern (.Apply kt64 kt116))
+        let kt124 ← (k__eo_mk_apply kfuel kt120 kt80)
+        let kt128 ← (k__eo_mk_apply kfuel kt68 kt124)
+        let kt132 ← (k__eo_mk_apply kfuel kt104 kt128)
+        k__eo_requires kfuel kt48 kt52 kt132)
+    <|
+    -- default
+     do
+      pure 0
+
 /-! ### 1 program: __eo_prog_str_replace_no_contains -/
 
 def k__eo_prog_str_replace_no_contains : Nat → Id → Id → Id → Id → K Id
@@ -41052,54 +41566,62 @@ def k__eo_prog_str_replace_substr_idx_single : Nat → Id → Id → Id → Id �
 
 /-! ### 1 program: __eo_prog_str_replace_one_pre -/
 
-def k__eo_prog_str_replace_one_pre : Nat → Id → Id → Id → Id → Id → Id → K Id
-  | 0, _, _, _, _, _, _ => throw .fuel
-  | kfuel + 1, arg1, arg2, arg3, arg4, arg5, arg6 => withStore fun σ =>
-    kcase (m__eo_prog_str_replace_one_pre_1 σ arg1 arg2 arg3 arg4 arg5 arg6) (fun _ => do
+def k__eo_prog_str_replace_one_pre : Nat → Id → Id → Id → Id → Id → Id → Id → Id → K Id
+  | 0, _, _, _, _, _, _, _, _ => throw .fuel
+  | kfuel + 1, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8 => withStore fun σ =>
+    kcase (m__eo_prog_str_replace_one_pre_1 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 arg8) (fun _ => do
         pure 0)
     <|
-    kcase (m__eo_prog_str_replace_one_pre_2 σ arg1 arg2 arg3 arg4 arg5 arg6) (fun _ => do
+    kcase (m__eo_prog_str_replace_one_pre_2 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 arg8) (fun _ => do
         pure 0)
     <|
-    kcase (m__eo_prog_str_replace_one_pre_3 σ arg1 arg2 arg3 arg4 arg5 arg6) (fun _ => do
+    kcase (m__eo_prog_str_replace_one_pre_3 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 arg8) (fun _ => do
         pure 0)
     <|
-    kcase (m__eo_prog_str_replace_one_pre_4 σ arg1 arg2 arg3 arg4 arg5 arg6) (fun _ => do
+    kcase (m__eo_prog_str_replace_one_pre_4 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 arg8) (fun _ => do
         pure 0)
     <|
-    kcase (m__eo_prog_str_replace_one_pre_5 σ arg1 arg2 arg3 arg4 arg5 arg6) (fun _ => do
+    kcase (m__eo_prog_str_replace_one_pre_5 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 arg8) (fun _ => do
         pure 0)
     <|
-    kcase (m__eo_prog_str_replace_one_pre_6 σ arg1 arg2 arg3 arg4 arg5 arg6) (fun __eo_lv_s1_2 => do
-        let kt17 ← (k__eo_eq kfuel arg2 __eo_lv_s1_2)
-        let kt21 ← (intern (.Boolean true))
-        let kt25 ← (intern (.UOp UserOp.eq))
-        let kt29 ← (intern (.UOp UserOp.str_replace))
-        let kt33 ← (intern (.UOp UserOp.str_concat))
-        let kt37 ← (intern (.Apply kt33 arg1))
-        let kt41 ← (k__eo_typeof kfuel arg4)
-        let kt45 ← (k__eo_nil kfuel kt33 kt41)
-        let kt49 ← (k__eo_mk_apply kfuel kt37 kt45)
-        let kt53 ← (k__eo_list_concat kfuel kt33 arg5 kt49)
-        let kt57 ← (k__eo_mk_apply kfuel kt37 kt53)
-        let kt61 ← (k__eo_list_concat kfuel kt33 arg4 kt57)
-        let kt65 ← (k__eo_mk_apply kfuel kt29 kt61)
-        let kt69 ← (k__eo_mk_apply kfuel kt65 arg2)
-        let kt73 ← (k__eo_mk_apply kfuel kt69 arg3)
-        let kt77 ← (k__eo_mk_apply kfuel kt25 kt73)
-        let kt81 ← (intern (.Apply kt37 arg5))
-        let kt85 ← (k__eo_list_concat kfuel kt33 arg4 kt81)
-        let kt89 ← (k__eo_list_singleton_elim kfuel kt33 kt85)
-        let kt93 ← (k__eo_mk_apply kfuel kt29 kt89)
-        let kt97 ← (k__eo_mk_apply kfuel kt93 arg2)
-        let kt101 ← (k__eo_mk_apply kfuel kt97 arg3)
-        let kt105 ← (k__eo_mk_apply kfuel kt33 kt101)
-        let kt109 ← (k__eo_typeof kfuel kt101)
-        let kt113 ← (k__eo_nil kfuel kt33 kt109)
-        let kt117 ← (k__eo_mk_apply kfuel kt37 kt113)
-        let kt121 ← (k__eo_mk_apply kfuel kt105 kt117)
-        let kt125 ← (k__eo_mk_apply kfuel kt77 kt121)
-        k__eo_requires kfuel kt17 kt21 kt125)
+    kcase (m__eo_prog_str_replace_one_pre_6 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 arg8) (fun _ => do
+        pure 0)
+    <|
+    kcase (m__eo_prog_str_replace_one_pre_7 σ arg1 arg2 arg3 arg4 arg5 arg6 arg7 arg8) (fun (__eo_lv_s1_2, __eo_lv_t1_2, __eo_lv_u1_2) => do
+        let kt51 ← (k__eo_eq kfuel arg2 __eo_lv_s1_2)
+        let kt55 ← (k__eo_eq kfuel arg1 __eo_lv_t1_2)
+        let kt59 ← (k__eo_and kfuel kt51 kt55)
+        let kt63 ← (k__eo_eq kfuel arg6 __eo_lv_u1_2)
+        let kt67 ← (k__eo_and kfuel kt59 kt63)
+        let kt71 ← (intern (.Boolean true))
+        let kt75 ← (intern (.UOp UserOp.eq))
+        let kt79 ← (intern (.UOp UserOp.str_replace))
+        let kt83 ← (intern (.UOp UserOp.str_concat))
+        let kt87 ← (intern (.Apply kt83 arg1))
+        let kt91 ← (intern (.Apply kt83 arg6))
+        let kt95 ← (k__eo_typeof kfuel arg4)
+        let kt99 ← (k__eo_nil kfuel kt83 kt95)
+        let kt103 ← (k__eo_mk_apply kfuel kt91 kt99)
+        let kt107 ← (k__eo_list_concat kfuel kt83 arg5 kt103)
+        let kt111 ← (k__eo_mk_apply kfuel kt87 kt107)
+        let kt115 ← (k__eo_list_concat kfuel kt83 arg4 kt111)
+        let kt119 ← (k__eo_mk_apply kfuel kt79 kt115)
+        let kt123 ← (k__eo_mk_apply kfuel kt119 arg2)
+        let kt127 ← (k__eo_mk_apply kfuel kt123 arg3)
+        let kt131 ← (k__eo_mk_apply kfuel kt75 kt127)
+        let kt135 ← (intern (.Apply kt87 arg5))
+        let kt139 ← (k__eo_list_concat kfuel kt83 arg4 kt135)
+        let kt143 ← (k__eo_list_singleton_elim kfuel kt83 kt139)
+        let kt147 ← (k__eo_mk_apply kfuel kt79 kt143)
+        let kt151 ← (k__eo_mk_apply kfuel kt147 arg2)
+        let kt155 ← (k__eo_mk_apply kfuel kt151 arg3)
+        let kt159 ← (k__eo_mk_apply kfuel kt83 kt155)
+        let kt163 ← (k__eo_typeof kfuel kt155)
+        let kt167 ← (k__eo_nil kfuel kt83 kt163)
+        let kt171 ← (k__eo_mk_apply kfuel kt91 kt167)
+        let kt175 ← (k__eo_mk_apply kfuel kt159 kt171)
+        let kt179 ← (k__eo_mk_apply kfuel kt131 kt175)
+        k__eo_requires kfuel kt67 kt71 kt179)
     <|
     -- default
      do
@@ -41379,6 +41901,42 @@ def k__eo_prog_str_replace_all_self : Nat → Id → Id → Id → K Id
         let kt57 ← (intern (.Apply kt37 kt53))
         let kt61 ← (intern (.Apply kt57 arg2))
         k__eo_requires kfuel kt29 kt33 kt61)
+    <|
+    -- default
+     do
+      pure 0
+
+/-! ### 1 program: __eo_prog_str_replace_re_empty_match -/
+
+def k__eo_prog_str_replace_re_empty_match : Nat → Id → Id → Id → Id → K Id
+  | 0, _, _, _, _ => throw .fuel
+  | kfuel + 1, arg1, arg2, arg3, arg4 => withStore fun σ =>
+    kcase (m__eo_prog_str_replace_re_empty_match_1 σ arg1 arg2 arg3 arg4) (fun _ => do
+        pure 0)
+    <|
+    kcase (m__eo_prog_str_replace_re_empty_match_2 σ arg1 arg2 arg3 arg4) (fun _ => do
+        pure 0)
+    <|
+    kcase (m__eo_prog_str_replace_re_empty_match_3 σ arg1 arg2 arg3 arg4) (fun _ => do
+        pure 0)
+    <|
+    kcase (m__eo_prog_str_replace_re_empty_match_4 σ arg1 arg2 arg3 arg4) (fun __eo_lv_r1_2 => do
+        let kt23 ← (k__eo_eq kfuel arg2 __eo_lv_r1_2)
+        let kt27 ← (intern (.Boolean true))
+        let kt31 ← (intern (.UOp UserOp.eq))
+        let kt35 ← (intern (.UOp UserOp.str_replace_re))
+        let kt39 ← (intern (.Apply kt35 arg1))
+        let kt43 ← (intern (.Apply kt39 arg2))
+        let kt47 ← (intern (.Apply kt43 arg3))
+        let kt51 ← (intern (.Apply kt31 kt47))
+        let kt55 ← (intern (.UOp UserOp.str_concat))
+        let kt59 ← (intern (.Apply kt55 arg3))
+        let kt63 ← (intern (.Apply kt55 arg1))
+        let kt67 ← (intern (.String []))
+        let kt71 ← (intern (.Apply kt63 kt67))
+        let kt75 ← (intern (.Apply kt59 kt71))
+        let kt79 ← (intern (.Apply kt51 kt75))
+        k__eo_requires kfuel kt23 kt27 kt79)
     <|
     -- default
      do
@@ -42844,6 +43402,140 @@ def k__eo_prog_str_leq_concat_base_2 : Nat → Id → Id → Id → Id → Id �
      do
       pure 0
 
+/-! ### 1 program: __eo_prog_str_leq_concat_unify -/
+
+def k__eo_prog_str_leq_concat_unify : Nat → Id → Id → Id → Id → Id → K Id
+  | 0, _, _, _, _, _ => throw .fuel
+  | kfuel + 1, arg1, arg2, arg3, arg4, arg5 => withStore fun σ =>
+    kcase (m__eo_prog_str_leq_concat_unify_1 σ arg1 arg2 arg3 arg4 arg5) (fun _ => do
+        pure 0)
+    <|
+    kcase (m__eo_prog_str_leq_concat_unify_2 σ arg1 arg2 arg3 arg4 arg5) (fun _ => do
+        pure 0)
+    <|
+    kcase (m__eo_prog_str_leq_concat_unify_3 σ arg1 arg2 arg3 arg4 arg5) (fun _ => do
+        pure 0)
+    <|
+    kcase (m__eo_prog_str_leq_concat_unify_4 σ arg1 arg2 arg3 arg4 arg5) (fun _ => do
+        pure 0)
+    <|
+    kcase (m__eo_prog_str_leq_concat_unify_5 σ arg1 arg2 arg3 arg4 arg5) (fun _ => do
+        pure 0)
+    <|
+    -- case
+     do
+      let kt0 ← (intern (.UOp UserOp.eq))
+      let kt4 ← (intern (.UOp UserOp.str_leq))
+      let kt8 ← (intern (.UOp UserOp.str_concat))
+      let kt12 ← (intern (.Apply kt8 arg1))
+      let kt16 ← (intern (.Apply kt8 arg2))
+      let kt20 ← (intern (.Apply kt16 arg3))
+      let kt24 ← (intern (.Apply kt12 kt20))
+      let kt28 ← (intern (.Apply kt4 kt24))
+      let kt32 ← (intern (.Apply kt8 arg4))
+      let kt36 ← (intern (.Apply kt32 arg5))
+      let kt40 ← (intern (.Apply kt12 kt36))
+      let kt44 ← (intern (.Apply kt28 kt40))
+      let kt48 ← (intern (.Apply kt0 kt44))
+      let kt52 ← (k__eo_list_singleton_elim kfuel kt8 kt20)
+      let kt56 ← (k__eo_mk_apply kfuel kt4 kt52)
+      let kt60 ← (k__eo_list_singleton_elim kfuel kt8 kt36)
+      let kt64 ← (k__eo_mk_apply kfuel kt56 kt60)
+      k__eo_mk_apply kfuel kt48 kt64
+
+/-! ### 1 program: __eo_prog_str_leq_concat_unify_base_1 -/
+
+def k__eo_prog_str_leq_concat_unify_base_1 : Nat → Id → Id → Id → K Id
+  | 0, _, _, _ => throw .fuel
+  | kfuel + 1, arg1, arg2, arg3 => withStore fun σ =>
+    kcase (m__eo_prog_str_leq_concat_unify_base_1_1 σ arg1 arg2 arg3) (fun _ => do
+        pure 0)
+    <|
+    kcase (m__eo_prog_str_leq_concat_unify_base_1_2 σ arg1 arg2 arg3) (fun _ => do
+        pure 0)
+    <|
+    kcase (m__eo_prog_str_leq_concat_unify_base_1_3 σ arg1 arg2 arg3) (fun _ => do
+        pure 0)
+    <|
+    -- case
+     do
+      let kt0 ← (intern (.UOp UserOp.eq))
+      let kt4 ← (intern (.UOp UserOp.str_leq))
+      let kt8 ← (intern (.UOp UserOp.str_concat))
+      let kt12 ← (intern (.Apply kt8 arg1))
+      let kt16 ← (intern (.Apply kt8 arg2))
+      let kt20 ← (intern (.Apply kt16 arg3))
+      let kt24 ← (intern (.Apply kt12 kt20))
+      let kt28 ← (intern (.Apply kt4 kt24))
+      let kt32 ← (intern (.Apply kt28 arg1))
+      let kt36 ← (intern (.Apply kt0 kt32))
+      let kt40 ← (k__eo_list_singleton_elim kfuel kt8 kt20)
+      let kt44 ← (k__eo_mk_apply kfuel kt0 kt40)
+      let kt48 ← (intern (.String []))
+      let kt52 ← (k__eo_mk_apply kfuel kt44 kt48)
+      k__eo_mk_apply kfuel kt36 kt52
+
+/-! ### 1 program: __eo_prog_str_leq_concat_unify_base_2 -/
+
+def k__eo_prog_str_leq_concat_unify_base_2 : Nat → Id → Id → Id → K Id
+  | 0, _, _, _ => throw .fuel
+  | kfuel + 1, arg1, arg2, arg3 => withStore fun σ =>
+    kcase (m__eo_prog_str_leq_concat_unify_base_2_1 σ arg1 arg2 arg3) (fun _ => do
+        pure 0)
+    <|
+    kcase (m__eo_prog_str_leq_concat_unify_base_2_2 σ arg1 arg2 arg3) (fun _ => do
+        pure 0)
+    <|
+    kcase (m__eo_prog_str_leq_concat_unify_base_2_3 σ arg1 arg2 arg3) (fun _ => do
+        pure 0)
+    <|
+    -- case
+     do
+      let kt0 ← (intern (.UOp UserOp.eq))
+      let kt4 ← (intern (.UOp UserOp.str_leq))
+      let kt8 ← (intern (.Apply kt4 arg1))
+      let kt12 ← (intern (.UOp UserOp.str_concat))
+      let kt16 ← (intern (.Apply kt12 arg1))
+      let kt20 ← (intern (.Apply kt12 arg2))
+      let kt24 ← (intern (.Apply kt20 arg3))
+      let kt28 ← (intern (.Apply kt16 kt24))
+      let kt32 ← (intern (.Apply kt8 kt28))
+      let kt36 ← (intern (.Apply kt0 kt32))
+      let kt40 ← (intern (.Boolean true))
+      intern (.Apply kt36 kt40)
+
+/-! ### 1 program: __eo_prog_str_leq_total -/
+
+def k__eo_prog_str_leq_total : Nat → Id → Id → K Id
+  | 0, _, _ => throw .fuel
+  | kfuel + 1, arg1, arg2 => withStore fun σ =>
+    kcase (m__eo_prog_str_leq_total_1 σ arg1 arg2) (fun _ => do
+        pure 0)
+    <|
+    kcase (m__eo_prog_str_leq_total_2 σ arg1 arg2) (fun _ => do
+        pure 0)
+    <|
+    -- case
+     do
+      let kt0 ← (intern (.UOp UserOp.eq))
+      let kt4 ← (intern (.UOp UserOp.str_leq))
+      let kt8 ← (intern (.Apply kt4 arg1))
+      let kt12 ← (intern (.Apply kt8 arg2))
+      let kt16 ← (intern (.Apply kt0 kt12))
+      let kt20 ← (intern (.UOp UserOp.or))
+      let kt24 ← (intern (.Apply kt0 arg1))
+      let kt28 ← (intern (.Apply kt24 arg2))
+      let kt32 ← (intern (.Apply kt20 kt28))
+      let kt36 ← (intern (.UOp UserOp.not))
+      let kt40 ← (intern (.Apply kt4 arg2))
+      let kt44 ← (intern (.Apply kt40 arg1))
+      let kt48 ← (intern (.Apply kt36 kt44))
+      let kt52 ← (intern (.Apply kt20 kt48))
+      let kt56 ← (intern (.Boolean false))
+      let kt60 ← (intern (.Apply kt52 kt56))
+      let kt64 ← (intern (.Apply kt32 kt60))
+      intern (.Apply kt16 kt64)
+
 /-! ### 1 program: __eo_prog_str_lt_elim -/
 
 def k__eo_prog_str_lt_elim : Nat → Id → Id → K Id
@@ -43337,6 +44029,86 @@ def k__eo_prog_str_contains_repl_tgt : Nat → Id → Id → Id → K Id
       let kt64 ← (intern (.Apply kt56 kt60))
       let kt68 ← (intern (.Apply kt48 kt64))
       intern (.Apply kt32 kt68)
+
+/-! ### 1 program: __eo_prog_str_contains_repl_all_char -/
+
+def k__eo_prog_str_contains_repl_all_char : Nat → Id → Id → Id → Id → K Id
+  | 0, _, _, _, _ => throw .fuel
+  | kfuel + 1, arg1, arg2, arg3, arg4 => withStore fun σ =>
+    kcase (m__eo_prog_str_contains_repl_all_char_1 σ arg1 arg2 arg3 arg4) (fun _ => do
+        pure 0)
+    <|
+    kcase (m__eo_prog_str_contains_repl_all_char_2 σ arg1 arg2 arg3 arg4) (fun _ => do
+        pure 0)
+    <|
+    kcase (m__eo_prog_str_contains_repl_all_char_3 σ arg1 arg2 arg3 arg4) (fun _ => do
+        pure 0)
+    <|
+    kcase (m__eo_prog_str_contains_repl_all_char_4 σ arg1 arg2 arg3 arg4) (fun __eo_lv_y1_2 => do
+        let kt17 ← (k__eo_eq kfuel arg2 __eo_lv_y1_2)
+        let kt21 ← (intern (.Boolean true))
+        let kt25 ← (intern (.UOp UserOp.eq))
+        let kt29 ← (intern (.UOp UserOp.str_contains))
+        let kt33 ← (intern (.UOp UserOp.str_replace_all))
+        let kt37 ← (intern (.Apply kt33 arg1))
+        let kt41 ← (intern (.Apply kt37 arg2))
+        let kt45 ← (intern (.Apply kt41 arg3))
+        let kt49 ← (intern (.Apply kt29 kt45))
+        let kt53 ← (intern (.Apply kt49 arg2))
+        let kt57 ← (intern (.Apply kt25 kt53))
+        let kt61 ← (intern (.UOp UserOp.and))
+        let kt65 ← (intern (.Apply kt29 arg1))
+        let kt69 ← (intern (.Apply kt65 arg2))
+        let kt73 ← (intern (.Apply kt61 kt69))
+        let kt77 ← (intern (.Apply kt29 arg3))
+        let kt81 ← (intern (.Apply kt77 arg2))
+        let kt85 ← (intern (.Apply kt61 kt81))
+        let kt89 ← (intern (.Apply kt85 kt21))
+        let kt93 ← (intern (.Apply kt73 kt89))
+        let kt97 ← (intern (.Apply kt57 kt93))
+        k__eo_requires kfuel kt17 kt21 kt97)
+    <|
+    -- default
+     do
+      pure 0
+
+/-! ### 1 program: __eo_prog_str_contains_repl_all_char_false -/
+
+def k__eo_prog_str_contains_repl_all_char_false : Nat → Id → Id → Id → Id → Id → K Id
+  | 0, _, _, _, _, _ => throw .fuel
+  | kfuel + 1, arg1, arg2, arg3, arg4, arg5 => withStore fun σ =>
+    kcase (m__eo_prog_str_contains_repl_all_char_false_1 σ arg1 arg2 arg3 arg4 arg5) (fun _ => do
+        pure 0)
+    <|
+    kcase (m__eo_prog_str_contains_repl_all_char_false_2 σ arg1 arg2 arg3 arg4 arg5) (fun _ => do
+        pure 0)
+    <|
+    kcase (m__eo_prog_str_contains_repl_all_char_false_3 σ arg1 arg2 arg3 arg4 arg5) (fun _ => do
+        pure 0)
+    <|
+    kcase (m__eo_prog_str_contains_repl_all_char_false_4 σ arg1 arg2 arg3 arg4 arg5) (fun (__eo_lv_y1_2, __eo_lv_z1_2, __eo_lv_y1_3) => do
+        let kt39 ← (k__eo_eq kfuel arg2 __eo_lv_y1_2)
+        let kt43 ← (k__eo_eq kfuel arg3 __eo_lv_z1_2)
+        let kt47 ← (k__eo_and kfuel kt39 kt43)
+        let kt51 ← (k__eo_eq kfuel arg2 __eo_lv_y1_3)
+        let kt55 ← (k__eo_and kfuel kt47 kt51)
+        let kt59 ← (intern (.Boolean true))
+        let kt63 ← (intern (.UOp UserOp.eq))
+        let kt67 ← (intern (.UOp UserOp.str_contains))
+        let kt71 ← (intern (.UOp UserOp.str_replace_all))
+        let kt75 ← (intern (.Apply kt71 arg1))
+        let kt79 ← (intern (.Apply kt75 arg2))
+        let kt83 ← (intern (.Apply kt79 arg3))
+        let kt87 ← (intern (.Apply kt67 kt83))
+        let kt91 ← (intern (.Apply kt87 arg2))
+        let kt95 ← (intern (.Apply kt63 kt91))
+        let kt99 ← (intern (.Boolean false))
+        let kt103 ← (intern (.Apply kt95 kt99))
+        k__eo_requires kfuel kt55 kt59 kt103)
+    <|
+    -- default
+     do
+      pure 0
 
 /-! ### 1 program: __eo_prog_str_repl_repl_len_id -/
 
@@ -46465,7 +47237,7 @@ def k__run_evaluate : Nat → Id → K Id
     kcase (m__run_evaluate_39 σ arg1) (fun (sx, sy, n) => do
         let kt1063 ← (k__run_evaluate kfuel n)
         let kt1067 ← (k__eo_is_neg kfuel kt1063)
-        k_ite kt1067 (do intern (.Numeral (-1 : native_Int))) (do let kt1071 ← (k__run_evaluate kfuel sx); let kt1075 ← (k__eo_len kfuel kt1071); let kt1079 ← (k__eo_gt kfuel kt1063 kt1075); k_ite kt1079 (do intern (.Numeral (-1 : native_Int))) (do let kt1083 ← (k__eo_extract kfuel kt1071 n kt1075); let kt1087 ← (k__eo_to_str kfuel kt1083); let kt1091 ← (k__run_evaluate kfuel sy); let kt1095 ← (k__eo_to_str kfuel kt1091); let kt1099 ← (k__eo_find kfuel kt1087 kt1095); let kt1103 ← (k__eo_is_neg kfuel kt1099); k_ite kt1103 (do k__eo_find kfuel kt1087 kt1095) (do k__eo_add kfuel n kt1099))))
+        k_ite kt1067 (do intern (.Numeral (-1 : native_Int))) (do let kt1071 ← (k__run_evaluate kfuel sx); let kt1075 ← (k__eo_len kfuel kt1071); let kt1079 ← (k__eo_gt kfuel kt1063 kt1075); k_ite kt1079 (do intern (.Numeral (-1 : native_Int))) (do let kt1083 ← (k__eo_extract kfuel kt1071 kt1063 kt1075); let kt1087 ← (k__eo_to_str kfuel kt1083); let kt1091 ← (k__run_evaluate kfuel sy); let kt1095 ← (k__eo_to_str kfuel kt1091); let kt1099 ← (k__eo_find kfuel kt1087 kt1095); let kt1103 ← (k__eo_is_neg kfuel kt1099); k_ite kt1103 (do k__eo_find kfuel kt1087 kt1095) (do k__eo_add kfuel kt1063 kt1099))))
     <|
     kcase (m__run_evaluate_40 σ arg1) (fun ssx => do
         let kt1112 ← (k__run_evaluate kfuel ssx)
@@ -46477,7 +47249,7 @@ def k__run_evaluate : Nat → Id → K Id
     kcase (m__run_evaluate_41 σ arg1) (fun n => do
         let kt1141 ← (k__run_evaluate kfuel n)
         let kt1145 ← (k__eo_is_z kfuel kt1141)
-        k_ite kt1145 (do let kt1165 ← (k_ite kt1145 (do let kt1149 ← (intern (.Numeral 196607)); let kt1153 ← (k__eo_eq kfuel kt1149 kt1141); let kt1157 ← (k_ite kt1153 (do intern (.Boolean true)) (do k__eo_gt kfuel kt1149 kt1141)); k_ite kt1157 (do let kt1161 ← (k__eo_is_neg kfuel kt1141); k__eo_not kfuel kt1161) (do intern (.Boolean false))) (do intern (.Boolean false))); k_ite kt1165 (do k__eo_to_str kfuel n) (do intern (.String []))) (do let kt1169 ← (intern (.UOp UserOp.str_from_code)); intern (.Apply kt1169 n)))
+        k_ite kt1145 (do let kt1165 ← (k_ite kt1145 (do let kt1149 ← (intern (.Numeral 196607)); let kt1153 ← (k__eo_eq kfuel kt1149 kt1141); let kt1157 ← (k_ite kt1153 (do intern (.Boolean true)) (do k__eo_gt kfuel kt1149 kt1141)); k_ite kt1157 (do let kt1161 ← (k__eo_is_neg kfuel kt1141); k__eo_not kfuel kt1161) (do intern (.Boolean false))) (do intern (.Boolean false))); k_ite kt1165 (do k__eo_to_str kfuel kt1141) (do intern (.String []))) (do let kt1169 ← (intern (.UOp UserOp.str_from_code)); intern (.Apply kt1169 n)))
     <|
     kcase (m__run_evaluate_42 σ arg1) (fun ssx => do
         let kt1178 ← (k__run_evaluate kfuel ssx)

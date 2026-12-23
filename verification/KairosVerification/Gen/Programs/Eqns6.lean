@@ -17,6 +17,7 @@ run_meta Kairos.forceEqns [`Eo, `Kairos, `Store, `SmtEval] [
   "__eo_prog_concat_lprop",
   "__eo_prog_concat_split",
   "__eo_prog_concat_unify",
+  "__eo_prog_string_decompose",
   "__eo_prog_string_length_non_empty",
   "__eo_prog_string_length_pos",
   "__mk_str_eager_reduction",
@@ -58,4 +59,5 @@ run_meta Kairos.forceEqns [`Eo, `Kairos, `Store, `SmtEval] [
   "__str_re_includes_rec",
   "__str_re_includes_rhs_inter",
   "__str_strip_prefix",
+  "__str_tail",
   "__str_to_int_eval_rec"]

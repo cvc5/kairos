@@ -15,6 +15,295 @@ open Eo Kairos Store SmtEval Kairos.Gen
 
 variable {σ : Store} {Γ : List Fact}
 
+theorem kr__eo_cmd_step_proven_str_repl_repl_tgt_self_sim (fuel : Nat) {σ : Store} (hI : Inv sem σ) {S : KState} (h1 : S.valid σ) {arg3 : KArgList} (h3 : arg3.valid σ) (arg4 : CIndexList) :
+    Sim sem σ (kr__eo_cmd_step_proven_str_repl_repl_tgt_self fuel S arg3 arg4)
+      (__eo_cmd_step_proven (S.dec σ) CRule.str_repl_repl_tgt_self (arg3.dec σ) arg4) := by
+  have hΓ := Ctx.cons (f := Fact.state S (S.dec σ)) ⟨h1, rfl⟩ (Ctx.stuck hI)
+  unfold kr__eo_cmd_step_proven_str_repl_repl_tgt_self
+  split
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · rename_i a1 a2
+    obtain ⟨w_a1, ⟨w_a2, -⟩⟩ := h3
+    have hΓb := Ctx.arg w_a2 (Ctx.arg w_a1 (hΓ))
+    unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
+    exact C__eo_prog_str_repl_repl_tgt_self (allS__eo_prog_str_repl_repl_tgt_self fuel) hI hΓb (.tail _ (.head _)) (.head _)
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+
+theorem kr__eo_cmd_step_proven_str_repl_repl_tgt_no_ctn_sim (fuel : Nat) {σ : Store} (hI : Inv sem σ) {S : KState} (h1 : S.valid σ) {arg3 : KArgList} (h3 : arg3.valid σ) (arg4 : CIndexList) :
+    Sim sem σ (kr__eo_cmd_step_proven_str_repl_repl_tgt_no_ctn fuel S arg3 arg4)
+      (__eo_cmd_step_proven (S.dec σ) CRule.str_repl_repl_tgt_no_ctn (arg3.dec σ) arg4) := by
+  have hΓ := Ctx.cons (f := Fact.state S (S.dec σ)) ⟨h1, rfl⟩ (Ctx.stuck hI)
+  unfold kr__eo_cmd_step_proven_str_repl_repl_tgt_no_ctn
+  split
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · rename_i a1 a2 a3 a4 n1
+    obtain ⟨w_a1, ⟨w_a2, ⟨w_a3, ⟨w_a4, -⟩⟩⟩⟩ := h3
+    have hΓb := Ctx.arg w_a4 (Ctx.arg w_a3 (Ctx.arg w_a2 (Ctx.arg w_a1 (hΓ))))
+    unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
+    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) _) fun kt1844 σ1845 hI1846 hΓ1847 => ?_
+    exact C__eo_prog_str_repl_repl_tgt_no_ctn (allS__eo_prog_str_repl_repl_tgt_no_ctn fuel) hI1846 hΓ1847 (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+
+theorem kr__eo_cmd_step_proven_str_repl_repl_src_self_sim (fuel : Nat) {σ : Store} (hI : Inv sem σ) {S : KState} (h1 : S.valid σ) {arg3 : KArgList} (h3 : arg3.valid σ) (arg4 : CIndexList) :
+    Sim sem σ (kr__eo_cmd_step_proven_str_repl_repl_src_self fuel S arg3 arg4)
+      (__eo_cmd_step_proven (S.dec σ) CRule.str_repl_repl_src_self (arg3.dec σ) arg4) := by
+  have hΓ := Ctx.cons (f := Fact.state S (S.dec σ)) ⟨h1, rfl⟩ (Ctx.stuck hI)
+  unfold kr__eo_cmd_step_proven_str_repl_repl_src_self
+  split
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · rename_i a1 a2 a3
+    obtain ⟨w_a1, ⟨w_a2, ⟨w_a3, -⟩⟩⟩ := h3
+    have hΓb := Ctx.arg w_a3 (Ctx.arg w_a2 (Ctx.arg w_a1 (hΓ)))
+    unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
+    exact C__eo_prog_str_repl_repl_src_self (allS__eo_prog_str_repl_repl_src_self fuel) hI hΓb (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+
+theorem kr__eo_cmd_step_proven_str_repl_repl_src_inv_no_ctn1_sim (fuel : Nat) {σ : Store} (hI : Inv sem σ) {S : KState} (h1 : S.valid σ) {arg3 : KArgList} (h3 : arg3.valid σ) (arg4 : CIndexList) :
+    Sim sem σ (kr__eo_cmd_step_proven_str_repl_repl_src_inv_no_ctn1 fuel S arg3 arg4)
+      (__eo_cmd_step_proven (S.dec σ) CRule.str_repl_repl_src_inv_no_ctn1 (arg3.dec σ) arg4) := by
+  have hΓ := Ctx.cons (f := Fact.state S (S.dec σ)) ⟨h1, rfl⟩ (Ctx.stuck hI)
+  unfold kr__eo_cmd_step_proven_str_repl_repl_src_inv_no_ctn1
+  split
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · rename_i a1 a2 a3 n1
+    obtain ⟨w_a1, ⟨w_a2, ⟨w_a3, -⟩⟩⟩ := h3
+    have hΓb := Ctx.arg w_a3 (Ctx.arg w_a2 (Ctx.arg w_a1 (hΓ)))
+    unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
+    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.head _)))) _) fun kt1848 σ1849 hI1850 hΓ1851 => ?_
+    exact C__eo_prog_str_repl_repl_src_inv_no_ctn1 (allS__eo_prog_str_repl_repl_src_inv_no_ctn1 fuel) hI1850 hΓ1851 (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+
+theorem kr__eo_cmd_step_proven_str_repl_repl_src_inv_no_ctn2_sim (fuel : Nat) {σ : Store} (hI : Inv sem σ) {S : KState} (h1 : S.valid σ) {arg3 : KArgList} (h3 : arg3.valid σ) (arg4 : CIndexList) :
+    Sim sem σ (kr__eo_cmd_step_proven_str_repl_repl_src_inv_no_ctn2 fuel S arg3 arg4)
+      (__eo_cmd_step_proven (S.dec σ) CRule.str_repl_repl_src_inv_no_ctn2 (arg3.dec σ) arg4) := by
+  have hΓ := Ctx.cons (f := Fact.state S (S.dec σ)) ⟨h1, rfl⟩ (Ctx.stuck hI)
+  unfold kr__eo_cmd_step_proven_str_repl_repl_src_inv_no_ctn2
+  split
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · rename_i a1 a2 a3 n1
+    obtain ⟨w_a1, ⟨w_a2, ⟨w_a3, -⟩⟩⟩ := h3
+    have hΓb := Ctx.arg w_a3 (Ctx.arg w_a2 (Ctx.arg w_a1 (hΓ)))
+    unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
+    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.head _)))) _) fun kt1852 σ1853 hI1854 hΓ1855 => ?_
+    exact C__eo_prog_str_repl_repl_src_inv_no_ctn2 (allS__eo_prog_str_repl_repl_src_inv_no_ctn2 fuel) hI1854 hΓ1855 (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+
+theorem kr__eo_cmd_step_proven_str_repl_repl_src_inv_no_ctn3_sim (fuel : Nat) {σ : Store} (hI : Inv sem σ) {S : KState} (h1 : S.valid σ) {arg3 : KArgList} (h3 : arg3.valid σ) (arg4 : CIndexList) :
+    Sim sem σ (kr__eo_cmd_step_proven_str_repl_repl_src_inv_no_ctn3 fuel S arg3 arg4)
+      (__eo_cmd_step_proven (S.dec σ) CRule.str_repl_repl_src_inv_no_ctn3 (arg3.dec σ) arg4) := by
+  have hΓ := Ctx.cons (f := Fact.state S (S.dec σ)) ⟨h1, rfl⟩ (Ctx.stuck hI)
+  unfold kr__eo_cmd_step_proven_str_repl_repl_src_inv_no_ctn3
+  split
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · rename_i a1 a2 a3 a4 a5 n1 n2
+    obtain ⟨w_a1, ⟨w_a2, ⟨w_a3, ⟨w_a4, ⟨w_a5, -⟩⟩⟩⟩⟩ := h3
+    have hΓb := Ctx.arg w_a5 (Ctx.arg w_a4 (Ctx.arg w_a3 (Ctx.arg w_a2 (Ctx.arg w_a1 (hΓ)))))
+    unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
+    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.head _)))))) _) fun kt1856 σ1857 hI1858 hΓ1859 => ?_
+    refine Sim.step hΓ1859 (C_state_proven_nth hI1858 hΓ1859 (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))))) _) fun kt1860 σ1861 hI1862 hΓ1863 => ?_
+    exact C__eo_prog_str_repl_repl_src_inv_no_ctn3 (allS__eo_prog_str_repl_repl_src_inv_no_ctn3 fuel) hI1862 hΓ1863 (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))))) (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.head _)))))) (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+
+theorem kr__eo_cmd_step_proven_str_repl_repl_dual_self_sim (fuel : Nat) {σ : Store} (hI : Inv sem σ) {S : KState} (h1 : S.valid σ) {arg3 : KArgList} (h3 : arg3.valid σ) (arg4 : CIndexList) :
+    Sim sem σ (kr__eo_cmd_step_proven_str_repl_repl_dual_self fuel S arg3 arg4)
+      (__eo_cmd_step_proven (S.dec σ) CRule.str_repl_repl_dual_self (arg3.dec σ) arg4) := by
+  have hΓ := Ctx.cons (f := Fact.state S (S.dec σ)) ⟨h1, rfl⟩ (Ctx.stuck hI)
+  unfold kr__eo_cmd_step_proven_str_repl_repl_dual_self
+  split
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · rename_i a1 a2
+    obtain ⟨w_a1, ⟨w_a2, -⟩⟩ := h3
+    have hΓb := Ctx.arg w_a2 (Ctx.arg w_a1 (hΓ))
+    unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
+    exact C__eo_prog_str_repl_repl_dual_self (allS__eo_prog_str_repl_repl_dual_self fuel) hI hΓb (.tail _ (.head _)) (.head _)
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+
+theorem kr__eo_cmd_step_proven_str_repl_repl_dual_ite1_sim (fuel : Nat) {σ : Store} (hI : Inv sem σ) {S : KState} (h1 : S.valid σ) {arg3 : KArgList} (h3 : arg3.valid σ) (arg4 : CIndexList) :
+    Sim sem σ (kr__eo_cmd_step_proven_str_repl_repl_dual_ite1 fuel S arg3 arg4)
+      (__eo_cmd_step_proven (S.dec σ) CRule.str_repl_repl_dual_ite1 (arg3.dec σ) arg4) := by
+  have hΓ := Ctx.cons (f := Fact.state S (S.dec σ)) ⟨h1, rfl⟩ (Ctx.stuck hI)
+  unfold kr__eo_cmd_step_proven_str_repl_repl_dual_ite1
+  split
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · rename_i a1 a2 a3 a4 n1
+    obtain ⟨w_a1, ⟨w_a2, ⟨w_a3, ⟨w_a4, -⟩⟩⟩⟩ := h3
+    have hΓb := Ctx.arg w_a4 (Ctx.arg w_a3 (Ctx.arg w_a2 (Ctx.arg w_a1 (hΓ))))
+    unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
+    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) _) fun kt1864 σ1865 hI1866 hΓ1867 => ?_
+    exact C__eo_prog_str_repl_repl_dual_ite1 (allS__eo_prog_str_repl_repl_dual_ite1 fuel) hI1866 hΓ1867 (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+
+theorem kr__eo_cmd_step_proven_str_repl_repl_dual_ite2_sim (fuel : Nat) {σ : Store} (hI : Inv sem σ) {S : KState} (h1 : S.valid σ) {arg3 : KArgList} (h3 : arg3.valid σ) (arg4 : CIndexList) :
+    Sim sem σ (kr__eo_cmd_step_proven_str_repl_repl_dual_ite2 fuel S arg3 arg4)
+      (__eo_cmd_step_proven (S.dec σ) CRule.str_repl_repl_dual_ite2 (arg3.dec σ) arg4) := by
+  have hΓ := Ctx.cons (f := Fact.state S (S.dec σ)) ⟨h1, rfl⟩ (Ctx.stuck hI)
+  unfold kr__eo_cmd_step_proven_str_repl_repl_dual_ite2
+  split
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · rename_i a1 a2 a3 a4 n1 n2
+    obtain ⟨w_a1, ⟨w_a2, ⟨w_a3, ⟨w_a4, -⟩⟩⟩⟩ := h3
+    have hΓb := Ctx.arg w_a4 (Ctx.arg w_a3 (Ctx.arg w_a2 (Ctx.arg w_a1 (hΓ))))
+    unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
+    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) _) fun kt1868 σ1869 hI1870 hΓ1871 => ?_
+    refine Sim.step hΓ1871 (C_state_proven_nth hI1870 hΓ1871 (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.head _)))))) _) fun kt1872 σ1873 hI1874 hΓ1875 => ?_
+    exact C__eo_prog_str_repl_repl_dual_ite2 (allS__eo_prog_str_repl_repl_dual_ite2 fuel) hI1874 hΓ1875 (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.head _)))))) (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+
+theorem kr__eo_cmd_step_proven_str_repl_repl_lookahead_id_simp_sim (fuel : Nat) {σ : Store} (hI : Inv sem σ) {S : KState} (h1 : S.valid σ) {arg3 : KArgList} (h3 : arg3.valid σ) (arg4 : CIndexList) :
+    Sim sem σ (kr__eo_cmd_step_proven_str_repl_repl_lookahead_id_simp fuel S arg3 arg4)
+      (__eo_cmd_step_proven (S.dec σ) CRule.str_repl_repl_lookahead_id_simp (arg3.dec σ) arg4) := by
+  have hΓ := Ctx.cons (f := Fact.state S (S.dec σ)) ⟨h1, rfl⟩ (Ctx.stuck hI)
+  unfold kr__eo_cmd_step_proven_str_repl_repl_lookahead_id_simp
+  split
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · rename_i a1 a2 a3 n1 n2
+    obtain ⟨w_a1, ⟨w_a2, ⟨w_a3, -⟩⟩⟩ := h3
+    have hΓb := Ctx.arg w_a3 (Ctx.arg w_a2 (Ctx.arg w_a1 (hΓ)))
+    unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
+    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.head _)))) _) fun kt1876 σ1877 hI1878 hΓ1879 => ?_
+    refine Sim.step hΓ1879 (C_state_proven_nth hI1878 hΓ1879 (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) _) fun kt1880 σ1881 hI1882 hΓ1883 => ?_
+    exact C__eo_prog_str_repl_repl_lookahead_id_simp (allS__eo_prog_str_repl_repl_lookahead_id_simp fuel) hI1882 hΓ1883 (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+
+theorem kr__eo_cmd_step_proven_re_all_elim_sim (fuel : Nat) {σ : Store} (hI : Inv sem σ) {S : KState} (h1 : S.valid σ) {arg3 : KArgList} (h3 : arg3.valid σ) (arg4 : CIndexList) :
+    Sim sem σ (kr__eo_cmd_step_proven_re_all_elim fuel S arg3 arg4)
+      (__eo_cmd_step_proven (S.dec σ) CRule.re_all_elim (arg3.dec σ) arg4) := by
+  have hΓ := Ctx.cons (f := Fact.state S (S.dec σ)) ⟨h1, rfl⟩ (Ctx.stuck hI)
+  unfold kr__eo_cmd_step_proven_re_all_elim
+  split
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
+    refine Sim.step hΓ (intern_leaf hI rfl) fun kt1884 σ1885 hI1886 hΓ1887 => ?_
+    refine Sim.step hΓ1887 (intern_leaf hI1886 rfl) fun kt1888 σ1889 hI1890 hΓ1891 => ?_
+    refine Sim.step hΓ1891 (intern_Apply hI1890 hΓ1891 (.tail _ (.head _)) (.head _)) fun kt1892 σ1893 hI1894 hΓ1895 => ?_
+    refine Sim.step hΓ1895 (intern_leaf hI1894 rfl) fun kt1896 σ1897 hI1898 hΓ1899 => ?_
+    refine Sim.step hΓ1899 (intern_leaf hI1898 rfl) fun kt1900 σ1901 hI1902 hΓ1903 => ?_
+    refine Sim.step hΓ1903 (intern_Apply hI1902 hΓ1903 (.tail _ (.head _)) (.head _)) fun kt1904 σ1905 hI1906 hΓ1907 => ?_
+    exact intern_Apply hI1906 hΓ1907 (.tail _ (.tail _ (.tail _ (.head _)))) (.head _)
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+
+theorem kr__eo_cmd_step_proven_re_opt_elim_sim (fuel : Nat) {σ : Store} (hI : Inv sem σ) {S : KState} (h1 : S.valid σ) {arg3 : KArgList} (h3 : arg3.valid σ) (arg4 : CIndexList) :
+    Sim sem σ (kr__eo_cmd_step_proven_re_opt_elim fuel S arg3 arg4)
+      (__eo_cmd_step_proven (S.dec σ) CRule.re_opt_elim (arg3.dec σ) arg4) := by
+  have hΓ := Ctx.cons (f := Fact.state S (S.dec σ)) ⟨h1, rfl⟩ (Ctx.stuck hI)
+  unfold kr__eo_cmd_step_proven_re_opt_elim
+  split
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · rename_i a1
+    obtain ⟨w_a1, -⟩ := h3
+    have hΓb := Ctx.arg w_a1 (hΓ)
+    unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
+    exact C__eo_prog_re_opt_elim (allS__eo_prog_re_opt_elim fuel) hI hΓb (.head _)
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+
+theorem kr__eo_cmd_step_proven_re_diff_elim_sim (fuel : Nat) {σ : Store} (hI : Inv sem σ) {S : KState} (h1 : S.valid σ) {arg3 : KArgList} (h3 : arg3.valid σ) (arg4 : CIndexList) :
+    Sim sem σ (kr__eo_cmd_step_proven_re_diff_elim fuel S arg3 arg4)
+      (__eo_cmd_step_proven (S.dec σ) CRule.re_diff_elim (arg3.dec σ) arg4) := by
+  have hΓ := Ctx.cons (f := Fact.state S (S.dec σ)) ⟨h1, rfl⟩ (Ctx.stuck hI)
+  unfold kr__eo_cmd_step_proven_re_diff_elim
+  split
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · rename_i a1 a2
+    obtain ⟨w_a1, ⟨w_a2, -⟩⟩ := h3
+    have hΓb := Ctx.arg w_a2 (Ctx.arg w_a1 (hΓ))
+    unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
+    exact C__eo_prog_re_diff_elim (allS__eo_prog_re_diff_elim fuel) hI hΓb (.tail _ (.head _)) (.head _)
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+
+theorem kr__eo_cmd_step_proven_re_plus_elim_sim (fuel : Nat) {σ : Store} (hI : Inv sem σ) {S : KState} (h1 : S.valid σ) {arg3 : KArgList} (h3 : arg3.valid σ) (arg4 : CIndexList) :
+    Sim sem σ (kr__eo_cmd_step_proven_re_plus_elim fuel S arg3 arg4)
+      (__eo_cmd_step_proven (S.dec σ) CRule.re_plus_elim (arg3.dec σ) arg4) := by
+  have hΓ := Ctx.cons (f := Fact.state S (S.dec σ)) ⟨h1, rfl⟩ (Ctx.stuck hI)
+  unfold kr__eo_cmd_step_proven_re_plus_elim
+  split
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · rename_i a1
+    obtain ⟨w_a1, -⟩ := h3
+    have hΓb := Ctx.arg w_a1 (hΓ)
+    unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
+    exact C__eo_prog_re_plus_elim (allS__eo_prog_re_plus_elim fuel) hI hΓb (.head _)
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+
+theorem kr__eo_cmd_step_proven_re_repeat_elim_sim (fuel : Nat) {σ : Store} (hI : Inv sem σ) {S : KState} (h1 : S.valid σ) {arg3 : KArgList} (h3 : arg3.valid σ) (arg4 : CIndexList) :
+    Sim sem σ (kr__eo_cmd_step_proven_re_repeat_elim fuel S arg3 arg4)
+      (__eo_cmd_step_proven (S.dec σ) CRule.re_repeat_elim (arg3.dec σ) arg4) := by
+  have hΓ := Ctx.cons (f := Fact.state S (S.dec σ)) ⟨h1, rfl⟩ (Ctx.stuck hI)
+  unfold kr__eo_cmd_step_proven_re_repeat_elim
+  split
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · rename_i a1 a2
+    obtain ⟨w_a1, ⟨w_a2, -⟩⟩ := h3
+    have hΓb := Ctx.arg w_a2 (Ctx.arg w_a1 (hΓ))
+    unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
+    exact C__eo_prog_re_repeat_elim (allS__eo_prog_re_repeat_elim fuel) hI hΓb (.tail _ (.head _)) (.head _)
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+
+theorem kr__eo_cmd_step_proven_re_concat_star_swap_sim (fuel : Nat) {σ : Store} (hI : Inv sem σ) {S : KState} (h1 : S.valid σ) {arg3 : KArgList} (h3 : arg3.valid σ) (arg4 : CIndexList) :
+    Sim sem σ (kr__eo_cmd_step_proven_re_concat_star_swap fuel S arg3 arg4)
+      (__eo_cmd_step_proven (S.dec σ) CRule.re_concat_star_swap (arg3.dec σ) arg4) := by
+  have hΓ := Ctx.cons (f := Fact.state S (S.dec σ)) ⟨h1, rfl⟩ (Ctx.stuck hI)
+  unfold kr__eo_cmd_step_proven_re_concat_star_swap
+  split
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · rename_i a1 a2 a3
+    obtain ⟨w_a1, ⟨w_a2, ⟨w_a3, -⟩⟩⟩ := h3
+    have hΓb := Ctx.arg w_a3 (Ctx.arg w_a2 (Ctx.arg w_a1 (hΓ)))
+    unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
+    exact C__eo_prog_re_concat_star_swap (allS__eo_prog_re_concat_star_swap fuel) hI hΓb (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+  · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
+
 theorem kr__eo_cmd_step_proven_re_concat_star_repeat_sim (fuel : Nat) {σ : Store} (hI : Inv sem σ) {S : KState} (h1 : S.valid σ) {arg3 : KArgList} (h3 : arg3.valid σ) (arg4 : CIndexList) :
     Sim sem σ (kr__eo_cmd_step_proven_re_concat_star_repeat fuel S arg3 arg4)
       (__eo_cmd_step_proven (S.dec σ) CRule.re_concat_star_repeat (arg3.dec σ) arg4) := by
@@ -46,8 +335,8 @@ theorem kr__eo_cmd_step_proven_re_concat_star_nullable1_sim (fuel : Nat) {σ : S
     obtain ⟨w_a1, ⟨w_a2, ⟨w_a3, -⟩⟩⟩ := h3
     have hΓb := Ctx.arg w_a3 (Ctx.arg w_a2 (Ctx.arg w_a1 (hΓ)))
     unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
-    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.head _)))) _) fun kt1860 σ1861 hI1862 hΓ1863 => ?_
-    exact C__eo_prog_re_concat_star_nullable1 (allS__eo_prog_re_concat_star_nullable1 fuel) hI1862 hΓ1863 (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
+    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.head _)))) _) fun kt1908 σ1909 hI1910 hΓ1911 => ?_
+    exact C__eo_prog_re_concat_star_nullable1 (allS__eo_prog_re_concat_star_nullable1 fuel) hI1910 hΓ1911 (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
 
@@ -65,8 +354,8 @@ theorem kr__eo_cmd_step_proven_re_concat_star_nullable2_sim (fuel : Nat) {σ : S
     obtain ⟨w_a1, ⟨w_a2, ⟨w_a3, -⟩⟩⟩ := h3
     have hΓb := Ctx.arg w_a3 (Ctx.arg w_a2 (Ctx.arg w_a1 (hΓ)))
     unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
-    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.head _)))) _) fun kt1864 σ1865 hI1866 hΓ1867 => ?_
-    exact C__eo_prog_re_concat_star_nullable2 (allS__eo_prog_re_concat_star_nullable2 fuel) hI1866 hΓ1867 (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
+    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.head _)))) _) fun kt1912 σ1913 hI1914 hΓ1915 => ?_
+    exact C__eo_prog_re_concat_star_nullable2 (allS__eo_prog_re_concat_star_nullable2 fuel) hI1914 hΓ1915 (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
 
@@ -118,8 +407,8 @@ theorem kr__eo_cmd_step_proven_re_union_const_elim_sim (fuel : Nat) {σ : Store}
     obtain ⟨w_a1, ⟨w_a2, ⟨w_a3, -⟩⟩⟩ := h3
     have hΓb := Ctx.arg w_a3 (Ctx.arg w_a2 (Ctx.arg w_a1 (hΓ)))
     unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
-    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.head _)))) _) fun kt1868 σ1869 hI1870 hΓ1871 => ?_
-    exact C__eo_prog_re_union_const_elim (allS__eo_prog_re_union_const_elim fuel) hI1870 hΓ1871 (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
+    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.head _)))) _) fun kt1916 σ1917 hI1918 hΓ1919 => ?_
+    exact C__eo_prog_re_union_const_elim (allS__eo_prog_re_union_const_elim fuel) hI1918 hΓ1919 (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
 
@@ -137,8 +426,8 @@ theorem kr__eo_cmd_step_proven_re_inter_const_elim_sim (fuel : Nat) {σ : Store}
     obtain ⟨w_a1, ⟨w_a2, ⟨w_a3, -⟩⟩⟩ := h3
     have hΓb := Ctx.arg w_a3 (Ctx.arg w_a2 (Ctx.arg w_a1 (hΓ)))
     unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
-    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.head _)))) _) fun kt1872 σ1873 hI1874 hΓ1875 => ?_
-    exact C__eo_prog_re_inter_const_elim (allS__eo_prog_re_inter_const_elim fuel) hI1874 hΓ1875 (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
+    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.head _)))) _) fun kt1920 σ1921 hI1922 hΓ1923 => ?_
+    exact C__eo_prog_re_inter_const_elim (allS__eo_prog_re_inter_const_elim fuel) hI1922 hΓ1923 (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
 
@@ -165,15 +454,15 @@ theorem kr__eo_cmd_step_proven_re_star_none_sim (fuel : Nat) {σ : Store} (hI : 
   unfold kr__eo_cmd_step_proven_re_star_none
   split
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
-    refine Sim.step hΓ (intern_leaf hI rfl) fun kt1876 σ1877 hI1878 hΓ1879 => ?_
-    refine Sim.step hΓ1879 (intern_leaf hI1878 rfl) fun kt1880 σ1881 hI1882 hΓ1883 => ?_
-    refine Sim.step hΓ1883 (intern_leaf hI1882 rfl) fun kt1884 σ1885 hI1886 hΓ1887 => ?_
-    refine Sim.step hΓ1887 (intern_Apply hI1886 hΓ1887 (.tail _ (.head _)) (.head _)) fun kt1888 σ1889 hI1890 hΓ1891 => ?_
-    refine Sim.step hΓ1891 (intern_Apply hI1890 hΓ1891 (.tail _ (.tail _ (.tail _ (.head _)))) (.head _)) fun kt1892 σ1893 hI1894 hΓ1895 => ?_
-    refine Sim.step hΓ1895 (intern_leaf hI1894 rfl) fun kt1896 σ1897 hI1898 hΓ1899 => ?_
-    refine Sim.step hΓ1899 (intern_leaf hI1898 rfl) fun kt1900 σ1901 hI1902 hΓ1903 => ?_
-    refine Sim.step hΓ1903 (intern_Apply hI1902 hΓ1903 (.tail _ (.head _)) (.head _)) fun kt1904 σ1905 hI1906 hΓ1907 => ?_
-    exact intern_Apply hI1906 hΓ1907 (.tail _ (.tail _ (.tail _ (.head _)))) (.head _)
+    refine Sim.step hΓ (intern_leaf hI rfl) fun kt1924 σ1925 hI1926 hΓ1927 => ?_
+    refine Sim.step hΓ1927 (intern_leaf hI1926 rfl) fun kt1928 σ1929 hI1930 hΓ1931 => ?_
+    refine Sim.step hΓ1931 (intern_leaf hI1930 rfl) fun kt1932 σ1933 hI1934 hΓ1935 => ?_
+    refine Sim.step hΓ1935 (intern_Apply hI1934 hΓ1935 (.tail _ (.head _)) (.head _)) fun kt1936 σ1937 hI1938 hΓ1939 => ?_
+    refine Sim.step hΓ1939 (intern_Apply hI1938 hΓ1939 (.tail _ (.tail _ (.tail _ (.head _)))) (.head _)) fun kt1940 σ1941 hI1942 hΓ1943 => ?_
+    refine Sim.step hΓ1943 (intern_leaf hI1942 rfl) fun kt1944 σ1945 hI1946 hΓ1947 => ?_
+    refine Sim.step hΓ1947 (intern_leaf hI1946 rfl) fun kt1948 σ1949 hI1950 hΓ1951 => ?_
+    refine Sim.step hΓ1951 (intern_Apply hI1950 hΓ1951 (.tail _ (.head _)) (.head _)) fun kt1952 σ1953 hI1954 hΓ1955 => ?_
+    exact intern_Apply hI1954 hΓ1955 (.tail _ (.tail _ (.tail _ (.head _)))) (.head _)
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
 
@@ -184,14 +473,14 @@ theorem kr__eo_cmd_step_proven_re_star_emp_sim (fuel : Nat) {σ : Store} (hI : I
   unfold kr__eo_cmd_step_proven_re_star_emp
   split
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
-    refine Sim.step hΓ (intern_leaf hI rfl) fun kt1908 σ1909 hI1910 hΓ1911 => ?_
-    refine Sim.step hΓ1911 (intern_leaf hI1910 rfl) fun kt1912 σ1913 hI1914 hΓ1915 => ?_
-    refine Sim.step hΓ1915 (intern_leaf hI1914 rfl) fun kt1916 σ1917 hI1918 hΓ1919 => ?_
-    refine Sim.step hΓ1919 (intern_leaf hI1918 rfl) fun kt1920 σ1921 hI1922 hΓ1923 => ?_
-    refine Sim.step hΓ1923 (intern_Apply hI1922 hΓ1923 (.tail _ (.head _)) (.head _)) fun kt1924 σ1925 hI1926 hΓ1927 => ?_
-    refine Sim.step hΓ1927 (intern_Apply hI1926 hΓ1927 (.tail _ (.tail _ (.tail _ (.head _)))) (.head _)) fun kt1928 σ1929 hI1930 hΓ1931 => ?_
-    refine Sim.step hΓ1931 (intern_Apply hI1930 hΓ1931 (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.head _)))))) (.head _)) fun kt1932 σ1933 hI1934 hΓ1935 => ?_
-    exact intern_Apply hI1934 hΓ1935 (.head _) (.tail _ (.tail _ (.head _)))
+    refine Sim.step hΓ (intern_leaf hI rfl) fun kt1956 σ1957 hI1958 hΓ1959 => ?_
+    refine Sim.step hΓ1959 (intern_leaf hI1958 rfl) fun kt1960 σ1961 hI1962 hΓ1963 => ?_
+    refine Sim.step hΓ1963 (intern_leaf hI1962 rfl) fun kt1964 σ1965 hI1966 hΓ1967 => ?_
+    refine Sim.step hΓ1967 (intern_leaf hI1966 rfl) fun kt1968 σ1969 hI1970 hΓ1971 => ?_
+    refine Sim.step hΓ1971 (intern_Apply hI1970 hΓ1971 (.tail _ (.head _)) (.head _)) fun kt1972 σ1973 hI1974 hΓ1975 => ?_
+    refine Sim.step hΓ1975 (intern_Apply hI1974 hΓ1975 (.tail _ (.tail _ (.tail _ (.head _)))) (.head _)) fun kt1976 σ1977 hI1978 hΓ1979 => ?_
+    refine Sim.step hΓ1979 (intern_Apply hI1978 hΓ1979 (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.head _)))))) (.head _)) fun kt1980 σ1981 hI1982 hΓ1983 => ?_
+    exact intern_Apply hI1982 hΓ1983 (.head _) (.tail _ (.tail _ (.head _)))
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
 
@@ -222,8 +511,8 @@ theorem kr__eo_cmd_step_proven_re_range_refl_sim (fuel : Nat) {σ : Store} (hI :
     obtain ⟨w_a1, -⟩ := h3
     have hΓb := Ctx.arg w_a1 (hΓ)
     unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
-    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.head _)) _) fun kt1936 σ1937 hI1938 hΓ1939 => ?_
-    exact C__eo_prog_re_range_refl (allS__eo_prog_re_range_refl fuel) hI1938 hΓ1939 (.tail _ (.head _)) (.head _)
+    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.head _)) _) fun kt1984 σ1985 hI1986 hΓ1987 => ?_
+    exact C__eo_prog_re_range_refl (allS__eo_prog_re_range_refl fuel) hI1986 hΓ1987 (.tail _ (.head _)) (.head _)
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
 
@@ -242,10 +531,10 @@ theorem kr__eo_cmd_step_proven_re_range_emp_sim (fuel : Nat) {σ : Store} (hI : 
     obtain ⟨w_a1, ⟨w_a2, -⟩⟩ := h3
     have hΓb := Ctx.arg w_a2 (Ctx.arg w_a1 (hΓ))
     unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
-    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.head _))) _) fun kt1940 σ1941 hI1942 hΓ1943 => ?_
-    refine Sim.step hΓ1943 (C_state_proven_nth hI1942 hΓ1943 (.tail _ (.tail _ (.tail _ (.head _)))) _) fun kt1944 σ1945 hI1946 hΓ1947 => ?_
-    refine Sim.step hΓ1947 (C_state_proven_nth hI1946 hΓ1947 (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) _) fun kt1948 σ1949 hI1950 hΓ1951 => ?_
-    exact C__eo_prog_re_range_emp (allS__eo_prog_re_range_emp fuel) hI1950 hΓ1951 (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
+    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.head _))) _) fun kt1988 σ1989 hI1990 hΓ1991 => ?_
+    refine Sim.step hΓ1991 (C_state_proven_nth hI1990 hΓ1991 (.tail _ (.tail _ (.tail _ (.head _)))) _) fun kt1992 σ1993 hI1994 hΓ1995 => ?_
+    refine Sim.step hΓ1995 (C_state_proven_nth hI1994 hΓ1995 (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) _) fun kt1996 σ1997 hI1998 hΓ1999 => ?_
+    exact C__eo_prog_re_range_emp (allS__eo_prog_re_range_emp fuel) hI1998 hΓ1999 (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
 
@@ -262,8 +551,8 @@ theorem kr__eo_cmd_step_proven_re_range_non_singleton_1_sim (fuel : Nat) {σ : S
     obtain ⟨w_a1, ⟨w_a2, -⟩⟩ := h3
     have hΓb := Ctx.arg w_a2 (Ctx.arg w_a1 (hΓ))
     unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
-    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.head _))) _) fun kt1952 σ1953 hI1954 hΓ1955 => ?_
-    exact C__eo_prog_re_range_non_singleton_1 (allS__eo_prog_re_range_non_singleton_1 fuel) hI1954 hΓ1955 (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
+    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.head _))) _) fun kt2000 σ2001 hI2002 hΓ2003 => ?_
+    exact C__eo_prog_re_range_non_singleton_1 (allS__eo_prog_re_range_non_singleton_1 fuel) hI2002 hΓ2003 (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
 
@@ -280,8 +569,8 @@ theorem kr__eo_cmd_step_proven_re_range_non_singleton_2_sim (fuel : Nat) {σ : S
     obtain ⟨w_a1, ⟨w_a2, -⟩⟩ := h3
     have hΓb := Ctx.arg w_a2 (Ctx.arg w_a1 (hΓ))
     unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
-    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.head _))) _) fun kt1956 σ1957 hI1958 hΓ1959 => ?_
-    exact C__eo_prog_re_range_non_singleton_2 (allS__eo_prog_re_range_non_singleton_2 fuel) hI1958 hΓ1959 (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
+    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.head _))) _) fun kt2004 σ2005 hI2006 hΓ2007 => ?_
+    exact C__eo_prog_re_range_non_singleton_2 (allS__eo_prog_re_range_non_singleton_2 fuel) hI2006 hΓ2007 (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
 
@@ -331,8 +620,8 @@ theorem kr__eo_cmd_step_proven_re_loop_neg_sim (fuel : Nat) {σ : Store} (hI : I
     obtain ⟨w_a1, ⟨w_a2, ⟨w_a3, -⟩⟩⟩ := h3
     have hΓb := Ctx.arg w_a3 (Ctx.arg w_a2 (Ctx.arg w_a1 (hΓ)))
     unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
-    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.head _)))) _) fun kt1960 σ1961 hI1962 hΓ1963 => ?_
-    exact C__eo_prog_re_loop_neg (allS__eo_prog_re_loop_neg fuel) hI1962 hΓ1963 (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
+    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.head _)))) _) fun kt2008 σ2009 hI2010 hΓ2011 => ?_
+    exact C__eo_prog_re_loop_neg (allS__eo_prog_re_loop_neg fuel) hI2010 hΓ2011 (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
 
@@ -351,9 +640,9 @@ theorem kr__eo_cmd_step_proven_re_loop_star_sim (fuel : Nat) {σ : Store} (hI : 
     obtain ⟨w_a1, ⟨w_a2, ⟨w_a3, -⟩⟩⟩ := h3
     have hΓb := Ctx.arg w_a3 (Ctx.arg w_a2 (Ctx.arg w_a1 (hΓ)))
     unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
-    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.head _)))) _) fun kt1964 σ1965 hI1966 hΓ1967 => ?_
-    refine Sim.step hΓ1967 (C_state_proven_nth hI1966 hΓ1967 (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) _) fun kt1968 σ1969 hI1970 hΓ1971 => ?_
-    exact C__eo_prog_re_loop_star (allS__eo_prog_re_loop_star fuel) hI1970 hΓ1971 (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
+    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.head _)))) _) fun kt2012 σ2013 hI2014 hΓ2015 => ?_
+    refine Sim.step hΓ2015 (C_state_proven_nth hI2014 hΓ2015 (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) _) fun kt2016 σ2017 hI2018 hΓ2019 => ?_
+    exact C__eo_prog_re_loop_star (allS__eo_prog_re_loop_star fuel) hI2018 hΓ2019 (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
 
@@ -371,8 +660,8 @@ theorem kr__eo_cmd_step_proven_re_inter_cstring_sim (fuel : Nat) {σ : Store} (h
     obtain ⟨w_a1, ⟨w_a2, ⟨w_a3, -⟩⟩⟩ := h3
     have hΓb := Ctx.arg w_a3 (Ctx.arg w_a2 (Ctx.arg w_a1 (hΓ)))
     unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
-    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.head _)))) _) fun kt1972 σ1973 hI1974 hΓ1975 => ?_
-    exact C__eo_prog_re_inter_cstring (allS__eo_prog_re_inter_cstring fuel) hI1974 hΓ1975 (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
+    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.head _)))) _) fun kt2020 σ2021 hI2022 hΓ2023 => ?_
+    exact C__eo_prog_re_inter_cstring (allS__eo_prog_re_inter_cstring fuel) hI2022 hΓ2023 (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
 
@@ -390,8 +679,8 @@ theorem kr__eo_cmd_step_proven_re_inter_cstring_neg_sim (fuel : Nat) {σ : Store
     obtain ⟨w_a1, ⟨w_a2, ⟨w_a3, -⟩⟩⟩ := h3
     have hΓb := Ctx.arg w_a3 (Ctx.arg w_a2 (Ctx.arg w_a1 (hΓ)))
     unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
-    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.head _)))) _) fun kt1976 σ1977 hI1978 hΓ1979 => ?_
-    exact C__eo_prog_re_inter_cstring_neg (allS__eo_prog_re_inter_cstring_neg fuel) hI1978 hΓ1979 (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
+    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.head _)))) _) fun kt2024 σ2025 hI2026 hΓ2027 => ?_
+    exact C__eo_prog_re_inter_cstring_neg (allS__eo_prog_re_inter_cstring_neg fuel) hI2026 hΓ2027 (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
 
@@ -411,8 +700,8 @@ theorem kr__eo_cmd_step_proven_re_inter_const_const_conflict_sim (fuel : Nat) {�
     obtain ⟨w_a1, ⟨w_a2, ⟨w_a3, ⟨w_a4, ⟨w_a5, -⟩⟩⟩⟩⟩ := h3
     have hΓb := Ctx.arg w_a5 (Ctx.arg w_a4 (Ctx.arg w_a3 (Ctx.arg w_a2 (Ctx.arg w_a1 (hΓ)))))
     unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
-    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.head _)))))) _) fun kt1980 σ1981 hI1982 hΓ1983 => ?_
-    exact C__eo_prog_re_inter_const_const_conflict (allS__eo_prog_re_inter_const_const_conflict fuel) hI1982 hΓ1983 (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.head _)))))) (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
+    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.head _)))))) _) fun kt2028 σ2029 hI2030 hΓ2031 => ?_
+    exact C__eo_prog_re_inter_const_const_conflict (allS__eo_prog_re_inter_const_const_conflict fuel) hI2030 hΓ2031 (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.head _)))))) (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
 
@@ -431,8 +720,8 @@ theorem kr__eo_cmd_step_proven_str_substr_len_include_sim (fuel : Nat) {σ : Sto
     obtain ⟨w_a1, ⟨w_a2, ⟨w_a3, ⟨w_a4, -⟩⟩⟩⟩ := h3
     have hΓb := Ctx.arg w_a4 (Ctx.arg w_a3 (Ctx.arg w_a2 (Ctx.arg w_a1 (hΓ))))
     unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
-    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) _) fun kt1984 σ1985 hI1986 hΓ1987 => ?_
-    exact C__eo_prog_str_substr_len_include (allS__eo_prog_str_substr_len_include fuel) hI1986 hΓ1987 (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
+    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) _) fun kt2032 σ2033 hI2034 hΓ2035 => ?_
+    exact C__eo_prog_str_substr_len_include (allS__eo_prog_str_substr_len_include fuel) hI2034 hΓ2035 (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
 
@@ -451,8 +740,8 @@ theorem kr__eo_cmd_step_proven_str_substr_len_include_pre_sim (fuel : Nat) {σ :
     obtain ⟨w_a1, ⟨w_a2, ⟨w_a3, ⟨w_a4, -⟩⟩⟩⟩ := h3
     have hΓb := Ctx.arg w_a4 (Ctx.arg w_a3 (Ctx.arg w_a2 (Ctx.arg w_a1 (hΓ))))
     unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
-    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) _) fun kt1988 σ1989 hI1990 hΓ1991 => ?_
-    exact C__eo_prog_str_substr_len_include_pre (allS__eo_prog_str_substr_len_include_pre fuel) hI1990 hΓ1991 (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
+    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) _) fun kt2036 σ2037 hI2038 hΓ2039 => ?_
+    exact C__eo_prog_str_substr_len_include_pre (allS__eo_prog_str_substr_len_include_pre fuel) hI2038 hΓ2039 (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
 
@@ -470,8 +759,8 @@ theorem kr__eo_cmd_step_proven_str_substr_len_norm_sim (fuel : Nat) {σ : Store}
     obtain ⟨w_a1, ⟨w_a2, ⟨w_a3, -⟩⟩⟩ := h3
     have hΓb := Ctx.arg w_a3 (Ctx.arg w_a2 (Ctx.arg w_a1 (hΓ)))
     unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
-    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.head _)))) _) fun kt1992 σ1993 hI1994 hΓ1995 => ?_
-    exact C__eo_prog_str_substr_len_norm (allS__eo_prog_str_substr_len_norm fuel) hI1994 hΓ1995 (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
+    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.head _)))) _) fun kt2040 σ2041 hI2042 hΓ2043 => ?_
+    exact C__eo_prog_str_substr_len_norm (allS__eo_prog_str_substr_len_norm fuel) hI2042 hΓ2043 (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
 
@@ -536,8 +825,8 @@ theorem kr__eo_cmd_step_proven_str_eq_repl_self_emp_sim (fuel : Nat) {σ : Store
     obtain ⟨w_a1, ⟨w_a2, ⟨w_a3, -⟩⟩⟩ := h3
     have hΓb := Ctx.arg w_a3 (Ctx.arg w_a2 (Ctx.arg w_a1 (hΓ)))
     unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
-    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.head _)))) _) fun kt1996 σ1997 hI1998 hΓ1999 => ?_
-    exact C__eo_prog_str_eq_repl_self_emp (allS__eo_prog_str_eq_repl_self_emp fuel) hI1998 hΓ1999 (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
+    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.head _)))) _) fun kt2044 σ2045 hI2046 hΓ2047 => ?_
+    exact C__eo_prog_str_eq_repl_self_emp (allS__eo_prog_str_eq_repl_self_emp fuel) hI2046 hΓ2047 (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
 
@@ -555,8 +844,8 @@ theorem kr__eo_cmd_step_proven_str_eq_repl_no_change_sim (fuel : Nat) {σ : Stor
     obtain ⟨w_a1, ⟨w_a2, ⟨w_a3, -⟩⟩⟩ := h3
     have hΓb := Ctx.arg w_a3 (Ctx.arg w_a2 (Ctx.arg w_a1 (hΓ)))
     unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
-    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.head _)))) _) fun kt2000 σ2001 hI2002 hΓ2003 => ?_
-    exact C__eo_prog_str_eq_repl_no_change (allS__eo_prog_str_eq_repl_no_change fuel) hI2002 hΓ2003 (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
+    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.head _)))) _) fun kt2048 σ2049 hI2050 hΓ2051 => ?_
+    exact C__eo_prog_str_eq_repl_no_change (allS__eo_prog_str_eq_repl_no_change fuel) hI2050 hΓ2051 (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
 
@@ -574,8 +863,8 @@ theorem kr__eo_cmd_step_proven_str_eq_repl_tgt_eq_len_sim (fuel : Nat) {σ : Sto
     obtain ⟨w_a1, ⟨w_a2, ⟨w_a3, -⟩⟩⟩ := h3
     have hΓb := Ctx.arg w_a3 (Ctx.arg w_a2 (Ctx.arg w_a1 (hΓ)))
     unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
-    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.head _)))) _) fun kt2004 σ2005 hI2006 hΓ2007 => ?_
-    exact C__eo_prog_str_eq_repl_tgt_eq_len (allS__eo_prog_str_eq_repl_tgt_eq_len fuel) hI2006 hΓ2007 (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
+    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.head _)))) _) fun kt2052 σ2053 hI2054 hΓ2055 => ?_
+    exact C__eo_prog_str_eq_repl_tgt_eq_len (allS__eo_prog_str_eq_repl_tgt_eq_len fuel) hI2054 hΓ2055 (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
 
@@ -594,9 +883,9 @@ theorem kr__eo_cmd_step_proven_str_eq_repl_len_one_emp_prefix_sim (fuel : Nat) {
     obtain ⟨w_a1, ⟨w_a2, ⟨w_a3, -⟩⟩⟩ := h3
     have hΓb := Ctx.arg w_a3 (Ctx.arg w_a2 (Ctx.arg w_a1 (hΓ)))
     unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
-    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.head _)))) _) fun kt2008 σ2009 hI2010 hΓ2011 => ?_
-    refine Sim.step hΓ2011 (C_state_proven_nth hI2010 hΓ2011 (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) _) fun kt2012 σ2013 hI2014 hΓ2015 => ?_
-    exact C__eo_prog_str_eq_repl_len_one_emp_prefix (allS__eo_prog_str_eq_repl_len_one_emp_prefix fuel) hI2014 hΓ2015 (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
+    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.head _)))) _) fun kt2056 σ2057 hI2058 hΓ2059 => ?_
+    refine Sim.step hΓ2059 (C_state_proven_nth hI2058 hΓ2059 (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) _) fun kt2060 σ2061 hI2062 hΓ2063 => ?_
+    exact C__eo_prog_str_eq_repl_len_one_emp_prefix (allS__eo_prog_str_eq_repl_len_one_emp_prefix fuel) hI2062 hΓ2063 (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
 
@@ -616,9 +905,9 @@ theorem kr__eo_cmd_step_proven_str_eq_repl_emp_tgt_nemp_sim (fuel : Nat) {σ : S
     obtain ⟨w_a1, ⟨w_a2, ⟨w_a3, ⟨w_a4, -⟩⟩⟩⟩ := h3
     have hΓb := Ctx.arg w_a4 (Ctx.arg w_a3 (Ctx.arg w_a2 (Ctx.arg w_a1 (hΓ))))
     unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
-    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) _) fun kt2016 σ2017 hI2018 hΓ2019 => ?_
-    refine Sim.step hΓ2019 (C_state_proven_nth hI2018 hΓ2019 (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.head _)))))) _) fun kt2020 σ2021 hI2022 hΓ2023 => ?_
-    exact C__eo_prog_str_eq_repl_emp_tgt_nemp (allS__eo_prog_str_eq_repl_emp_tgt_nemp fuel) hI2022 hΓ2023 (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.head _)))))) (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
+    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) _) fun kt2064 σ2065 hI2066 hΓ2067 => ?_
+    refine Sim.step hΓ2067 (C_state_proven_nth hI2066 hΓ2067 (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.head _)))))) _) fun kt2068 σ2069 hI2070 hΓ2071 => ?_
+    exact C__eo_prog_str_eq_repl_emp_tgt_nemp (allS__eo_prog_str_eq_repl_emp_tgt_nemp fuel) hI2070 hΓ2071 (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.head _)))))) (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
 
@@ -638,9 +927,9 @@ theorem kr__eo_cmd_step_proven_str_eq_repl_nemp_src_emp_sim (fuel : Nat) {σ : S
     obtain ⟨w_a1, ⟨w_a2, ⟨w_a3, ⟨w_a4, -⟩⟩⟩⟩ := h3
     have hΓb := Ctx.arg w_a4 (Ctx.arg w_a3 (Ctx.arg w_a2 (Ctx.arg w_a1 (hΓ))))
     unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
-    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) _) fun kt2024 σ2025 hI2026 hΓ2027 => ?_
-    refine Sim.step hΓ2027 (C_state_proven_nth hI2026 hΓ2027 (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.head _)))))) _) fun kt2028 σ2029 hI2030 hΓ2031 => ?_
-    exact C__eo_prog_str_eq_repl_nemp_src_emp (allS__eo_prog_str_eq_repl_nemp_src_emp fuel) hI2030 hΓ2031 (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.head _)))))) (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
+    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) _) fun kt2072 σ2073 hI2074 hΓ2075 => ?_
+    refine Sim.step hΓ2075 (C_state_proven_nth hI2074 hΓ2075 (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.head _)))))) _) fun kt2076 σ2077 hI2078 hΓ2079 => ?_
+    exact C__eo_prog_str_eq_repl_nemp_src_emp (allS__eo_prog_str_eq_repl_nemp_src_emp fuel) hI2078 hΓ2079 (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.head _)))))) (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
 
@@ -722,8 +1011,8 @@ theorem kr__eo_cmd_step_proven_seq_nth_concat_unit_gen_sim (fuel : Nat) {σ : St
     obtain ⟨w_a1, ⟨w_a2, ⟨w_a3, ⟨w_a4, ⟨w_a5, -⟩⟩⟩⟩⟩ := h3
     have hΓb := Ctx.arg w_a5 (Ctx.arg w_a4 (Ctx.arg w_a3 (Ctx.arg w_a2 (Ctx.arg w_a1 (hΓ)))))
     unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
-    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.head _)))))) _) fun kt2032 σ2033 hI2034 hΓ2035 => ?_
-    exact C__eo_prog_seq_nth_concat_unit_gen (allS__eo_prog_seq_nth_concat_unit_gen fuel) hI2034 hΓ2035 (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.head _)))))) (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
+    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.head _)))))) _) fun kt2080 σ2081 hI2082 hΓ2083 => ?_
+    exact C__eo_prog_seq_nth_concat_unit_gen (allS__eo_prog_seq_nth_concat_unit_gen fuel) hI2082 hΓ2083 (.tail _ (.tail _ (.tail _ (.tail _ (.tail _ (.head _)))))) (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
 
@@ -870,9 +1159,9 @@ theorem kr__eo_cmd_step_proven_str_in_re_range_elim_sim (fuel : Nat) {σ : Store
     obtain ⟨w_a1, ⟨w_a2, ⟨w_a3, -⟩⟩⟩ := h3
     have hΓb := Ctx.arg w_a3 (Ctx.arg w_a2 (Ctx.arg w_a1 (hΓ)))
     unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
-    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.head _)))) _) fun kt2036 σ2037 hI2038 hΓ2039 => ?_
-    refine Sim.step hΓ2039 (C_state_proven_nth hI2038 hΓ2039 (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) _) fun kt2040 σ2041 hI2042 hΓ2043 => ?_
-    exact C__eo_prog_str_in_re_range_elim (allS__eo_prog_str_in_re_range_elim fuel) hI2042 hΓ2043 (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
+    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.head _)))) _) fun kt2084 σ2085 hI2086 hΓ2087 => ?_
+    refine Sim.step hΓ2087 (C_state_proven_nth hI2086 hΓ2087 (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) _) fun kt2088 σ2089 hI2090 hΓ2091 => ?_
+    exact C__eo_prog_str_in_re_range_elim (allS__eo_prog_str_in_re_range_elim fuel) hI2090 hΓ2091 (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
 
@@ -904,8 +1193,8 @@ theorem kr__eo_cmd_step_proven_str_in_re_from_int_nemp_dig_range_sim (fuel : Nat
     obtain ⟨w_a1, -⟩ := h3
     have hΓb := Ctx.arg w_a1 (hΓ)
     unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
-    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.head _)) _) fun kt2044 σ2045 hI2046 hΓ2047 => ?_
-    exact C__eo_prog_str_in_re_from_int_nemp_dig_range (allS__eo_prog_str_in_re_from_int_nemp_dig_range fuel) hI2046 hΓ2047 (.tail _ (.head _)) (.head _)
+    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.head _)) _) fun kt2092 σ2093 hI2094 hΓ2095 => ?_
+    exact C__eo_prog_str_in_re_from_int_nemp_dig_range (allS__eo_prog_str_in_re_from_int_nemp_dig_range fuel) hI2094 hΓ2095 (.tail _ (.head _)) (.head _)
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
 
@@ -937,8 +1226,8 @@ theorem kr__eo_cmd_step_proven_re_char_in_str_star_sim (fuel : Nat) {σ : Store}
     obtain ⟨w_a1, ⟨w_a2, -⟩⟩ := h3
     have hΓb := Ctx.arg w_a2 (Ctx.arg w_a1 (hΓ))
     unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
-    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.head _))) _) fun kt2048 σ2049 hI2050 hΓ2051 => ?_
-    exact C__eo_prog_re_char_in_str_star (allS__eo_prog_re_char_in_str_star fuel) hI2050 hΓ2051 (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
+    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.head _))) _) fun kt2096 σ2097 hI2098 hΓ2099 => ?_
+    exact C__eo_prog_re_char_in_str_star (allS__eo_prog_re_char_in_str_star fuel) hI2098 hΓ2099 (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
 
@@ -987,8 +1276,8 @@ theorem kr__eo_cmd_step_proven_eq_cond_deq_sim (fuel : Nat) {σ : Store} (hI : I
     obtain ⟨w_a1, ⟨w_a2, ⟨w_a3, -⟩⟩⟩ := h3
     have hΓb := Ctx.arg w_a3 (Ctx.arg w_a2 (Ctx.arg w_a1 (hΓ)))
     unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
-    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.head _)))) _) fun kt2052 σ2053 hI2054 hΓ2055 => ?_
-    exact C__eo_prog_eq_cond_deq (allS__eo_prog_eq_cond_deq fuel) hI2054 hΓ2055 (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
+    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.head _)))) _) fun kt2100 σ2101 hI2102 hΓ2103 => ?_
+    exact C__eo_prog_eq_cond_deq (allS__eo_prog_eq_cond_deq fuel) hI2102 hΓ2103 (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
 
@@ -1039,8 +1328,8 @@ theorem kr__eo_cmd_step_proven_uf_bv2nat_int2bv_sim (fuel : Nat) {σ : Store} (h
     obtain ⟨w_a1, ⟨w_a2, -⟩⟩ := h3
     have hΓb := Ctx.arg w_a2 (Ctx.arg w_a1 (hΓ))
     unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
-    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.head _))) _) fun kt2056 σ2057 hI2058 hΓ2059 => ?_
-    exact C__eo_prog_uf_bv2nat_int2bv (allS__eo_prog_uf_bv2nat_int2bv fuel) hI2058 hΓ2059 (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
+    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.head _))) _) fun kt2104 σ2105 hI2106 hΓ2107 => ?_
+    exact C__eo_prog_uf_bv2nat_int2bv (allS__eo_prog_uf_bv2nat_int2bv fuel) hI2106 hΓ2107 (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
 
@@ -1059,9 +1348,9 @@ theorem kr__eo_cmd_step_proven_uf_bv2nat_int2bv_extend_sim (fuel : Nat) {σ : St
     obtain ⟨w_a1, ⟨w_a2, ⟨w_a3, -⟩⟩⟩ := h3
     have hΓb := Ctx.arg w_a3 (Ctx.arg w_a2 (Ctx.arg w_a1 (hΓ)))
     unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
-    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.head _)))) _) fun kt2060 σ2061 hI2062 hΓ2063 => ?_
-    refine Sim.step hΓ2063 (C_state_proven_nth hI2062 hΓ2063 (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) _) fun kt2064 σ2065 hI2066 hΓ2067 => ?_
-    exact C__eo_prog_uf_bv2nat_int2bv_extend (allS__eo_prog_uf_bv2nat_int2bv_extend fuel) hI2066 hΓ2067 (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
+    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.head _)))) _) fun kt2108 σ2109 hI2110 hΓ2111 => ?_
+    refine Sim.step hΓ2111 (C_state_proven_nth hI2110 hΓ2111 (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) _) fun kt2112 σ2113 hI2114 hΓ2115 => ?_
+    exact C__eo_prog_uf_bv2nat_int2bv_extend (allS__eo_prog_uf_bv2nat_int2bv_extend fuel) hI2114 hΓ2115 (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
 
@@ -1080,9 +1369,9 @@ theorem kr__eo_cmd_step_proven_uf_bv2nat_int2bv_extract_sim (fuel : Nat) {σ : S
     obtain ⟨w_a1, ⟨w_a2, ⟨w_a3, -⟩⟩⟩ := h3
     have hΓb := Ctx.arg w_a3 (Ctx.arg w_a2 (Ctx.arg w_a1 (hΓ)))
     unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
-    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.head _)))) _) fun kt2068 σ2069 hI2070 hΓ2071 => ?_
-    refine Sim.step hΓ2071 (C_state_proven_nth hI2070 hΓ2071 (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) _) fun kt2072 σ2073 hI2074 hΓ2075 => ?_
-    exact C__eo_prog_uf_bv2nat_int2bv_extract (allS__eo_prog_uf_bv2nat_int2bv_extract fuel) hI2074 hΓ2075 (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
+    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.head _)))) _) fun kt2116 σ2117 hI2118 hΓ2119 => ?_
+    refine Sim.step hΓ2119 (C_state_proven_nth hI2118 hΓ2119 (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) _) fun kt2120 σ2121 hI2122 hΓ2123 => ?_
+    exact C__eo_prog_uf_bv2nat_int2bv_extract (allS__eo_prog_uf_bv2nat_int2bv_extract fuel) hI2122 hΓ2123 (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
 
@@ -1116,8 +1405,8 @@ theorem kr__eo_cmd_step_proven_uf_bv2nat_geq_elim_sim (fuel : Nat) {σ : Store} 
     obtain ⟨w_a1, ⟨w_a2, ⟨w_a3, -⟩⟩⟩ := h3
     have hΓb := Ctx.arg w_a3 (Ctx.arg w_a2 (Ctx.arg w_a1 (hΓ)))
     unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
-    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.head _)))) _) fun kt2076 σ2077 hI2078 hΓ2079 => ?_
-    exact C__eo_prog_uf_bv2nat_geq_elim (allS__eo_prog_uf_bv2nat_geq_elim fuel) hI2078 hΓ2079 (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
+    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.head _)))) _) fun kt2124 σ2125 hI2126 hΓ2127 => ?_
+    exact C__eo_prog_uf_bv2nat_geq_elim (allS__eo_prog_uf_bv2nat_geq_elim fuel) hI2126 hΓ2127 (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
 
@@ -1168,9 +1457,9 @@ theorem kr__eo_cmd_step_proven_uf_sbv_to_int_elim_sim (fuel : Nat) {σ : Store} 
     obtain ⟨w_a1, ⟨w_a2, ⟨w_a3, -⟩⟩⟩ := h3
     have hΓb := Ctx.arg w_a3 (Ctx.arg w_a2 (Ctx.arg w_a1 (hΓ)))
     unfold __eo_cmd_step_proven; (try simp only [KArgList.dec])
-    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.head _)))) _) fun kt2080 σ2081 hI2082 hΓ2083 => ?_
-    refine Sim.step hΓ2083 (C_state_proven_nth hI2082 hΓ2083 (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) _) fun kt2084 σ2085 hI2086 hΓ2087 => ?_
-    exact C__eo_prog_uf_sbv_to_int_elim (allS__eo_prog_uf_sbv_to_int_elim fuel) hI2086 hΓ2087 (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
+    refine Sim.step hΓb (C_state_proven_nth hI hΓb (.tail _ (.tail _ (.tail _ (.head _)))) _) fun kt2128 σ2129 hI2130 hΓ2131 => ?_
+    refine Sim.step hΓ2131 (C_state_proven_nth hI2130 hΓ2131 (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) _) fun kt2132 σ2133 hI2134 hΓ2135 => ?_
+    exact C__eo_prog_uf_sbv_to_int_elim (allS__eo_prog_uf_sbv_to_int_elim fuel) hI2134 hΓ2135 (.tail _ (.tail _ (.tail _ (.tail _ (.head _))))) (.tail _ (.tail _ (.tail _ (.head _)))) (.tail _ (.tail _ (.head _))) (.tail _ (.head _)) (.head _)
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
   · unfold __eo_cmd_step_proven; (try simp only [KArgList.dec]); exact Sim.stuck hI
 

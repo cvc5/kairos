@@ -8,7 +8,7 @@ decodings, program logic, and generated code. During the build, `Statement.lean`
 checks that the refinement and agreement statements use only definitions from
 the checker and its dependencies. [Statement checks](../verification/KairosVerification/Statement.lean).
 
-`kairos-eoc` generates 1131 of 1171 term programs, the rule dispatch, and their
+`kairos-eoc` generates 1147 of 1187 term programs, the rule dispatch, and their
 proofs. It lists 0 lifted and 23 native programs in
 [Programs.lean](../Kairos/Gen/Programs.lean). Lifting would compute a program in
 Logos on decoded arguments. The native programs are Eunoia builtins and datatype

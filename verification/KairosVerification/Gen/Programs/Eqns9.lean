@@ -12,8 +12,6 @@ run_meta Kairos.forceEqns [`Eo, `Kairos, `Store, `SmtEval] [
   "__eo_prog_bool_and_de_morgan",
   "__eo_prog_bool_dual_impl_eq",
   "__eo_prog_bool_impl_elim",
-  "__eo_prog_bool_impl_true1",
-  "__eo_prog_bool_impl_true2",
   "__eo_prog_bool_implies_de_morgan",
   "__eo_prog_bool_implies_or_distrib",
   "__eo_prog_bool_not_eq_elim1",

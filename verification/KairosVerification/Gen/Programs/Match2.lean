@@ -8423,6 +8423,31 @@ theorem m__str_is_compatible_3_none {σ : Store} (hI : Inv sem σ) {arg1 : Id} {
   have v5 := decode_leaf_inv (n := (.UOp UserOp.str_concat)) (d := σ.decode) hI rfl e15
   simp [m__str_is_compatible_3, kguard, m_Apply_of_view v0, m_Apply_of_view v1, leaf_of_view v2, m_Apply_of_view v3, m_Apply_of_view v4, leaf_of_view v5] at h
 
+theorem m__str_tail_1_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {r_c : Id} {r_s : Id}
+    (h1 : arg1 < σ.size)
+    (h : m__str_tail_1 σ arg1 = some (r_c, r_s)) :
+    r_c < σ.size ∧ r_s < σ.size ∧ σ.decode arg1 = (Term.Apply (Term.Apply (Term.UOp UserOp.str_concat) (σ.decode r_c)) (σ.decode r_s)) := by
+  unfold m__str_tail_1 at h
+  obtain ⟨kp0, s, v0, h⟩ := m_Apply_some h
+  have w3 := valid_of_view (j := kp0) hI h1 v0 (by simp [Node.children])
+  obtain ⟨kp4, c, v1, h⟩ := m_Apply_some h
+  have w7 := valid_of_view (j := kp4) hI w3 v1 (by simp [Node.children])
+  obtain ⟨v2, h⟩ := leaf_some h
+  have w8 := valid_of_view (j := c) hI w3 v1 (by simp [Node.children])
+  have w9 := valid_of_view (j := s) hI h1 v0 (by simp [Node.children])
+  simp only [Option.some.injEq, Prod.mk.injEq] at h
+  obtain ⟨rfl, rfl⟩ := h
+  refine ⟨w8, w9, ?_⟩ <;> simp only [decode_of_view hI v0, decode_of_view hI v1, decode_of_view hI v2, Node.toTerm]
+
+theorem m__str_tail_1_none {σ : Store} (hI : Inv sem σ) {arg1 : Id}
+    (h : m__str_tail_1 σ arg1 = none) :
+    ∀ (c : Term) (s : Term), σ.decode arg1 = (Term.Apply (Term.Apply (Term.UOp UserOp.str_concat) c) s) → False := by
+  intro c s eq1
+  obtain ⟨kp0, s, v0, e1, e2⟩ := decode_Apply_inv hI eq1
+  obtain ⟨kp4, c, v1, e5, e6⟩ := decode_Apply_inv hI e1
+  have v2 := decode_leaf_inv (n := (.UOp UserOp.str_concat)) (d := σ.decode) hI rfl e5
+  simp [m__str_tail_1, kguard, m_Apply_of_view v0, m_Apply_of_view v1, leaf_of_view v2] at h
+
 theorem m__str_overlap_rec_1_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id}
     (h1 : arg1 < σ.size)
     (h2 : arg2 < σ.size)
@@ -9796,46 +9821,6 @@ theorem m__mk_re_unfold_pos_star_2_none {σ : Store} (hI : Inv sem σ) {arg1 : I
     σ.decode arg2 = Term.Stuck → False := by
   intro e; have := decode_stuck_inv hI h2 e; subst this
   simp [m__mk_re_unfold_pos_star_2, stuck_of_zero] at h
-
-theorem m__mk_re_unfold_pos_star_3_some {σ : Store} (hI : Inv sem σ) {arg1 : Id} {arg2 : Id} {arg3 : Id} {r_k1 : Id} {r_k2 : Id} {r_k3 : Id} {r_M : Id}
-    (h1 : arg1 < σ.size)
-    (h2 : arg2 < σ.size)
-    (h3 : arg3 < σ.size)
-    (h : m__mk_re_unfold_pos_star_3 σ arg1 arg2 arg3 = some (r_k1, r_k2, r_k3, r_M)) :
-    r_k1 < σ.size ∧ r_k2 < σ.size ∧ r_k3 < σ.size ∧ r_M < σ.size ∧ σ.decode arg3 = (Term.Apply (Term.Apply (Term.UOp UserOp._at__at_pair) (Term.Apply (Term.Apply (Term.UOp UserOp.str_concat) (σ.decode r_k1)) (Term.Apply (Term.Apply (Term.UOp UserOp.str_concat) (σ.decode r_k2)) (Term.Apply (Term.Apply (Term.UOp UserOp.str_concat) (σ.decode r_k3)) (Term.String []))))) (σ.decode r_M)) := by
-  unfold m__mk_re_unfold_pos_star_3 at h
-  obtain ⟨kp0, M, v0, h⟩ := m_Apply_some h
-  have w3 := valid_of_view (j := kp0) hI h3 v0 (by simp [Node.children])
-  obtain ⟨kp4, kp5, v1, h⟩ := m_Apply_some h
-  have w8 := valid_of_view (j := kp4) hI w3 v1 (by simp [Node.children])
-  obtain ⟨v2, h⟩ := leaf_some h
-  have w9 := valid_of_view (j := kp5) hI w3 v1 (by simp [Node.children])
-  obtain ⟨kp10, kp11, v3, h⟩ := m_Apply_some h
-  have w14 := valid_of_view (j := kp10) hI w9 v3 (by simp [Node.children])
-  obtain ⟨kp15, k1, v4, h⟩ := m_Apply_some h
-  have w18 := valid_of_view (j := kp15) hI w14 v4 (by simp [Node.children])
-  obtain ⟨v5, h⟩ := leaf_some h
-  have w19 := valid_of_view (j := k1) hI w14 v4 (by simp [Node.children])
-  have w20 := valid_of_view (j := kp11) hI w9 v3 (by simp [Node.children])
-  obtain ⟨kp21, kp22, v6, h⟩ := m_Apply_some h
-  have w25 := valid_of_view (j := kp21) hI w20 v6 (by simp [Node.children])
-  obtain ⟨kp26, k2, v7, h⟩ := m_Apply_some h
-  have w29 := valid_of_view (j := kp26) hI w25 v7 (by simp [Node.children])
-  obtain ⟨v8, h⟩ := leaf_some h
-  have w30 := valid_of_view (j := k2) hI w25 v7 (by simp [Node.children])
-  have w31 := valid_of_view (j := kp22) hI w20 v6 (by simp [Node.children])
-  obtain ⟨kp32, kp33, v9, h⟩ := m_Apply_some h
-  have w36 := valid_of_view (j := kp32) hI w31 v9 (by simp [Node.children])
-  obtain ⟨kp37, k3, v10, h⟩ := m_Apply_some h
-  have w40 := valid_of_view (j := kp37) hI w36 v10 (by simp [Node.children])
-  obtain ⟨v11, h⟩ := leaf_some h
-  have w41 := valid_of_view (j := k3) hI w36 v10 (by simp [Node.children])
-  have w42 := valid_of_view (j := kp33) hI w31 v9 (by simp [Node.children])
-  obtain ⟨v12, h⟩ := leaf_some h
-  have w43 := valid_of_view (j := M) hI h3 v0 (by simp [Node.children])
-  simp only [Option.some.injEq, Prod.mk.injEq] at h
-  obtain ⟨rfl, rfl, rfl, rfl⟩ := h
-  refine ⟨w19, w30, w41, w43, ?_⟩ <;> simp only [decode_of_view hI v0, decode_of_view hI v1, decode_of_view hI v2, decode_of_view hI v3, decode_of_view hI v4, decode_of_view hI v5, decode_of_view hI v6, decode_of_view hI v7, decode_of_view hI v8, decode_of_view hI v9, decode_of_view hI v10, decode_of_view hI v11, decode_of_view hI v12, Node.toTerm]
 
 
 end Kairos.Gen
